@@ -170,3 +170,7 @@ emerald cost of that bundle. Click the colored price tag to restore fair pricing
 ## 1.8.2 — Daily report stars
 
 The daily report now shows five tilted stars in an arch. Gold stars bounce in with the keyboard and pop sounds, and muted stars show the remaining levels. Hover over the stars for the exact rating or a shortened shop title for its full name. Existing ratings and sound settings are unchanged.
+
+## 1.8.3 — Daily report reliability
+
+All schedules share a dawn cutoff. Rewinding carries open totals forward. Skipping several days settles the recorded day once. The Ledger keeps five completed days plus today, trimming older snapshots on load. Interrupted days are labeled. Reports opens grouped results on waking or offers a quiet clickable chat link while awake. The existing morningReports setting controls both.

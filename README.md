@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.8.2 · Pumpkyy · All Rights Reserved**
+**1.8.3 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -69,7 +69,7 @@ restore the automatic name. You can still rename the register in an anvil.
 ## Playing together
 Anyone who helps run an unlocked shop joins its team automatically. The owner can lock it to the
 team, invite nearby players and remove members. The Team tab shows who rang up and collected what.
-Online teammates receive level-up messages. Sleeping teammates can see reports on waking.
+Online teammates receive level-up messages. Each register closes at dawn on every schedule. Sleeping teammates see a grouped report on waking. Awake teammates can click the quiet chat link. Turn Reports off to silence both. The Ledger keeps today and five completed days. Interrupted days show recorded totals only. A rewind keeps sales open until the next dawn, and skipped days incur no extra wages.
 
 ## Feelings
 Diners show how their meal went with a bubble: heart, smile, meh, angry, or a sweat drop when
@@ -129,7 +129,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.8.2.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.8.3.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

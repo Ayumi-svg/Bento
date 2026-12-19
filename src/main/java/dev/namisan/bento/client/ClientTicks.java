@@ -10,6 +10,13 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = Bento.MODID, value = Dist.CLIENT)
 public final class ClientTicks {
     @SubscribeEvent
+    static void commands(net.neoforged.neoforge.client.event.RegisterClientCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("bentoreport")
+            .then(net.minecraft.commands.Commands.argument("id",com.mojang.brigadier.arguments.IntegerArgumentType.integer())
+                .executes(ctx->dev.namisan.bento.client.ui.ReportScreen.openNotice(ctx.getArgument("id",Integer.class)))));
+    }
+
+    @SubscribeEvent
     static void tick(ClientTickEvent.Post e) {
         var mc = net.minecraft.client.Minecraft.getInstance();
         dev.namisan.bento.client.ui.ReportScreen.checkMorning(mc);

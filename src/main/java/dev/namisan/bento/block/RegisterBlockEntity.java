@@ -85,6 +85,7 @@ public class RegisterBlockEntity extends BlockEntity {
     }
     public int score = 40;
     public long day = -1;
+    private long lastClock=-1, lastTick=-1;
     public int today;
     public int[] history = new int[7];
     public long lifetime;
@@ -303,14 +304,28 @@ public class RegisterBlockEntity extends BlockEntity {
     // Entity checkouts can tick before block entities on the first tick of dawn.
     private void alignDay() {
         if(!(level instanceof ServerLevel sl)) return;
-        long d=sl.getDayTime()/24000L;
+        long clock=sl.getDayTime(), now=sl.getGameTime();
+        long d=clock/24000L;
+        boolean gap=lastTick>=0 && now-lastTick>1;
+        boolean rewind=d<day || (lastClock>=0 && clock<lastClock);
+        lastClock=clock;
+        lastTick=now;
         if(day<0) {
             day=d;
             if(hot<0) hot=sl.random.nextInt(HOT_CHOICES.length);
             setChanged();
+        } else if(rewind) {
+            // Carry the same open till across a reset. Only a forward dawn settles it.
+            day=d;
+            reports.interrupt();
+            setChanged();
         } else if(d>day) {
+            if(gap || d>day+1 || clock%24000L>=1200) reports.interrupt();
             reconcile();
             newDay(sl,d);
+        } else if(gap) {
+            reports.interrupt();
+            setChanged();
         }
     }
 
@@ -329,9 +344,8 @@ public class RegisterBlockEntity extends BlockEntity {
 
     private void newDay(ServerLevel sl, long d) {
         var report=reports.close(this);
-        if(d==day+1 && sl.getDayTime()%24000<1200)
-            for(ServerPlayer player:sl.players())
-                if(isMember(player)) BentoNet.sendReport(player,this,report);
+        for(ServerPlayer player:sl.players())
+            if(isMember(player)) BentoNet.sendReport(player,this,report);
         servedToday = 0;
         System.arraycopy(history, 0, history, 1, history.length - 1);
         history[0] = today;
@@ -951,6 +965,8 @@ public class RegisterBlockEntity extends BlockEntity {
         tag.putInt("Till", till);
         tag.putInt("Score", score);
         tag.putLong("Day", day);
+        tag.putLong("ReportClock",lastClock);
+        tag.putLong("ReportTick",lastTick);
         tag.putInt("Today", today);
         tag.putIntArray("History", history);
         reports.save(tag);
@@ -996,6 +1012,8 @@ public class RegisterBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.loadAdditional(tag, reg);
         reports.load(tag);
+        lastClock=tag.contains("ReportClock") ? tag.getLong("ReportClock") : -1;
+        lastTick=tag.contains("ReportTick") ? tag.getLong("ReportTick") : -1;
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         ownerName = tag.getString("OwnerName");
         shifts.load(tag);

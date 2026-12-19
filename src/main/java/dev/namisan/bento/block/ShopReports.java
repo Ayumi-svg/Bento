@@ -3,10 +3,17 @@ package dev.namisan.bento.block;
 import net.minecraft.nbt.*;
 import java.util.Map;
 
-/** One register's open trading day and seven immutable day-end snapshots. */
+/** One register's open trading day and five immutable day-end snapshots. */
 public final class ShopReports {
     private int meals,tips,bills;
-    private boolean partial;
+    private boolean partial, interrupted;
+    private static final int LIMIT=5;
+
+    void interrupt() { interrupted=true; }
+
+    private void trim() {
+        while(days.size()>LIMIT) days.remove(LIMIT);
+    }
     private ListTag days=new ListTag();
 
     public void sale(boolean meal,int tip) {
@@ -27,10 +34,12 @@ public final class ShopReports {
         t.putInt("Tips",tips);
         t.putInt("Bills",bills);
         t.putBoolean("Partial",partial);
+        t.putBoolean("Interrupted",interrupted);
         int wages=r.staff.size()*RegisterBlockEntity.WAGE;
         t.putInt("Wages",wages);
         t.putLong("Net",(long)r.today-wages-bills);
-        if(!days.isEmpty() && days.getCompound(0).getLong("Day")==r.day)
+        if(!interrupted && !days.isEmpty() && !days.getCompound(0).getBoolean("Interrupted")
+                && days.getCompound(0).getLong("Day")==r.day)
             t.putInt("Previous",days.getCompound(0).getInt("Gross"));
         ListTag best=new ListTag();
         r.todayItems.entrySet().stream().sorted(Map.Entry.<String,Integer>comparingByValue().reversed()
@@ -47,9 +56,9 @@ public final class ShopReports {
     public CompoundTag close(RegisterBlockEntity r) {
         var t=summary(r);
         days.add(0,t);
-        if(days.size()>7) days.remove(7);
+        trim();
         meals=tips=bills=0;
-        partial=false;
+        interrupted=partial=false;
         return t;
     }
 
@@ -66,9 +75,12 @@ public final class ShopReports {
         tag.putInt("TipsToday",tips);
         tag.putInt("BillsToday",bills);
         tag.putBoolean("PartialDay",partial);
+        tag.putBoolean("InterruptedDay",interrupted);
     }
     public void load(CompoundTag tag) {
         days=tag.getList("DailyReports",Tag.TAG_COMPOUND).copy();
+        trim();
+        interrupted=tag.getBoolean("InterruptedDay");
         meals=tag.getInt("MealsToday");
         tips=tag.getInt("TipsToday");
         bills=tag.getInt("BillsToday");

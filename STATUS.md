@@ -1,9 +1,9 @@
-# Bento 1.8.2 • Pre-release
+# Bento 1.8.3 • Pre-release
 
-The current report has five animated stars and sound sliders. ShopReports keeps seven finished days and a live page. RegisterBlockEntity.alignDay advances only when the absolute world day increases. New-day packets require one day of progress and arrival within 1,200 ticks of dawn. ReportScreen also checks recent sleep and On wake. Repeated time resets may prevent a new report. Creative is allowed.
+The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
-Next proposed update is report reliability. Start with block/ShopReports, block/RegisterBlockEntity, client/ui/ReportScreen and client/ClientTicks under src/main/java/dev/namisan/bento. Preserve the existing artwork and SFX. See ROADMAP.md for acceptance cases.
+ReportScreen groups incoming snapshots by shop. Recent sleepers get a popup. Awake players get a clickable chat link to a client-side snapshot. The last five links are available in the current world. Reports uses the existing morningReports preference for both. Ledger access is independent. The five animated stars and sound sliders are unchanged.
 
 Due Date is optional. The auxiliary art-generators folder is separate from the game build. For ent_preview.py set VILLAGER_TEXTURE to your local villager texture.
 
-Import verification: all 32 standalone GameTests passed. The JAR was rebuilt after correcting the license version heading.
+Verification: 34 standalone GameTests passed on Java 21 and NeoForge 21.1.268. Checked the report with a long name at GUI scales 2 and 3 using an isolated client fixture. Live multiplayer sleep, chat clicks, reconnect, actual chunk unload and paired Due Date play remain manual checks.

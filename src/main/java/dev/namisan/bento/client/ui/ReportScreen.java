@@ -15,15 +15,19 @@ import java.util.*;
 public final class ReportScreen extends Screen {
     // Sleep and register packets can arrive in either order. Wait for the bed screen to close.
     private static final Map<UUID,CompoundTag> pending=new LinkedHashMap<>();
+    private static final Map<Integer,ListTag> notices=new LinkedHashMap<>();
+    private static int serial;
+    private static ListTag requested;
     private static Object world;
     private static long deadline,ready;
     private static void sync(Minecraft mc) {
-        if(world!=mc.level) { world=mc.level; pending.clear(); deadline=ready=0; }
+        if(world!=mc.level) { world=mc.level; pending.clear(); notices.clear(); requested=null; deadline=ready=0; }
     }
     public static void receive(Minecraft mc,CompoundTag day) {
         sync(mc);
         long now=Util.getMillis();
-        if(mc.player==null || !ClientConfig.MORNING.get() || (!mc.player.isSleeping() && now>deadline)) return;
+        if(mc.player==null || !ClientConfig.MORNING.get()) return;
+        if(mc.player.isSleeping()) deadline=now+15000;
         if(pending.isEmpty()) ready=now+950;
         pending.put(day.getUUID("Shop"),day);
     }
@@ -31,14 +35,44 @@ public final class ReportScreen extends Screen {
         sync(mc);
         if(mc.player==null || mc.level==null) return;
         long now=Util.getMillis();
+        if(!mc.player.isAlive() || !ClientConfig.MORNING.get()) {
+            pending.clear(); requested=null; deadline=0; return;
+        }
         if(mc.player.isSleeping()) { deadline=now+15000; return; }
-        if(now>deadline || !mc.player.isAlive() || !ClientConfig.MORNING.get()) { pending.clear(); return; }
-        if(pending.isEmpty() || now<ready || mc.screen!=null || mc.options.hideGui) return;
+        if(requested!=null && mc.screen==null) {
+            mc.setScreen(new ReportScreen(null,requested));
+            requested=null;
+        }
+        if(pending.isEmpty() || now<ready) return;
+        boolean wake=now<=deadline;
+        if(wake && (mc.screen!=null || mc.options.hideGui)) return;
         ListTag pages=new ListTag();
         pending.values().stream().sorted(Comparator.comparingInt((CompoundTag t)->t.getInt("Gross")).reversed())
             .forEach(pages::add);
         pending.clear(); deadline=0;
-        mc.setScreen(new ReportScreen(null,pages));
+        if(wake) {
+            mc.setScreen(new ReportScreen(null,pages));
+            return;
+        }
+        notices.put(++serial,pages);
+        if(notices.size()>5) notices.remove(notices.keySet().iterator().next());
+        String label=pages.size()==1 ? "Daily report" : "Daily reports ("+pages.size()+" shops)";
+        var click=new net.minecraft.network.chat.ClickEvent(
+            net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND,"/bentoreport "+serial);
+        mc.gui.getChat().addMessage(Component.literal(label+" • Open")
+            .withStyle(style->style.withColor(Cozy.GOLD_HI & 0xffffff).withUnderlined(true).withClickEvent(click)));
+    }
+
+    public static int openNotice(int id) {
+        var mc=Minecraft.getInstance();
+        sync(mc);
+        requested=notices.get(id);
+        if(requested==null || !ClientConfig.MORNING.get()) {
+            requested=null;
+            mc.gui.getChat().addMessage(Component.literal("View recent reports in the Ledger."));
+            return 0;
+        }
+        return 1;
     }
 
     private final ShopScreen parent;
@@ -116,7 +150,7 @@ public final class ReportScreen extends Screen {
         button(10,23,"<",CozyButton.Style.WOOD,()->page(-1)).active=index>0;
         button(94,23,">",CozyButton.Style.WOOD,()->page(1)).active=index+1<pages.size();
         boolean auto=ClientConfig.MORNING.get();
-        button(124,105,auto?"On wake: On":"On wake: Off",auto?CozyButton.Style.STEEL:CozyButton.Style.CREAM,()->{
+        button(124,105,auto?"Reports: On":"Reports: Off",auto?CozyButton.Style.STEEL:CozyButton.Style.CREAM,()->{
             ClientConfig.MORNING.set(!ClientConfig.MORNING.get());
             ClientConfig.SPEC.save();
             rebuildWidgets();
@@ -152,7 +186,7 @@ public final class ReportScreen extends Screen {
 
         g.renderItem(new ItemStack(Items.WRITABLE_BOOK),x+11,y-18+10);
         Cozy.title(g,font,fit(t.getString("Name"),75),x+32,y-18+8);
-        Cozy.text(g,font,live?"Today":parent==null?"Morning":"Report",x+32,y-18+21,Cozy.CREAM);
+        Cozy.text(g,font,live?"Today":"Report",x+32,y-18+21,Cozy.CREAM);
         Cozy.round(g,x+224,y-18+9,66,19,Cozy.WOOD_DEEP);
         Cozy.center(g,font,fit("Day "+t.getLong("Day"),58),x+257,y-18+15,Cozy.GOLD_HI);
         metric(g,x+10,Items.EMERALD,"Earnings",""+gross,Cozy.TEAL,0);
@@ -185,7 +219,8 @@ public final class ReportScreen extends Screen {
             if(mx>=x+156 && mx<x+285 && my>=top && my<top+17) hovered=stack;
         }
         long change=(long)gross-t.getInt("Previous");
-        String info=partial?"Partial day • Full tracking begins tomorrow"
+        String info=t.getBoolean("Interrupted") ? (partial?"Interrupted day • Partial tracking":"Interrupted day • Recorded totals only")
+            :partial?"Partial day • Full tracking begins tomorrow"
             :live?"Estimate after wages and automatic bills"
             :!t.contains("Previous")?"Net is earnings less wages and auto bills"
             :change==0?"Earnings matched the previous day":Math.abs(change)+(change>0?" more":" fewer")+" emeralds than the day before";

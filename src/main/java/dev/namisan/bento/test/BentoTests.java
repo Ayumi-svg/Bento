@@ -22,10 +22,73 @@ import java.util.List;
 @GameTestHolder(Bento.MODID)
 @PrefixGameTestTemplate(false)
 public class BentoTests {
+    @GameTest(template="floor", batch="report_clock")
+    public static void reportSchedules(GameTestHelper h) {
+        var sl=h.getLevel();
+        long original=sl.getDayTime();
+        try {
+            int x=2;
+            for(String hours:List.of("day","night","custom","always")) {
+                sl.setDayTime(23999);
+                var r=shop(h,new BlockPos(x++,2,5));
+                r.shifts.configure(hours);
+                r.bonus(11);
+                r.reports.deduction(3);
+                var saved=r.saveWithId(sl.registryAccess());
+                sl.setDayTime(24000);
+                r.loadWithComponents(saved,sl.registryAccess());
+                r.bonus(7);
+                var pages=r.reports.pages(r);
+                var closed=pages.getCompound(1);
+                h.assertTrue(pages.size()==2 && closed.getInt("Gross")==11 && closed.getInt("Bills")==3
+                    && !closed.getBoolean("Interrupted") && r.today==7 && pages.getCompound(0).getInt("Bills")==0,
+                    "Dawn after reload: "+hours);
+                var unloaded=r.saveWithId(sl.registryAccess());
+                sl.setDayTime(54000);
+                r.loadWithComponents(unloaded,sl.registryAccess());
+                r.bonus(1);
+                var late=r.reports.pages(r);
+                h.assertTrue(late.size()==3 && late.getCompound(1).getBoolean("Interrupted")
+                    && late.getCompound(1).getInt("Gross")==7 && r.today==1,"Late reload: "+hours);
+            }
+        } finally {
+            sl.setDayTime(original);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="floor")
+    public static void interruptedReports(GameTestHelper h) {
+        var sl=h.getLevel();
+        long original=sl.getDayTime();
+        try {
+            var r=shop(h,new BlockPos(5,2,5));
+            sl.setDayTime(72001);
+            r.staff.add(java.util.UUID.randomUUID());
+            r.bonus(9);
+            sl.setDayTime(18000);
+            r.bonus(3);
+            h.assertTrue(r.today==12 && r.reports.pages(r).size()==1,"Rewind settled the till");
+            sl.setDayTime(24000);
+            r.bonus(2);
+            var first=r.reports.pages(r).getCompound(1);
+            h.assertTrue(first.getBoolean("Interrupted") && first.getInt("Gross")==12,"Lost rewind totals");
+            sl.setDayTime(120500);
+            r.bonus(4);
+            r.bonus(1);
+            var pages=r.reports.pages(r);
+            h.assertTrue(pages.size()==3 && pages.getCompound(1).getInt("Gross")==2
+                && pages.getCompound(1).getBoolean("Interrupted") && r.today==5 && r.till==19-2*RegisterBlockEntity.WAGE,
+                "Skipped days must settle just once");
+        } finally {
+            sl.setDayTime(original);
+        }
+        h.succeed();
+    }
+
     @GameTest(template="floor")
     public static void dailyNumbers(GameTestHelper h) {
         var r=shop(h,new BlockPos(5,2,5));
-        r.day=2;
         var c=customer(h,new BlockPos(4,2,4));
         var old=RegisterBlockEntity.economy;
         try {
@@ -50,9 +113,16 @@ public class BentoTests {
         r.score=0;
         r.reports.sale(true,4);
         var saved=r.saveWithId(h.getLevel().registryAccess());
+        var old=saved.getList("DailyReports",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        h.assertTrue(old.size()==5,"New reports must be bounded");
+        for(int i=5;i>=4;i--) {
+            var extra=new net.minecraft.nbt.CompoundTag();
+            extra.putLong("Day",i);
+            old.add(extra);
+        }
         var copy=new ShopReports(); copy.load(saved);
         var list=copy.pages(r);
-        h.assertTrue(list.size()==8 && list.getCompound(1).getLong("Day")==10 && list.getCompound(7).getLong("Day")==4,"History length/order");
+        h.assertTrue(list.size()==6 && list.getCompound(1).getLong("Day")==10 && list.getCompound(5).getLong("Day")==6,"History length/order");
         h.assertTrue(list.getCompound(0).getInt("Stars")==1 && list.getCompound(1).getInt("Stars")==5,"Closing stars must not change with live rating");
         h.assertTrue(list.getCompound(0).getInt("Tips")==4,"Current tips lost");
         saved.remove("DailyReports"); copy.load(saved);
