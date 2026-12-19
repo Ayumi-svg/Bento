@@ -189,3 +189,9 @@ The dawn card now says “Press O to open” using the current binding. Longer n
 - Rewards slow at 50 and 75. Earn five stars at 100 and retain them down to 95. Quiet days no longer drain points.
 - Correct change, quick meals, favorites, cravings and thoughtful service matter. Incorrect change and negative critic reviews no longer collect the normal sale bonus. Wage shortfalls affect the closing report.
 - Keep existing scores and sales history. Older days with no service snapshot stay sales-only.
+
+## 1.9.1 — Register header, team access and preview
+
+- The compact score badge lifts and animates the stars on hover. Click it for the full Service ring.
+- Invite nearby is owner-only and skips dead and spectating players. Team pages expose members beyond the first five rows.
+- Use `/bento dev preview` in a cheats-enabled singleplayer test world to try the side card and its shortcut.

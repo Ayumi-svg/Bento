@@ -695,9 +695,13 @@ public class RegisterBlockEntity extends BlockEntity {
         switch (action) {
             case A_REFRESH -> { BentoNet.refreshShop(p,this); return; }
             case A_INVITE -> {
+                if(owner==null || !isOwner(p)) {
+                    p.displayClientMessage(Component.literal("Only the shop owner can invite players."),true);
+                    break;
+                }
                 int n = 0;
                 for (ServerPlayer o : sl.players())
-                    if (o != p && o.distanceToSqr(p) < 10 * 10 && members.putIfAbsent(o.getUUID(), o.getGameProfile().getName()) == null) {
+                    if (o != p && o.isAlive() && !o.isSpectator() && o.distanceToSqr(p) <= 10 * 10 && members.putIfAbsent(o.getUUID(), o.getGameProfile().getName()) == null) {
                         n++;
                         o.displayClientMessage(Component.literal(p.getGameProfile().getName() + " added you to " + displayName() + "'s team!").withStyle(net.minecraft.ChatFormatting.GREEN), false);
                     }

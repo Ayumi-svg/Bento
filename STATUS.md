@@ -1,4 +1,4 @@
-# Bento 1.9.0 • Pre-release
+# Bento 1.9.1 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -10,4 +10,6 @@ Reputation and customer satisfaction are in the register and daily reports. Repu
 
 Next feature is the curated menu and dining overhaul. See ROADMAP.md. Keep scoring at the final outcome and avoid charging players twice for order failures.
 
-Verified 39 standalone Bento GameTests and 14 Due Date tests with this JAR installed. Checked the register and switching between Service and Sales with simulated visits at GUI scale 2. Live multiplayer and long-run balance still need playtesting.
+For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the 1.9.0 JAR installed. Checked the register and switching between Service and Sales with simulated visits at GUI scale 2. Live multiplayer and long-run balance still need playtesting.
+
+1.9.1 passed 40 standalone GameTests including a four-player team scenario on an embedded test server. Checked the compact badge, second team page, /bento dev preview and opening its sample report at GUI scale 2. Live remote clients and multiplayer latency remain untested.

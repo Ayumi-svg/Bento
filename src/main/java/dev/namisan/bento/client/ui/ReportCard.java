@@ -18,6 +18,7 @@ final class ReportCard {
     private static long age,last;
     private static boolean visible;
 
+    static boolean realNotice() { return active!=null && active.id()!=0; }
     static void clear() { active=null; age=last=0; visible=false; }
     static void dismiss(int id) { if(active!=null && active.id()==id) clear(); }
     static void show(int id,ListTag pages) {
@@ -41,7 +42,10 @@ final class ReportCard {
             || !ClientConfig.SHOW_CARDS.get() || mc.player==null || !mc.player.isAlive())) clear();
         if(mc.screen!=null || mc.options.hideGui) { last=0; visible=false; }
         while(BentoClient.REPORT.consumeClick()) {
-            if(visible && active!=null) ReportScreen.openNotice(active.id());
+            if(visible && active!=null) {
+                if(active.id()==0) ReportScreen.openSample();
+                else ReportScreen.openNotice(active.id());
+            }
         }
     }
 
@@ -63,7 +67,7 @@ final class ReportCard {
         Cozy.wood(g,0,0,191,54);
         Cozy.round(g,3,3,185,48,Cozy.CREAM);
         Cozy.round(g,5,5,181,15,Cozy.TEAL);
-        Cozy.text(g,f,active.interrupted()?"Recorded totals":"Daily report",10,9,Cozy.CREAM_HI);
+        Cozy.text(g,f,active.id()==0?"Report preview":active.interrupted()?"Recorded totals":"Daily report",10,9,Cozy.CREAM_HI);
         if(active.stars()>0) Cozy.stars(g,135,9,active.stars());
         g.renderItem(BOOK,9,26);
         Cozy.text(g,f,fit(f,active.name(),149),30,24,Cozy.TEXT);
@@ -74,7 +78,7 @@ final class ReportCard {
         String hint="Press "+binding+" to open";
         // Preserve the entire key name when the full instruction would crowd the total.
         if(f.width(hint)>94) hint="Press "+binding;
-        if(key.isUnbound() || f.width(hint)>94) hint="Open via chat";
+        if(key.isUnbound() || f.width(hint)>94) hint=active.id()==0?"Preview":"Open via chat";
         int width=Math.max(65,Math.min(94,f.width(hint))+8);
         int left=182-width;
         Cozy.text(g,f,fit(f,amount,left-44),40,37,active.net()<0?Cozy.RED_LO:Cozy.TEAL);

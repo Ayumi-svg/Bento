@@ -66,6 +66,46 @@ public final class ReportScreen extends Screen {
             .withStyle(style->style.withColor(Cozy.GOLD_HI & 0xffffff).withUnderlined(true).withClickEvent(click)));
     }
 
+    // Local test data only. Never insert a sample into the player's five real notices.
+    private static ListTag sample() {
+        var day=new CompoundTag();
+        day.putString("Name","Preview Café");
+        day.putLong("Day",1);
+        day.putInt("Stars",4);
+        day.putInt("Gross",78);
+        day.putLong("Net",74);
+        day.putInt("Wages",4);
+        day.putInt("Guests",12);
+        day.putInt("Meals",8);
+        var list=new ListTag();
+        list.add(day);
+        return list;
+    }
+
+    public static int preview() {
+        var mc=Minecraft.getInstance();
+        sync(mc);
+        if(mc.player==null) return 0;
+        String error=null;
+        if(mc.getSingleplayerServer()==null || !mc.player.hasPermissions(2))
+            error="Preview needs a singleplayer world with cheats enabled.";
+        else if(!ClientConfig.MORNING.get() || !ClientConfig.HUD.get() || !ClientConfig.SHOW_CARDS.get() || mc.options.hideGui)
+            error="Show the HUD, Shift Cards and Reports to preview.";
+        else if(ReportCard.realNotice() || !pending.isEmpty() || requested!=null)
+            error="A real report is ready. Try the preview after it closes.";
+        if(error!=null) {
+            mc.gui.getChat().addMessage(Component.literal(error));
+            return 0;
+        }
+        ReportCard.show(0,sample());
+        return 1;
+    }
+
+    static void openSample() {
+        requested=sample();
+        ReportCard.dismiss(0);
+    }
+
     public static int openNotice(int id) {
         var mc=Minecraft.getInstance();
         sync(mc);

@@ -25,7 +25,9 @@ public class ShopScreen extends Screen {
     static final int W = 300, H = 214;
     private final BlockPos pos;
     private CompoundTag data;
-    private int tab;
+    private int tab, teamPage;
+    private boolean badgeHover;
+    private long badgeSince;
     private long openedAt;
     private long tabAt;
     private int x0, y0;
@@ -63,7 +65,7 @@ public class ShopScreen extends Screen {
                 open ? (data.getBoolean("Trading") ? CozyButton.Style.GREEN : CozyButton.Style.STEEL) : CozyButton.Style.RED, () -> send(RegisterBlockEntity.A_TOGGLE_OPEN, ""));
         addRenderableWidget(toggle);
         if(data.getBoolean("CanRename")) {
-            CozyButton rename=new CozyButton(x0+129,y0+9,18,18,Component.empty(),
+            CozyButton rename=new CozyButton(x0+132,y0+9,18,18,Component.empty(),
                 CozyButton.Style.TAB,()->minecraft.setScreen(new RenameScreen(this,data.getString("CustomName"),
                     name->send(RegisterBlockEntity.A_RENAME,name))));
             rename.icon(new ItemStack(Items.NAME_TAG));
@@ -101,6 +103,9 @@ public class ShopScreen extends Screen {
             boolean owner = data.getBoolean("IsOwner");
             CozyButton inv = new CozyButton(cx + 8, cy + 4, 120, 18, Component.literal("Invite nearby"), CozyButton.Style.GREEN, () -> send(RegisterBlockEntity.A_INVITE, ""));
             inv.icon(new ItemStack(Items.NAME_TAG));
+            inv.active=owner;
+            inv.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                owner?"Add all nearby players within 10 blocks":"Only the owner can invite players")));
             addRenderableWidget(inv);
             boolean locked = data.getBoolean("Locked");
             CozyButton lock = new CozyButton(cx + 136, cy + 4, 136, 18, Component.literal(locked ? "Team only" : "Anyone can help"),
@@ -108,8 +113,16 @@ public class ShopScreen extends Screen {
             lock.active = owner;
             addRenderableWidget(lock);
             ListTag mem = data.getList("Members", Tag.TAG_COMPOUND);
-            for (int i = 0; i < Math.min(5, mem.size()) && owner; i++) {
-                CompoundTag m = mem.getCompound(i);
+            int last=Math.max(0,(mem.size()-1)/5);
+            teamPage=Math.min(teamPage,last);
+            if(last>0) {
+                addRenderableWidget(new CozyButton(cx+199,cy+128,18,15,Component.literal("<"),CozyButton.Style.WOOD,
+                    ()->{ teamPage--; rebuild(); })).active=teamPage>0;
+                addRenderableWidget(new CozyButton(cx+254,cy+128,18,15,Component.literal(">"),CozyButton.Style.WOOD,
+                    ()->{ teamPage++; rebuild(); })).active=teamPage<last;
+            }
+            for (int i = 0; i < Math.min(5, mem.size()-teamPage*5) && owner; i++) {
+                CompoundTag m = mem.getCompound(teamPage*5+i);
                 if (m.getBoolean("Owner")) continue;
                 String id = m.getString("Id");
                 addRenderableWidget(new CozyButton(x0 + W - 66, cy + 44 + i * 16, 44, 13, Component.literal("Remove"), CozyButton.Style.RED, () -> send(RegisterBlockEntity.A_REMOVE_MEMBER, id)));
@@ -138,8 +151,30 @@ public class ShopScreen extends Screen {
         }
     }
 
+    private void drawServiceBadge(GuiGraphics g,int mx,int my) {
+        boolean over=overService(mx,my);
+        long now=Util.getMillis();
+        if(over!=badgeHover) { badgeHover=over; badgeSince=now; }
+        UiPops.hover(x0+155,y0+8,over);
+        float t=Math.clamp((now-badgeSince)/220f,0f,1f);
+        float lift=over?Cozy.easeOutBack(t):1-t;
+        g.pose().pushPose();
+        g.pose().translate(x0+190,y0+18-lift,0);
+        float scale=1+.045f*lift;
+        g.pose().scale(scale,scale,1);
+        Cozy.round(g,-35,-9,70,20,Cozy.WOOD_DEEP);
+        Cozy.round(g,-35,-10,70,19,Cozy.blend(Cozy.WOOD_LO,Cozy.TEAL,Math.min(1,lift)));
+        Cozy.round(g,-33,-8,19,15,Cozy.CREAM_HI);
+        Cozy.center(g,font,""+data.getInt("Score"),-23,-4,Cozy.TEXT);
+        for(int i=0;i<5;i++) {
+            float wave=over?Math.clamp((now-badgeSince-i*55)/200f,0f,1f):0;
+            Cozy.star(g,-11+i*9,-4-Math.round(3*(float)Math.sin(wave*Math.PI)),i<data.getInt("Stars"));
+        }
+        g.pose().popPose();
+    }
+
     private boolean overService(double mx,double my) {
-        return mx>=x0+151 && mx<x0+225 && my>=y0+5 && my<y0+31;
+        return mx>=x0+155 && mx<x0+225 && my>=y0+8 && my<y0+28;
     }
 
     @Override public boolean mouseClicked(double mx,double my,int button) {
@@ -165,15 +200,12 @@ public class ShopScreen extends Screen {
         g.pose().translate(x0 + 10, y0 + 9, 0);
         g.renderItem(new ItemStack(BentoRegistry.REGISTER.get()), 0, 0);
         g.pose().popPose();
-        Cozy.title(g, font, clip(data.getString("Name").isEmpty() ? "Bento Shop" : data.getString("Name"), data.getBoolean("CanRename") ? 95 : 116), x0 + 30, y0 + 10);
+        Cozy.title(g, font, clip(data.getString("Name").isEmpty() ? "Bento Shop" : data.getString("Name"), data.getBoolean("CanRename") ? 98 : 120), x0 + 30, y0 + 10);
         String owner = data.getString("Owner");
         String level = data.getString("LevelName");
         String sub = level + (owner.isEmpty() ? "" : " - " + owner);
-        Cozy.text(g, font, clip(sub, data.getBoolean("CanRename") ? 95 : 116), x0 + 30, y0 + 21, Cozy.CREAM_LO);
-        Cozy.round(g,x0+151,y0+5,74,26,Cozy.CREAM);
-        ServiceView.ring(g,font,x0+164,y0+18,11,data.getInt("Score"),1);
-        Cozy.stars(g,x0+178,y0+10,data.getInt("Stars"));
-        Cozy.center(g,font,"Service",x0+200,y0+20,Cozy.TEAL);
+        Cozy.text(g, font, clip(sub, data.getBoolean("CanRename") ? 98 : 120), x0 + 30, y0 + 21, Cozy.CREAM_LO);
+        drawServiceBadge(g,mx,my);
         // body card
         Cozy.card(g, x0 + 8, y0 + 54, W - 16, H - 62);
         float slide = Math.min(1f, (Util.getMillis() - tabAt) / 160f);
@@ -190,8 +222,8 @@ public class ShopScreen extends Screen {
         for (var r : renderables) r.render(g, mx, my, pt);
         g.pose().popPose();
         if(overService(mx,my))
-            g.renderTooltip(font,Component.literal(ServiceView.goal(data.getInt("Score"),data.getInt("Stars"))+"  •  Click for details"),mx,my);
-        if(mx>=x0+29 && mx<x0+(data.getBoolean("CanRename")?129:148) && my>=y0+7 && my<y0+30)
+            g.renderTooltip(font,Component.literal("Service • "+ServiceView.goal(data.getInt("Score"),data.getInt("Stars"))+" • Click to view"),mx,my);
+        if(mx>=x0+29 && mx<x0+(data.getBoolean("CanRename")?132:152) && my>=y0+7 && my<y0+30)
             g.renderTooltip(font,Component.literal(my<y0+19 ? data.getString("Name") : sub),mx,my);
     }
 
@@ -361,8 +393,8 @@ public class ShopScreen extends Screen {
         Cozy.center(g,font,"Rang up",cx+135,cy+30,Cozy.TEAL);
         Cozy.center(g,font,"Collected",cx+193,cy+30,Cozy.TEXT_SOFT);
         ListTag mem = data.getList("Members", Tag.TAG_COMPOUND);
-        for (int i = 0; i < Math.min(5, mem.size()); i++) {
-            CompoundTag m = mem.getCompound(i);
+        for (int i = 0; i < Math.min(5, mem.size()-teamPage*5); i++) {
+            CompoundTag m = mem.getCompound(teamPage*5+i);
             int y = cy + 44 + i * 16;
             Cozy.round(g, cx + 4, y, W - 28, 14, i % 2 == 0 ? Cozy.CREAM_LO : Cozy.CREAM_HI);
             Cozy.round(g, cx + 8, y + 4, 6, 6, m.getBoolean("Online") ? Cozy.GREEN : Cozy.GREY);
@@ -372,7 +404,8 @@ public class ShopScreen extends Screen {
             number(g,m.getInt("Collected"),cx+193,y+3,52,Cozy.TEXT_SOFT);
         }
         String note = data.getBoolean("Locked") ? "Only the team can run this shop." : "Anyone who helps joins the team.";
-        Cozy.text(g, font, clip(note, W - 36), cx + 8, cy + 132, Cozy.TEXT_SOFT);
+        if(mem.size()>5) Cozy.center(g,font,(teamPage+1)+" of "+((mem.size()+4)/5),cx+235,cy+132,Cozy.TEXT);
+        Cozy.text(g,font,clip(note,mem.size()>5?186:W-36),cx+8,cy+132,Cozy.TEXT_SOFT);
     }
 
     private void hireCard(GuiGraphics g, int x, int y, String title, String sub, ItemStack icon) {

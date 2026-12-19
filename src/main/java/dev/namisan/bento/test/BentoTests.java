@@ -22,6 +22,64 @@ import java.util.List;
 @GameTestHolder(Bento.MODID)
 @PrefixGameTestTemplate(false)
 public class BentoTests {
+    @GameTest(template="floor",batch="team_invite")
+    public static void teamInvites(GameTestHelper h) {
+        var r=shop(h,new BlockPos(5,2,5));
+        var owner=h.makeMockServerPlayerInLevel();
+        var guest=h.makeMockServerPlayerInLevel();
+        var other=h.makeMockServerPlayerInLevel();
+        // GameTestHelper's mock overrides isSpectator() to always return false.
+        var profile=new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Observer");
+        var cookie=net.minecraft.server.network.CommonListenerCookie.createInitial(profile,false);
+        var server=h.getLevel().getServer();
+        var spectator=new net.minecraft.server.level.ServerPlayer(server,h.getLevel(),profile,cookie.clientInformation());
+        var connection=new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        server.getPlayerList().placeNewPlayer(connection,spectator,cookie);
+        var pos=r.getBlockPos().getCenter();
+        owner.setPos(pos);
+        guest.setPos(pos.add(10,0,0));
+        other.setPos(pos.add(10.5,0,0));
+        spectator.setPos(pos);
+        spectator.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+        h.assertTrue(spectator.isSpectator(),"Test player must be a spectator");
+        r.setOwner(owner);
+        r.action(owner,RegisterBlockEntity.A_TOGGLE_LOCK,"");
+        h.assertTrue(!r.canUse(guest),"Team lock must stop auto-join");
+        r.action(owner,RegisterBlockEntity.A_INVITE,"");
+        h.assertTrue(r.isMember(guest) && r.canUse(guest),"Invite at ten blocks must grant access");
+        h.assertTrue(!r.isMember(other),"Distant player joined");
+        h.assertTrue(!r.isMember(spectator),"Spectator joined");
+        server.getPlayerList().remove(spectator);
+        r.contrib.put(guest.getUUID(),new int[]{23,7});
+        int count=r.members.size();
+        r.action(owner,RegisterBlockEntity.A_INVITE,"");
+        h.assertTrue(r.members.size()==count,"Repeat invite duplicated a teammate");
+        guest.setPos(pos);
+        other.setPos(pos);
+        r.action(guest,RegisterBlockEntity.A_INVITE,"");
+        r.action(guest,RegisterBlockEntity.A_TOGGLE_LOCK,"");
+        h.assertTrue(r.membersOnly && !r.isMember(other),"Only owners can expand the team or unlock");
+        var access=h.getLevel().registryAccess();
+        var saved=r.saveWithId(access);
+        r.members.clear();
+        r.loadWithComponents(saved,access);
+        h.assertTrue(r.isOwner(owner) && r.membersOnly && r.isMember(guest)
+            && r.contrib.get(guest.getUUID())[0]==23,"Reload lost membership or contributions");
+        r.action(owner,RegisterBlockEntity.A_INVITE,"");
+        h.assertTrue(r.isMember(other),"Newly nearby player was skipped");
+        r.action(other,RegisterBlockEntity.A_REMOVE_MEMBER,guest.getUUID().toString());
+        h.assertTrue(r.isMember(guest),"Member removed another player");
+        r.action(owner,RegisterBlockEntity.A_REMOVE_MEMBER,guest.getUUID().toString());
+        r.till=12;
+        r.action(guest,RegisterBlockEntity.A_COLLECT,"");
+        h.assertTrue(r.till==12 && !r.isMember(guest),"Removed member retained access");
+        r.action(other,RegisterBlockEntity.A_COLLECT,"");
+        h.assertTrue(r.till==0,"Invited teammate could not collect");
+        for(var player:List.of(owner,guest,other)) server.getPlayerList().remove(player);
+        h.succeed();
+    }
+
     @GameTest(template="floor",batch="rep_dawn")
     public static void payrollAndQuietDays(GameTestHelper h) {
         var sl=h.getLevel();
@@ -714,18 +772,20 @@ public class BentoTests {
         h.succeedWhen(() -> h.assertTrue(r.served >= 1, "raised register never made a sale"));
     }
 
-    @GameTest(template = "floor", timeoutTicks = 3000)
+    @GameTest(template="outdoor",skyAccess=true,timeoutTicks=3000,batch="day_shop")
     public static void customersArriveOnTheirOwn(GameTestHelper h) {
         h.getLevel().setDayTime(1000);
-        RegisterBlockEntity r = shop(h, new BlockPos(8, 2, 8));
-        BlockPos shelfPos = new BlockPos(8, 2, 13);
-        h.setBlock(shelfPos, facing(BentoRegistry.SHELF.get().defaultBlockState(), Direction.NORTH));
-        ShelfBlockEntity shelf = h.getBlockEntity(shelfPos);
-        shelf.setItem(0, new ItemStack(Items.BREAD, 64));
-        var p = h.makeMockServerPlayerInLevel();
-        p.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(8, 2, 3)));
-        h.succeedWhen(() -> h.assertTrue(!h.getLevel().getEntitiesOfClass(CustomerEntity.class,
-                new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(8, 2, 8))).inflate(40)).isEmpty(), "no customer showed up"));
+        // Spawn positions need open sky and a clear 16–28 block approach without other players.
+        for(int x=1;x<=62;x++) for(int z=1;z<=62;z++)
+            h.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+        var r=shop(h,new BlockPos(32,2,32));
+        var shelfPos=new BlockPos(32,2,37);
+        h.setBlock(shelfPos,facing(BentoRegistry.SHELF.get().defaultBlockState(),Direction.NORTH));
+        ShelfBlockEntity shelf=h.getBlockEntity(shelfPos);
+        shelf.setItem(0,new ItemStack(Items.BREAD,64));
+        var p=h.makeMockServerPlayerInLevel();
+        p.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(32,2,27)));
+        h.succeedWhen(()->h.assertTrue(!r.customerIds().isEmpty(),"No daytime customer at this shop"));
     }
 
     @GameTest(template = "floor", timeoutTicks = 1600)
