@@ -178,3 +178,7 @@ All schedules share a dawn cutoff. Rewinding carries open totals forward. Skippi
 ## 1.8.4 — Dawn report cards
 
 Players who stay awake can see the closing rating and net emeralds in a side card. Press O to open the full report. Several shops share one card with a combined net. Staff messages get priority, and the chat link stays available after the card expires.
+
+## 1.8.5 — Clearer report shortcut
+
+The dawn card now says “Press O to open” using the current binding. Longer names get a shorter prompt. Unbound or exceptionally long bindings point to the chat link.

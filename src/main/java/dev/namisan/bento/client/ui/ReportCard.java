@@ -69,11 +69,17 @@ final class ReportCard {
         Cozy.text(g,f,fit(f,active.name(),149),30,24,Cozy.TEXT);
         String amount=active.partial()?"Partial": "Net "+(active.net()>0?"+":"")+active.net();
         Cozy.gem(g,31,38);
-        Cozy.text(g,f,fit(f,amount,74),40,37,active.net()<0?Cozy.RED_LO:Cozy.TEAL);
-        Cozy.round(g,117,35,65,12,Cozy.WOOD_DEEP);
         var key=BentoClient.REPORT;
-        String hint=key.isUnbound()?"See chat":key.getTranslatedKeyMessage().getString()+" • Open";
-        Cozy.center(g,f,fit(f,hint,59),149,37,Cozy.GOLD_HI);
+        String binding=key.getTranslatedKeyMessage().getString();
+        String hint="Press "+binding+" to open";
+        // Preserve the entire key name when the full instruction would crowd the total.
+        if(f.width(hint)>94) hint="Press "+binding;
+        if(key.isUnbound() || f.width(hint)>94) hint="Open via chat";
+        int width=Math.max(65,Math.min(94,f.width(hint))+8);
+        int left=182-width;
+        Cozy.text(g,f,fit(f,amount,left-44),40,37,active.net()<0?Cozy.RED_LO:Cozy.TEAL);
+        Cozy.round(g,left,35,width,12,Cozy.WOOD_DEEP);
+        Cozy.center(g,f,fit(f,hint,width-8),left+width/2,37,Cozy.GOLD_HI);
         g.fill(6,49,6+(int)(179*(DURATION-age)/DURATION),51,Cozy.GOLD);
         g.pose().popPose();
     }

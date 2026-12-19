@@ -1,4 +1,4 @@
-# Bento 1.8.4 • Pre-release
+# Bento 1.8.5 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -9,3 +9,4 @@ Due Date is optional. The auxiliary art-generators folder is separate from the g
 Next feature is reputation and customer satisfaction. See ROADMAP.md.
 
 Verification for 1.8.4: 34 standalone GameTests passed. In-game sample packets verified a single shop, a grouped loss and opening with O at GUI scale 2. Live multiplayer dawn, staff timing and paired Due Date remain manual checks.
+Verification for 1.8.5: 34 standalone GameTests passed. Checked O and Right Shift on the same visible report card in Minecraft at GUI scale 2.
