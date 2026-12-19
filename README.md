@@ -1,1 +1,136 @@
-# Bento
+# Bento (NeoForge 1.21.1)
+
+**1.8.2 · Pumpkyy · All Rights Reserved**
+
+Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
+eat at your tables and pay in emeralds.
+
+Works independently. For a shop economy with recurring bills, pair it with [Due Date](https://github.com/Ayumi-svg/Due-Date).
+
+[Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## Getting started
+1. Stand where your cashier will stand and place the **Cash Register**. Customers line up on the
+   other side (the side with the green price screen).
+2. Put **Display Shelves** (goods) and/or a **Serving Counter** (food and drinks) within 12 blocks.
+3. For a restaurant: **Dining Tables** with **Dining Chairs** beside them.
+4. During scheduled hours, customers walk in from 16-28 blocks away.
+
+## Blocks
+- **Cash Register**: the shop itself. Everything within 12 blocks belongs to it.
+  Right-click: shop book (Overview, Staff, Team, Ledger, Hours). When a customer waits at the
+  front and you have no cashier, right-click opens the checkout (Enter rings it up).
+  Sneak + right-click always opens the shop book.
+- **Display Shelf**: 6 slots. Each slot sells "N items for P emeralds".
+  Green tag = fair, gold = pricey (fewer buyers), red = nobody buys. Click a tag
+  to reset it to the fair price. Shift-click +/- to step by 5.
+- **Serving Counter**: food and drinks placed here is the restaurant menu.
+- **Dining Table + Dining Chair**: chairs next to a table become seats.
+  Chairs turn to face a table automatically when placed next to one. Tables join up into one big
+  table (shared top, legs only on the outer corners).
+- **Market Crate** (produce stall) and **Pastry Case** (glass bakery case): sell exactly like shelves.
+- **Menu Board**: hang it on a wall; it shows what's on your serving counters with prices.
+- **Shop Sign**: OPEN / CLOSED. Flip it to open or close the shop; it follows the register too.
+- Right-click a shelf, crate, case or counter while holding items to stock them straight in.
+- The Serving Counter takes food, drinks, cakes, pies and feasts (Farmer's Delight etc.).
+
+## Works with furniture mods
+A seat holds one person: customers skip seats that are taken (they look for another free one), and
+players can't sit on a seat a customer is using. Customers sit on any chair, stool or bench next to any table: Bento's own, or from other mods
+(found by block name, e.g. "..._chair" next to "..._table"). Crafting/enchanting tables and other
+workstations are ignored. Pack makers can fine-tune with block tags:
+- `bento:seats`, `bento:tables`: add blocks that should count (pre-filled, optional entries for
+  Handcrafted, Macaw's Furniture, Another Furniture and Refurbished Furniture)
+- `bento:not_furniture`: exclude blocks that only look like furniture by name
+
+## Price tags
+- Green: about 85-100% of shoppers buy. Gold: still sells, to roughly 25-80% of shoppers
+  (pricier = fewer). Red: almost nobody buys.
+- Hover a tag to see the exact chance and the fair price. Click it to reset to fair.
+
+## Growing your business (never stops)
+After Stall, Shop (1,000), Bistro (5,000), Restaurant (15,000) and Famous (40,000) come Famous 2,
+3, 4... forever (each needs 1.6x more lifetime earnings). Every level brings more customers at once
+(up to `maxCustomersPerShop`, default 12), faster arrivals, richer wallets (+15% per level past
+Famous), bigger baskets, more waiters and higher prices (+5% per level).
+
+It also gets harder: customers are less patient (down to 60%), food critics show up more often, and
+famous shops lose rating faster each day, so you have to keep service quick and shelves stocked.
+
+Rough income of a well-stocked 3-star shop, per 7 in-game days: Stall ~1,100, Bistro ~2,800,
+Famous ~6,300, Famous 3 ~14,000, Famous 6 ~30,000, still growing after that.
+
+## Your shop is never lost
+Breaking the register packs the whole shop into the item: till, level, stats, team, settings and
+staff. Place it anywhere and your staff walk over to the new spot. The owner can select the name tag in
+the shop header, enter up to 32 characters and press Enter or Save. Choose Default then Save to
+restore the automatic name. You can still rename the register in an anvil.
+
+## Playing together
+Anyone who helps run an unlocked shop joins its team automatically. The owner can lock it to the
+team, invite nearby players and remove members. The Team tab shows who rang up and collected what.
+Online teammates receive level-up messages. Sleeping teammates can see reports on waking.
+
+## Feelings
+Diners show how their meal went with a bubble: heart, smile, meh, angry, or a sweat drop when
+they get impatient. While eating they lift the food to their mouth and chew. Happy customers do a
+big bouncy hop. Reviews appear in the shop book.
+
+## Customers
+- Come during scheduled hours while the shop is open and a player is within 48 blocks.
+- Shoppers visit 1-3 stocked shelves, then queue at the register.
+- Diners sit, order a dish from the counter (a bubble shows it), eat and pay at the table.
+  Serve them yourself by right-clicking them with the dish, or hire a waiter.
+- Waiting too long lowers your star rating; quick service raises it.
+  More stars = more customers with fuller wallets.
+
+## Prices (works with any mod)
+Every item gets a fair value from its recipes: raw materials have a base value, and anything
+crafted, cooked or smithed is worth what went into it plus a bit for the work. Cooking adds the
+most, dishes with many ingredients get up to double, and food is never worth less than how filling
+it is. Potions are priced by their effects, enchanted gear and books by their enchantments (rarer
+= pricier). Meals served at a table earn extra.
+
+With the default `priceMultiplier = 3.0` (config/bento-common.toml): raw beef ~1, steak ~4
+(meal 7), rabbit stew ~7 (meal 13), cake ~4.5, diamond 12, diamond pickaxe ~40, diamond
+chestplate ~96, netherite sword ~196, elytra ~240, Strength II potion ~18, Mending book ~15.
+Raise the multiplier if your pack has big things to buy; customer wallets scale with it.
+
+**Food price boost:** an extra multiplier for food, drinks, cakes and meals only (default 1.0). Set it
+to 2.0 and food sells for double while gear stays the same. Customers carry bigger wallets to match.
+
+**Changing settings:** Mods menu -> Bento -> Config (or edit config/bento-common.toml). Prices update
+the moment you save, no restart needed. In a modpack, ship your tuned config/bento-common.toml and
+everyone gets your numbers.
+
+Anything can be sold except emeralds, creative-only items (spawn eggs, command blocks, debug
+stick...) and items in the `bento:unsellable` tag.
+
+## Challenge
+- **Shop levels** from lifetime earnings: Stall, Shop (300), Bistro (1,500), Restaurant (5,000),
+  Famous (12,000). Higher levels bring more customers, fuller wallets and more waiter slots.
+- **Today's craving**: one category sells for up to 40% more each day, and diners prefer it.
+- **Demand fatigue**: selling the same item all day makes it less popular. Vary your stock.
+- **Rush hour** around noon: customers come twice as fast and are less patient.
+- **Food critics** (3+ stars, rare, with a star overhead): serve them fast for triple pay and a big
+  rating boost, or slowly for a big drop.
+- **Till game** (optional, toggle in the shop book): scan each item, then count back the change.
+  Perfect and quick = tip and a heart. Too much = you lose the difference (they look puzzled).
+  Too little = an angry customer and a worse rating.
+
+## Waiter HUD
+A little waiter in the corner shows the nearest shop: level, stars, till, shoppers, line, diners,
+tables waiting for food, today's craving, and alerts like "Customer at the register!".
+Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in config/bento-client.toml.
+
+## Staff (hired from the till, 8 emeralds)
+- **Cashier** (teal cap, caramel vest): rings up the line. Max 1.
+- **Waiter** (maroon vest, teal apron, bow tie): carries dishes from the counter to diners. 1 slot, more at Bistro and Famous.
+- Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
+
+## Building
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.8.2.jar
+`./gradlew runGameTestServer` runs the end-to-end shop tests.
+
+## Release
+Published by Pumpkyy. All Rights Reserved. See LICENSE.

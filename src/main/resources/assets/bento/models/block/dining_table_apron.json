@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "bento:block/dining_table_apron",
+  "particle": "bento:block/dining_table_apron"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    11,
+    1
+   ],
+   "to": [
+    16,
+    13,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      1.0
+     ],
+     "texture": "#all"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      1.0
+     ],
+     "texture": "#all"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      1.0,
+      0.75,
+      2.0
+     ],
+     "texture": "#all"
+    },
+    "west": {
+     "uv": [
+      0.75,
+      1.0,
+      1.5,
+      2.0
+     ],
+     "texture": "#all"
+    },
+    "up": {
+     "uv": [
+      1.5,
+      1.0,
+      9.5,
+      1.75
+     ],
+     "texture": "#all"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      2.0,
+      8.0,
+      2.75
+     ],
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

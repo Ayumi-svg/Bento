@@ -1,0 +1,578 @@
+{
+ "replace": false,
+ "values": [
+  "bento:dining_chair",
+  {
+   "id": "handcrafted:oak_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:oak_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:oak_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:oak_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:oak_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:oak_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:oak_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:spruce_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:spruce_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:spruce_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:spruce_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:spruce_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:spruce_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:spruce_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:birch_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:birch_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:birch_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:birch_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:birch_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:birch_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:birch_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:jungle_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:jungle_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:jungle_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:jungle_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:jungle_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:jungle_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:jungle_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:acacia_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:acacia_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:acacia_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:acacia_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:acacia_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:acacia_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:acacia_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:dark_oak_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:dark_oak_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:dark_oak_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:dark_oak_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:dark_oak_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:dark_oak_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:dark_oak_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:mangrove_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:mangrove_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:mangrove_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:mangrove_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:mangrove_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:mangrove_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:mangrove_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:cherry_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:cherry_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:cherry_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:cherry_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:cherry_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:cherry_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:cherry_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:bamboo_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:bamboo_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:bamboo_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:bamboo_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:bamboo_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:bamboo_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:bamboo_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:crimson_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:crimson_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:crimson_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:crimson_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:crimson_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:crimson_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:crimson_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_classic_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:warped_chair",
+   "required": false
+  },
+  {
+   "id": "handcrafted:warped_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:warped_chair",
+   "required": false
+  },
+  {
+   "id": "another_furniture:warped_stool",
+   "required": false
+  },
+  {
+   "id": "another_furniture:warped_bench",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:warped_chair",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:warped_stool",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_chair_wood",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_modern_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_striped_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_stool_chair",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_classic_chair",
+   "required": false
+  }
+ ]
+}

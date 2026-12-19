@@ -1,0 +1,402 @@
+{
+ "replace": false,
+ "values": [
+  "bento:dining_table",
+  {
+   "id": "handcrafted:oak_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:oak_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:oak_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:oak_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:oak_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:spruce_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:spruce_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:spruce_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:spruce_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:spruce_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:birch_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:birch_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:birch_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:birch_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:birch_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:jungle_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:jungle_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:jungle_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:jungle_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:jungle_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:acacia_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:acacia_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:acacia_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:acacia_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:acacia_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:dark_oak_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:dark_oak_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:dark_oak_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:dark_oak_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:dark_oak_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:mangrove_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:mangrove_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:mangrove_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:mangrove_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:mangrove_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:cherry_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:cherry_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:cherry_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:cherry_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:cherry_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:bamboo_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:bamboo_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:bamboo_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:bamboo_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:bamboo_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:crimson_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:crimson_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:crimson_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:crimson_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:crimson_modern_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:warped_table",
+   "required": false
+  },
+  {
+   "id": "handcrafted:warped_dining_bench",
+   "required": false
+  },
+  {
+   "id": "another_furniture:warped_table",
+   "required": false
+  },
+  {
+   "id": "refurbished_furniture:warped_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_coffee_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_end_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_glass_table",
+   "required": false
+  },
+  {
+   "id": "mcwfurnitures:warped_modern_table",
+   "required": false
+  }
+ ]
+}

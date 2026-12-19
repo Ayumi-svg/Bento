@@ -1,0 +1,52 @@
+{
+  "ui.hover1": {
+    "sounds": [
+      "bento:ui/hover_01"
+    ]
+  },
+  "ui.hover2": {
+    "sounds": [
+      "bento:ui/hover_02"
+    ]
+  },
+  "ui.hover3": {
+    "sounds": [
+      "bento:ui/hover_03"
+    ]
+  },
+  "ui.press1": {
+    "sounds": [
+      "bento:ui/press_01"
+    ]
+  },
+  "ui.press2": {
+    "sounds": [
+      "bento:ui/press_02"
+    ]
+  },
+  "ui.press3": {
+    "sounds": [
+      "bento:ui/press_03"
+    ]
+  },
+  "ui.glide1": {
+    "sounds": [
+      "bento:ui/release_01"
+    ]
+  },
+  "ui.glide2": {
+    "sounds": [
+      "bento:ui/release_02"
+    ]
+  },
+  "ui.glide3": {
+    "sounds": [
+      "bento:ui/release_03"
+    ]
+  },
+  "ui.star": {
+    "sounds": [
+      "bento:ui/star_pop"
+    ]
+  }
+}
