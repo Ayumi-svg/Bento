@@ -195,3 +195,8 @@ The dawn card now says “Press O to open” using the current binding. Longer n
 - The compact score badge lifts and animates the stars on hover. Click it for the full Service ring.
 - Invite nearby is owner-only and skips dead and spectating players. Team pages expose members beyond the first five rows.
 - Use `/bento dev preview` in a cheats-enabled singleplayer test world to try the side card and its shortcut.
+
+## 1.9.2 — Team and notification spacing
+
+- Aligned the five stars with the right edge of the report shortcut.
+- The Team tab moves both totals right when Remove buttons are unnecessary. Long player names and the owner label scale together.

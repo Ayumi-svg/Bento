@@ -390,18 +390,29 @@ public class ShopScreen extends Screen {
     private void team(GuiGraphics g) {
         int cx = x0 + 10, cy = y0 + 58;
         Cozy.text(g, font, "Team", cx + 8, cy + 30, Cozy.TEXT);
-        Cozy.center(g,font,"Rang up",cx+135,cy+30,Cozy.TEAL);
-        Cozy.center(g,font,"Collected",cx+193,cy+30,Cozy.TEXT_SOFT);
         ListTag mem = data.getList("Members", Tag.TAG_COMPOUND);
+        // Only owners with teammates need a column for Remove.
+        boolean actions=data.getBoolean("IsOwner") && mem.stream().anyMatch(t->!((CompoundTag)t).getBoolean("Owner"));
+        int rung=cx+(actions?145:178), collected=cx+(actions?199:243);
+        Cozy.center(g,font,"Rang up",rung,cy+30,Cozy.TEAL);
+        Cozy.center(g,font,"Collected",collected,cy+30,Cozy.TEXT_SOFT);
         for (int i = 0; i < Math.min(5, mem.size()-teamPage*5); i++) {
             CompoundTag m = mem.getCompound(teamPage*5+i);
             int y = cy + 44 + i * 16;
             Cozy.round(g, cx + 4, y, W - 28, 14, i % 2 == 0 ? Cozy.CREAM_LO : Cozy.CREAM_HI);
             Cozy.round(g, cx + 8, y + 4, 6, 6, m.getBoolean("Online") ? Cozy.GREEN : Cozy.GREY);
-            String name = m.getString("Name") + (m.getBoolean("Owner") ? "  (owner)" : "");
-            Cozy.text(g, font, clip(name, 86), cx + 18, y + 3, Cozy.TEXT);
-            number(g,m.getInt("Rung"),cx+135,y+3,50,Cozy.TEAL);
-            number(g,m.getInt("Collected"),cx+193,y+3,52,Cozy.TEXT_SOFT);
+            String name=m.getString("Name");
+            String role=m.getBoolean("Owner")?" (owner)":"";
+            int available=rung-28-(cx+18);
+            float scale=Math.min(1f,available/(float)Math.max(1,font.width(name+role)));
+            g.pose().pushPose();
+            g.pose().translate(cx+18,y+7,0);
+            g.pose().scale(scale,scale,1);
+            Cozy.text(g,font,name,0,-4,Cozy.TEXT);
+            if(!role.isEmpty()) Cozy.text(g,font,role,font.width(name),-4,Cozy.TEAL);
+            g.pose().popPose();
+            number(g,m.getInt("Rung"),rung,y+3,48,Cozy.TEAL);
+            number(g,m.getInt("Collected"),collected,y+3,48,Cozy.TEXT_SOFT);
         }
         String note = data.getBoolean("Locked") ? "Only the team can run this shop." : "Anyone who helps joins the team.";
         if(mem.size()>5) Cozy.center(g,font,(teamPage+1)+" of "+((mem.size()+4)/5),cx+235,cy+132,Cozy.TEXT);

@@ -68,7 +68,9 @@ final class ReportCard {
         Cozy.round(g,3,3,185,48,Cozy.CREAM);
         Cozy.round(g,5,5,181,15,Cozy.TEAL);
         Cozy.text(g,f,active.id()==0?"Report preview":active.interrupted()?"Recorded totals":"Daily report",10,9,Cozy.CREAM_HI);
-        if(active.stars()>0) Cozy.stars(g,135,9,active.stars());
+        // Align the last star and shortcut with the same inset from the teal header.
+        int right=182;
+        if(active.stars()>0) Cozy.stars(g,right-(4*9+7),9,active.stars());
         g.renderItem(BOOK,9,26);
         Cozy.text(g,f,fit(f,active.name(),149),30,24,Cozy.TEXT);
         String amount=active.partial()?"Partial": "Net "+(active.net()>0?"+":"")+active.net();
@@ -80,7 +82,7 @@ final class ReportCard {
         if(f.width(hint)>94) hint="Press "+binding;
         if(key.isUnbound() || f.width(hint)>94) hint=active.id()==0?"Preview":"Open via chat";
         int width=Math.max(65,Math.min(94,f.width(hint))+8);
-        int left=182-width;
+        int left=right-width;
         Cozy.text(g,f,fit(f,amount,left-44),40,37,active.net()<0?Cozy.RED_LO:Cozy.TEAL);
         Cozy.round(g,left,35,width,12,Cozy.WOOD_DEEP);
         Cozy.center(g,f,fit(f,hint,width-8),left+width/2,37,Cozy.GOLD_HI);
