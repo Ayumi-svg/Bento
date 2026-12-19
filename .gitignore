@@ -1,5 +1,10 @@
 .gradle/
 build/
+!/build/
+/build/*
+!/build/libs/
+/build/libs/*
+!/build/libs/bento-neoforge-1.21.1-1.8.3.jar
 run/
 runs/
 out/
