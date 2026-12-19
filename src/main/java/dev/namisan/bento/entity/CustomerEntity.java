@@ -256,7 +256,7 @@ public class CustomerEntity extends BentoNpc {
     private void browse(ServerLevel sl, RegisterBlockEntity reg) {
         if (planIndex >= plan.size()) {
             if (basket.isEmpty()) {
-                reg.feedback(this, -1, "left empty-handed");
+                reg.missed(dev.namisan.bento.block.Reputation.Reason.STOCK, 1, "left empty-handed");
                 leave(reg, "Nothing I wanted...");
             } else {
                 reg.joinQueue(getUUID());
@@ -316,7 +316,7 @@ public class CustomerEntity extends BentoNpc {
         BlockPos spot = reg.queueSpot(idx);
         if (walkTo(BentoNpc.center(spot), 0.45)) faceBlock(reg.getBlockPos());
         if (--patience <= 0) {
-            reg.feedback(this, -4, "got tired of waiting in line");
+            reg.missed(dev.namisan.bento.block.Reputation.Reason.QUEUE, 4, "got tired of waiting in line");
             leave(reg, pick(Dialogue.NO_QUEUE));
             return;
         }
@@ -413,7 +413,7 @@ public class CustomerEntity extends BentoNpc {
             }
         }
         if (menu.isEmpty()) {
-            reg.feedback(this, -2, "found nothing on the menu");
+            reg.missed(dev.namisan.bento.block.Reputation.Reason.STOCK, 2, "found nothing on the menu");
             leave(reg, "Nothing on the menu for me.");
             return;
         }
@@ -447,7 +447,7 @@ public class CustomerEntity extends BentoNpc {
         if (patience < 20 * 40 && !sweated) { sweated = true; emote(SWEAT); say(pick(Dialogue.WAIT)); }
         if (--patience <= 0) {
             setOrder(ItemStack.EMPTY);
-            reg.feedback(this, -5, "waited too long for food");
+            reg.missed(dev.namisan.bento.block.Reputation.Reason.QUEUE, 5, "waited too long for food");
             leave(reg, pick(Dialogue.NO_MEAL));
         }
     }
@@ -483,17 +483,15 @@ public class CustomerEntity extends BentoNpc {
         if (critic()) {
             if (waited < 800) {
                 price *= 3;
-                reg.feedback(this,8,null);
                 reg.addEvent("Quick service! The critic paid triple.");
             } else {
-                reg.feedback(this,-8,null);
                 reg.addEvent("The critic waited too long.");
             }
         }
         say(result.line());
         emote(result.mood());
         reg.review(this,food,result.mood());
-        reg.mealPaid(this, food, price, tip);
+        reg.mealPaid(this, food, price, tip,result.mood());
         paid = true;
         step = Step.SEATED; // linger a moment to show how it felt
         stepTicks = -1000;

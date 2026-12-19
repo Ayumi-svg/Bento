@@ -63,7 +63,7 @@ public class ShopScreen extends Screen {
                 open ? (data.getBoolean("Trading") ? CozyButton.Style.GREEN : CozyButton.Style.STEEL) : CozyButton.Style.RED, () -> send(RegisterBlockEntity.A_TOGGLE_OPEN, ""));
         addRenderableWidget(toggle);
         if(data.getBoolean("CanRename")) {
-            CozyButton rename=new CozyButton(x0+154,y0+9,18,18,Component.empty(),
+            CozyButton rename=new CozyButton(x0+129,y0+9,18,18,Component.empty(),
                 CozyButton.Style.TAB,()->minecraft.setScreen(new RenameScreen(this,data.getString("CustomName"),
                     name->send(RegisterBlockEntity.A_RENAME,name))));
             rename.icon(new ItemStack(Items.NAME_TAG));
@@ -138,6 +138,22 @@ public class ShopScreen extends Screen {
         }
     }
 
+    private boolean overService(double mx,double my) {
+        return mx>=x0+151 && mx<x0+225 && my>=y0+5 && my<y0+31;
+    }
+
+    @Override public boolean mouseClicked(double mx,double my,int button) {
+        if(button==0 && overService(mx,my)) {
+            var pages=data.getList("Reports",Tag.TAG_COMPOUND);
+            if(!pages.isEmpty()) {
+                UiPops.press();
+                minecraft.setScreen(new ReportScreen(this,pages).servicePage());
+                return true;
+            }
+        }
+        return super.mouseClicked(mx,my,button);
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         renderTransparentBackground(g);
@@ -149,12 +165,15 @@ public class ShopScreen extends Screen {
         g.pose().translate(x0 + 10, y0 + 9, 0);
         g.renderItem(new ItemStack(BentoRegistry.REGISTER.get()), 0, 0);
         g.pose().popPose();
-        Cozy.title(g, font, clip(data.getString("Name").isEmpty() ? "Bento Shop" : data.getString("Name"), data.getBoolean("CanRename") ? 119 : 140), x0 + 30, y0 + 10);
+        Cozy.title(g, font, clip(data.getString("Name").isEmpty() ? "Bento Shop" : data.getString("Name"), data.getBoolean("CanRename") ? 95 : 116), x0 + 30, y0 + 10);
         String owner = data.getString("Owner");
         String level = data.getString("LevelName");
         String sub = level + (owner.isEmpty() ? "" : " - " + owner);
-        Cozy.text(g, font, clip(sub, data.getBoolean("CanRename") ? 119 : 140), x0 + 30, y0 + 21, Cozy.CREAM_LO);
-        Cozy.stars(g, x0 + W - 122, y0 + 14, data.getInt("Stars"));
+        Cozy.text(g, font, clip(sub, data.getBoolean("CanRename") ? 95 : 116), x0 + 30, y0 + 21, Cozy.CREAM_LO);
+        Cozy.round(g,x0+151,y0+5,74,26,Cozy.CREAM);
+        ServiceView.ring(g,font,x0+164,y0+18,11,data.getInt("Score"),1);
+        Cozy.stars(g,x0+178,y0+10,data.getInt("Stars"));
+        Cozy.center(g,font,"Service",x0+200,y0+20,Cozy.TEAL);
         // body card
         Cozy.card(g, x0 + 8, y0 + 54, W - 16, H - 62);
         float slide = Math.min(1f, (Util.getMillis() - tabAt) / 160f);
@@ -170,7 +189,9 @@ public class ShopScreen extends Screen {
         g.pose().popPose();
         for (var r : renderables) r.render(g, mx, my, pt);
         g.pose().popPose();
-        if(mx>=x0+29 && mx<x0+151 && my>=y0+7 && my<y0+30)
+        if(overService(mx,my))
+            g.renderTooltip(font,Component.literal(ServiceView.goal(data.getInt("Score"),data.getInt("Stars"))+"  •  Click for details"),mx,my);
+        if(mx>=x0+29 && mx<x0+(data.getBoolean("CanRename")?129:148) && my>=y0+7 && my<y0+30)
             g.renderTooltip(font,Component.literal(my<y0+19 ? data.getString("Name") : sub),mx,my);
     }
 

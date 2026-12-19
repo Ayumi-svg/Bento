@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.150'
 }
-version = '1.8.5'
+version = '1.9.0'
 group = 'dev.namisan.bento'
 base { archivesName = 'bento-neoforge-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

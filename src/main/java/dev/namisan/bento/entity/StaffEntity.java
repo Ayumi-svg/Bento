@@ -79,9 +79,9 @@ public class StaffEntity extends BentoNpc {
     // Stable for existing hires too. Both sides already know the worker UUID.
     public enum Specialty {
         EFFICIENT("Efficient", "Takes 15% less time per checkout."),
-        WELCOMING("Welcoming", "Earns +1 reputation per completed checkout."),
+        WELCOMING("Welcoming", "Boosts reputation at each checkout."),
         NIMBLE("Light-footed", "Walks about 16% faster between tables."),
-        FRIENDLY("Friendly", "Earns +1 reputation per dish served.");
+        FRIENDLY("Friendly", "Boosts reputation with each delivery.");
         public final String title, detail;
         Specialty(String title, String detail) { this.title = title; this.detail = detail; }
     }
@@ -182,7 +182,7 @@ public class StaffEntity extends BentoNpc {
         if (ringTicks >= checkoutTicks()) {
             setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             reg.completeSale(front, getName().getString());
-            if (specialty()==Specialty.WELCOMING) reg.feedback(null,1,null);
+            if (specialty()==Specialty.WELCOMING) reg.staffCare();
             react(0);
             ringTicks = 0;
         }
@@ -221,7 +221,7 @@ public class StaffEntity extends BentoNpc {
         }
         if (walkTo(c.position(), 1.6)) {
             if (c.serve(carried)) {
-                if (specialty()==Specialty.FRIENDLY) reg.feedback(null, 1, null);
+                if (specialty()==Specialty.FRIENDLY) reg.staffCare();
                 react(1);
                 setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
                 sl.playSound(null, blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 0.4f, 1.3f);

@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.8.5 · Pumpkyy · All Rights Reserved**
+**1.9.0 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -109,14 +109,42 @@ everyone gets your numbers.
 Anything can be sold except emeralds, creative-only items (spawn eggs, command blocks, debug
 stick...) and items in the `bento:unsellable` tag.
 
+## Reputation and satisfaction
+
+Click **Service** beside the register's star rating or switch from **Sales** to **Service** in a daily report. Hover over the score to see the next milestone. Hover over a category to see how you can improve. The four marks below the number track quarter points. The change shown is the actual gain or loss after limits.
+
+![Register reputation meter](docs/reputation-header.png)
+
+![Service report with sample visits](docs/service.png)
+
+**Satisfaction** measures today's visits. Happy includes delighted customers. Okay visits count toward the total, as do upset customers who leave empty-handed or give up waiting. One customer can affect multiple categories but counts as one outcome. With no visits, the bar stays empty.
+
+**Reputation** carries across days. A new shop starts at 40. Stars unlock at 25, 50, 75 and 100. At 50 each reward unit gives half a point. At 75 it gives a quarter. Penalties keep their full weight. Once earned, the fifth star stays until you fall below 95. To regain it, reach 100 again.
+
+| Service outcome | Effect before scaling |
+| --- | --- |
+| Happy purchase or satisfying non-critic meal | +1 |
+| Satisfying meal in under 30 seconds, personal favorite, today's craving | +1 each |
+| Correct till change | +1, or +2 within 12 seconds |
+| Too much or too little change | −1 or −4, no sale reward |
+| No matching goods or no affordable meal | −1 or −2 |
+| Abandoned checkout line or food order | −4 or −5 |
+| Premium critic meal under 40 seconds | +5 |
+| Plain critic meal under 40 seconds | 0 |
+| Critic meal at 40 seconds or later | −7 |
+| Wages unpaid at dawn | −2 once per settlement |
+
+Welcoming cashiers, friendly waiters and flowers near the till for satisfied florists can earn extra care points. A specialty shop can ignore an unrelated craving without a penalty. Quiet days have no automatic reputation decay. Skipped time does not multiply payroll penalties.
+
+Existing scores survive upgrades. Older reports without service data retain their sales view. The upgrade day can have incomplete service history.
+
 ## Challenge
 - **Shop levels** from lifetime earnings: Stall, Shop (300), Bistro (1,500), Restaurant (5,000),
   Famous (12,000). Higher levels bring more customers, fuller wallets and more waiter slots.
 - **Today's craving**: one category sells for up to 40% more each day, and diners prefer it.
 - **Demand fatigue**: selling the same item all day makes it less popular. Vary your stock.
 - **Rush hour** around noon: customers come twice as fast and are less patient.
-- **Food critics** (3+ stars, rare, with a star overhead): serve them fast for triple pay and a big
-  rating boost, or slowly for a big drop.
+- **Food critics** (3+ stars, rare, with a star overhead): serve in under 40 seconds for triple pay. Only a premium dish earns praise.
 - **Till game** (optional, toggle in the shop book): scan each item, then count back the change.
   Perfect and quick = tip and a heart. Too much = you lose the difference (they look puzzled).
   Too little = an angry customer and a worse rating.
@@ -132,7 +160,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.8.5.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.9.0.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

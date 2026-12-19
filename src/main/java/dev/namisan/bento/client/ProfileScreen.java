@@ -68,7 +68,7 @@ final class ProfileScreen extends Screen {
                 case BOOKWORM -> c.dining() ? "Likes cookies. Waits 40% longer and eats slowly."
                     : "Looks for books, paper and cookies. Waits 40% longer in line.";
                 case DOCKHAND -> c.dining() ? p.detail : "Looks for fish, steak and other hearty food.";
-                case FLORIST -> c.dining() ? "Likes honey. Flowers near the till add +1 reputation." : p.detail;
+                case FLORIST -> c.dining() ? "Likes honey. Flowers near the till boost happy visits." : p.detail;
                 case TRADER -> c.dining() ? "Loves golden apples. Brings 50% more money and waits 20% less." : p.detail;
                 default -> p.detail;
             };

@@ -1,5 +1,7 @@
 package dev.namisan.bento.block;
 
+import dev.namisan.bento.block.Reputation.Reason;
+
 import dev.namisan.bento.BentoRegistry;
 import dev.namisan.bento.entity.BentoNpc;
 import dev.namisan.bento.entity.CustomerEntity;
@@ -84,6 +86,7 @@ public class RegisterBlockEntity extends BlockEntity {
         setChanged();
     }
     public int score = 40;
+    public final Reputation service=new Reputation();
     public long day = -1;
     private long lastClock=-1, lastTick=-1;
     public int today;
@@ -223,7 +226,7 @@ public class RegisterBlockEntity extends BlockEntity {
     }
 
     public Direction facing() { return getBlockState().getValue(RegisterBlock.FACING); }
-    public int stars() { return Mth.clamp(1 + score / 25, 1, 5); }
+    public int stars() { return service.stars(score); }
     public int level() { return levelFor(lifetime); }
     /** Customers at once: 2 at a Stall, +1 per level, capped by the config. */
     public int cap() { return Math.min(dev.namisan.bento.BentoConfig.maxCustomers(), 2 + level() + (stars() >= 4 ? 1 : 0)); }
@@ -343,6 +346,7 @@ public class RegisterBlockEntity extends BlockEntity {
     }
 
     private void newDay(ServerLevel sl, long d) {
+        if(owed>0 || till<staff.size()*WAGE) service.apply(this,Reason.WAGES,-2);
         var report=reports.close(this);
         for(ServerPlayer player:sl.players())
             if(isMember(player)) BentoNet.sendReport(player,this,report);
@@ -360,9 +364,6 @@ public class RegisterBlockEntity extends BlockEntity {
             if (till >= wages) { till -= wages; addEvent("Paid " + wages + " emeralds in wages."); }
             else { owed += wages - till; till = 0; setStaffBreak(sl, true); addEvent("Couldn't pay wages! Staff are on break."); }
         }
-        // ratings slowly drift back to the middle; famous shops have to keep earning their stars
-        if (score > 50) score -= 1 + level() / 3; else if (score < 30) score++;
-        score = Mth.clamp(score, 0, 100);
         setChanged();
     }
 
@@ -553,14 +554,25 @@ public class RegisterBlockEntity extends BlockEntity {
         earn(price);
         served++;
         servedToday++;
-        feedback(c, 2, null);
-        addEvent(by + " sold goods for " + price + " emerald" + (price == 1 ? "" : "s") + ".");
         if (feel == 0) feel = c.patience < 20 * 30 ? CustomerEntity.OKAY : CustomerEntity.HAPPY;
+        service.mood(feel);
+        if(feel==CustomerEntity.ANGRY) service.apply(this,Reason.ERRORS,-4);
+        else if(adjust<0) service.apply(this,Reason.ERRORS,-1);
+        else if(feel!=CustomerEntity.OKAY) {
+            service.apply(this,Reason.SALES,1);
+            if(c.basket.stream().anyMatch(this::isHot)) service.apply(this,Reason.CRAVING,1);
+            flowers(c);
+        }
+        addEvent(by + " sold goods for " + price + " emerald" + (price == 1 ? "" : "s") + ".");
         c.completePurchase(this, feel);
         ring();
     }
 
     public void mealPaid(CustomerEntity c, ItemStack food, int price, int tip) {
+        mealPaid(c,food,price,tip,CustomerEntity.HAPPY);
+    }
+
+    public void mealPaid(CustomerEntity c, ItemStack food, int price, int tip, int mood) {
         alignDay();
         String key = BuiltInRegistries.ITEM.getKey(food.getItem()).toString();
         todayItems.merge(key, 1, Integer::sum);
@@ -568,8 +580,17 @@ public class RegisterBlockEntity extends BlockEntity {
         earn(price + tip);
         served++;
         servedToday++;
-        feedback(c, tip > 0 ? 3 : 2, null);
-        addEvent("A diner enjoyed " + food.getHoverName().getString() + " and paid " + (price + tip) + (tip > 0 ? " (with a tip!)" : "") + ".");
+        service.mood(mood);
+        if(c.critic()) {
+            service.apply(this,Reason.CRITIC,mood==CustomerEntity.LOVE?5:mood==CustomerEntity.ANGRY?-7:0);
+        } else if(mood==CustomerEntity.HAPPY || mood==CustomerEntity.LOVE) {
+            service.apply(this,Reason.MEALS,1);
+            if(tip>0) service.apply(this,Reason.SPEED,1);
+            if(c.personality().likes(food)) service.apply(this,Reason.FAVORITE,1);
+            if(isHot(food)) service.apply(this,Reason.CRAVING,1);
+            flowers(c);
+        }
+        addEvent("A diner finished " + food.getHoverName().getString() + " and paid " + (price + tip) + (tip > 0 ? " (with a tip!)" : "") + ".");
         ring();
     }
 
@@ -615,22 +636,35 @@ public class RegisterBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    public void feedback(CustomerEntity c, int delta, String note) {
-        if (delta > 0 && c != null && c.personality() == dev.namisan.bento.entity.Personality.FLORIST) {
+    public void staffCare() {
+        alignDay();
+        service.apply(this,Reason.CARE,1);
+        setChanged();
+    }
+
+    public void missed(Reason reason,int penalty,String note) {
+        alignDay();
+        service.apply(this,reason,-penalty);
+        service.mood(CustomerEntity.ANGRY);
+        addEvent("A customer " + note + ".");
+        setChanged();
+    }
+
+    private void flowers(CustomerEntity c) {
+        if (c != null && c.personality() == dev.namisan.bento.entity.Personality.FLORIST) {
             for (BlockPos pos : BlockPos.betweenClosed(worldPosition.offset(-3,-1,-3), worldPosition.offset(3,2,3))) {
                 if (!level.isLoaded(pos)) continue;
                 var flower = level.getBlockState(pos);
                 if (flower.is(net.minecraft.tags.BlockTags.FLOWERS) ||
                     (flower.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock pot
                         && pot.getPotted().defaultBlockState().is(net.minecraft.tags.BlockTags.FLOWERS))) {
-                    delta++;
-                    addEvent("The florist admired your flowers! +1 reputation.");
+                    service.apply(this,Reason.CARE,1);
+                    addEvent("The florist admired your flowers!");
                     break;
                 }
             }
         }
-        score = Mth.clamp(score + delta, 0, 100);
-        if (note != null) addEvent("A customer " + note + ".");
+
         setChanged();
     }
 
@@ -722,7 +756,8 @@ public class RegisterBlockEntity extends BlockEntity {
         if (given == correct) {
             boolean fast = secs <= 12;
             adjust = fast ? 1 + c.basketPrice / 10 : 0;
-            score = Math.min(100, score + (fast ? 2 : 1));
+            alignDay();
+            service.apply(this,Reason.CHANGE,fast?2:1);
             msg = Component.literal(fast ? "Perfect change! Tip +" + adjust : "Correct change!").withStyle(net.minecraft.ChatFormatting.GREEN);
             feel = fast ? CustomerEntity.LOVE : CustomerEntity.HAPPY;
         } else if (given > correct) {
@@ -730,7 +765,6 @@ public class RegisterBlockEntity extends BlockEntity {
             msg = Component.literal("Oops, you gave " + (given - correct) + " too much.").withStyle(net.minecraft.ChatFormatting.GOLD);
             feel = CustomerEntity.OKAY; // pleased but puzzled
         } else {
-            score = Math.max(0, score - 3);
             msg = Component.literal("Short-changed! The customer is not happy.").withStyle(net.minecraft.ChatFormatting.RED);
             feel = CustomerEntity.ANGRY;
         }
@@ -964,6 +998,7 @@ public class RegisterBlockEntity extends BlockEntity {
         tag.putInt("ResignationEpoch", resignationEpoch);
         tag.putInt("Till", till);
         tag.putInt("Score", score);
+        tag.put("Service",service.snapshot(score));
         tag.putLong("Day", day);
         tag.putLong("ReportClock",lastClock);
         tag.putLong("ReportTick",lastTick);
@@ -1012,6 +1047,7 @@ public class RegisterBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.loadAdditional(tag, reg);
         reports.load(tag);
+        service.load(tag);
         lastClock=tag.contains("ReportClock") ? tag.getLong("ReportClock") : -1;
         lastTick=tag.contains("ReportTick") ? tag.getLong("ReportTick") : -1;
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;

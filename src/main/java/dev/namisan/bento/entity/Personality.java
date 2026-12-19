@@ -11,10 +11,10 @@ public enum Personality {
     DOCKHAND("Dockhand", COOKED_COD, "Prefers fish and hearty meals. Finishes in 25% less time."),
     BOOKWORM("Bookworm", BOOK, "Likes books, paper and cookies. Waits 40% longer and eats slowly."),
     CLIMBER("Mountaineer", IRON_PICKAXE, "Likes tools, torches and baked potatoes. Can buy one extra bundle per shelf."),
-    FLORIST("Florist", POPPY, "Loves flowers and honey. A bloom near the till adds +1 reputation."),
+    FLORIST("Florist", POPPY, "Loves flowers and honey. Blooms near the till boost happy visits."),
     FORAGER("Forager", RED_MUSHROOM, "Hunts for mushrooms, berries and wild ingredients."),
     TRADER("Silk Trader", EMERALD, "Seeks luxury goods. Brings 50% more money and waits 20% less."),
-    CRITIC("Food Critic", WRITABLE_BOOK, "Serve in under 40 seconds for triple pay. A longer wait costs 8 reputation.");
+    CRITIC("Food Critic", WRITABLE_BOOK, "Serve premium food in under 40s for praise. A longer wait costs 7 points.");
 
     public final String title, detail;
     public final Item icon;

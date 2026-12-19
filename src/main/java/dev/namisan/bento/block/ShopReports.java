@@ -29,6 +29,7 @@ public final class ShopReports {
         t.putUUID("Shop",r.shopId);
         t.putInt("Gross",r.today);
         t.putInt("Stars",r.stars());
+        t.put("Service",r.service.snapshot(r.score));
         t.putInt("Guests",r.servedToday);
         t.putInt("Meals",meals);
         t.putInt("Tips",tips);
@@ -56,6 +57,7 @@ public final class ShopReports {
     public CompoundTag close(RegisterBlockEntity r) {
         var t=summary(r);
         days.add(0,t);
+        r.service.close();
         trim();
         meals=tips=bills=0;
         interrupted=partial=false;

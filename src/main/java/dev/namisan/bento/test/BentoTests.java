@@ -22,6 +22,94 @@ import java.util.List;
 @GameTestHolder(Bento.MODID)
 @PrefixGameTestTemplate(false)
 public class BentoTests {
+    @GameTest(template="floor",batch="rep_dawn")
+    public static void payrollAndQuietDays(GameTestHelper h) {
+        var sl=h.getLevel();
+        long original=sl.getDayTime();
+        try {
+            sl.setDayTime(23999);
+            var r=shop(h,new BlockPos(5,2,5));
+            r.score=100;
+            r.bonus(0);
+            sl.setDayTime(24000);
+            r.bonus(0);
+            h.assertTrue(r.score==100,"A quiet shop should not decay");
+            r.staff.add(java.util.UUID.randomUUID());
+            sl.setDayTime(48000);
+            r.bonus(0);
+            var t=r.reports.pages(r).getCompound(1);
+            h.assertTrue(r.score==98 && t.getCompound("Service").getInt("WAGES")==-8 && t.getInt("Stars")==5,"Unpaid wages should affect the closing report once");
+        } finally { sl.setDayTime(original); }
+        h.succeed();
+    }
+
+    @GameTest(template="floor")
+    public static void fastMealCredit(GameTestHelper h) {
+        var r=shop(h,new BlockPos(5,2,5));
+        var c=customer(h,new BlockPos(4,2,4));
+        r.mealPaid(c,new ItemStack(Items.BREAD),3,1,CustomerEntity.HAPPY);
+        var t=r.reports.summary(r).getCompound("Service");
+        h.assertTrue(t.getInt("MEALS")==4 && t.getInt("SPEED")==4 && t.getInt("Happy")==1,"Quick meal should score two reasons but one visit");
+        var old=r.saveWithId(h.getLevel().registryAccess());
+        old.remove("Service");
+        r.loadWithComponents(old,h.getLevel().registryAccess());
+        h.assertTrue(r.score==old.getInt("Score") && r.service.snapshot(r.score).getBoolean("Partial"),"Preserve old scores and label incomplete history");
+        h.succeed();
+    }
+
+    @GameTest(template="floor")
+    public static void tierProgress(GameTestHelper h) {
+        var r=shop(h,new BlockPos(5,2,5));
+        r.score=49;
+        r.service.apply(r,Reputation.Reason.SALES,3);
+        h.assertTrue(r.score==51,"Crossing 50 must halve gains");
+        r.score=99;
+        r.staffCare();
+        h.assertTrue(r.stars()==4 && r.score==99,"Four-star gains use quarters");
+        var access=h.getLevel().registryAccess();
+        var tag=r.saveWithId(access);
+        r.service.close();
+        r.loadWithComponents(tag,access);
+        r.service.apply(r,Reputation.Reason.SALES,3);
+        h.assertTrue(r.stars()==5 && r.score==100,"Fractional rewards must survive reload");
+        r.missed(Reputation.Reason.QUEUE,5,"left");
+        r.loadWithComponents(r.saveWithId(access),access);
+        h.assertTrue(r.stars()==5 && r.score==95,"Retain five at 95 after saving");
+        r.missed(Reputation.Reason.STOCK,1,"left");
+        r.staffCare();
+        h.assertTrue(r.stars()==4 && r.score==94,"Must earn fifth star again");
+        h.succeed();
+    }
+
+    @GameTest(template="floor")
+    public static void criticOutcomes(GameTestHelper h) {
+        var r=shop(h,new BlockPos(5,2,5));
+        var c=customer(h,new BlockPos(4,2,4));
+        c.setCritic(true);
+        var meal=new ItemStack(Items.BREAD);
+        r.mealPaid(c,meal,2,1,CustomerEntity.OKAY);
+        h.assertTrue(r.score==40,"Neutral critic cannot earn a speed or sale bonus");
+        r.mealPaid(c,meal,2,0,CustomerEntity.ANGRY);
+        r.mealPaid(c,meal,2,1,CustomerEntity.LOVE);
+        var t=r.reports.close(r).getCompound("Service");
+        h.assertTrue(r.score==38 && t.getInt("CRITIC")==-8,"Critic net must equal -2 points");
+        h.assertTrue(t.getInt("Happy")==1 && t.getInt("Neutral")==1 && t.getInt("Unhappy")==1,"Count each visit once");
+        var today=r.reports.summary(r).getCompound("Service");
+        h.assertTrue(today.getInt("Happy")==0 && today.getInt("CRITIC")==0 && today.getInt("Score")==38,"Only daily counters reset");
+        h.succeed();
+    }
+
+    @GameTest(template="floor")
+    public static void tillMistakes(GameTestHelper h) {
+        var r=shop(h,new BlockPos(5,2,5));
+        r.completeSale(customer(h,new BlockPos(4,2,4)),"test",0,CustomerEntity.ANGRY);
+        r.completeSale(customer(h,new BlockPos(4,2,4)),"test",-1,CustomerEntity.OKAY);
+        var t=r.reports.summary(r).getCompound("Service");
+        h.assertTrue(r.score==35 && t.getInt("ERRORS")==-20 && t.getInt("SALES")==0,"Wrong change cannot stack with positive sale rewards");
+        h.assertTrue(t.getInt("Neutral")==1 && t.getInt("Unhappy")==1,"Till outcomes");
+        h.succeed();
+    }
+
     @GameTest(template="floor", batch="report_clock")
     public static void reportSchedules(GameTestHelper h) {
         var sl=h.getLevel();

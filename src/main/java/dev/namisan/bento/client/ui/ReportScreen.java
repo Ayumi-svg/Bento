@@ -102,6 +102,9 @@ public final class ReportScreen extends Screen {
     private int x,y,index;
     private long start;
     private int played;
+    private boolean service;
+    private long sweep;
+    ReportScreen servicePage() { service=true; return this; }
     private static final ResourceLocation GOLD = dev.namisan.bento.Bento.id("textures/gui/star_gold.png");
     private static final ResourceLocation EMPTY = dev.namisan.bento.Bento.id("textures/gui/star_empty.png");
     private static final int[] STAR_X={85,115,150,185,215}, STAR_Y={28,14,5,14,28}, SIZE={28,34,38,34,28};
@@ -150,6 +153,14 @@ public final class ReportScreen extends Screen {
     }
     @Override protected void init() {
         x=(width-300)/2; y=(height-238)/2+18;
+        if(pages.getCompound(index).contains("Service")) {
+            if(service) sweep=Util.getMillis();
+            addRenderableWidget(new CozyButton(x+232,y+13,58,18,
+                Component.literal(service?"Sales":"Service"),CozyButton.Style.GOLD,()->{
+                    service=!service;
+                    rebuildWidgets();
+                }));
+        }
         if(start==0) { start=Util.getMillis(); played=0; }
         button(10,23,"<",CozyButton.Style.WOOD,()->page(-1)).active=index>0;
         button(94,23,">",CozyButton.Style.WOOD,()->page(1)).active=index+1<pages.size();
@@ -193,43 +204,49 @@ public final class ReportScreen extends Screen {
         Cozy.text(g,font,live?"Today":"Report",x+32,y-18+21,Cozy.CREAM);
         Cozy.round(g,x+224,y-18+9,66,19,Cozy.WOOD_DEEP);
         Cozy.center(g,font,fit("Day "+t.getLong("Day"),58),x+257,y-18+15,Cozy.GOLD_HI);
-        metric(g,x+10,Items.EMERALD,"Earnings",""+gross,Cozy.TEAL,0);
-        metric(g,x+105,Items.BREAD,"Served",""+guests,Cozy.TEXT,55);
-        metric(g,x+200,Items.EMERALD_BLOCK,live?"Est. net":"Net",partial?"—":(net>0?"+":"")+net,net<0?Cozy.RED_LO:Cozy.GREEN_LO,110);
-        rating(g,t);
-        Cozy.card(g,x+10,y+82,137,81);
-        Cozy.card(g,x+152,y+82,138,81);
-        Cozy.text(g,font,"Breakdown",x+18,y+89,Cozy.TEAL);
-        Cozy.text(g,font,"Best sellers",x+160,y+89,Cozy.TEAL);
-        g.fill(x+18,y+100,x+139,y+101,Cozy.CREAM_LO);
-        g.fill(x+160,y+100,x+282,y+101,Cozy.CREAM_LO);
-        line(g,106,"Meals",partial?"—":""+t.getInt("Meals"));
-        line(g,120,"Tips included",partial?"—":""+t.getInt("Tips"));
-        line(g,134,live?"Est. wages":"Wages",""+t.getInt("Wages"));
-        line(g,148,"Auto bills",partial?"—":""+t.getInt("Bills"));
-        var best=t.getList("Best",Tag.TAG_COMPOUND);
+        boolean showing=service && t.contains("Service");
         ItemStack hovered=ItemStack.EMPTY;
-        if(best.isEmpty()) Cozy.center(g,font,"No sales yet",x+221,y+127,Cozy.TEXT_SOFT);
-        for(int i=0;i<Math.min(3,best.size());i++) {
-            var item=best.getCompound(i);
-            var id=ResourceLocation.tryParse(item.getString("Item"));
-            var stack=id==null?ItemStack.EMPTY:new ItemStack(BuiltInRegistries.ITEM.get(id));
-            int top=y+104+18*i;
-            String count="x"+item.getInt("Count");
-            int right=x+282-font.width(count);
-            g.renderItem(stack,x+158,top);
-            Cozy.text(g,font,fit(stack.isEmpty()?"Unknown":stack.getHoverName().getString(),right-x-181),x+177,top+4,Cozy.TEXT);
-            Cozy.text(g,font,count,right,top+4,Cozy.TEAL);
-            if(mx>=x+156 && mx<x+285 && my>=top && my<top+17) hovered=stack;
+        if(showing) {
+            ServiceView.draw(g,font,x,y,t,Math.clamp((Util.getMillis()-sweep)/600f,0f,1f),mx,my);
+        } else {
+            metric(g,x+10,Items.EMERALD,"Earnings",""+gross,Cozy.TEAL,0);
+            metric(g,x+105,Items.BREAD,"Served",""+guests,Cozy.TEXT,55);
+            metric(g,x+200,Items.EMERALD_BLOCK,live?"Est. net":"Net",partial?"—":(net>0?"+":"")+net,net<0?Cozy.RED_LO:Cozy.GREEN_LO,110);
+
+            Cozy.card(g,x+10,y+82,137,81);
+            Cozy.card(g,x+152,y+82,138,81);
+            Cozy.text(g,font,"Breakdown",x+18,y+89,Cozy.TEAL);
+            Cozy.text(g,font,"Best sellers",x+160,y+89,Cozy.TEAL);
+            g.fill(x+18,y+100,x+139,y+101,Cozy.CREAM_LO);
+            g.fill(x+160,y+100,x+282,y+101,Cozy.CREAM_LO);
+            line(g,106,"Meals",partial?"—":""+t.getInt("Meals"));
+            line(g,120,"Tips included",partial?"—":""+t.getInt("Tips"));
+            line(g,134,live?"Est. wages":"Wages",""+t.getInt("Wages"));
+            line(g,148,"Auto bills",partial?"—":""+t.getInt("Bills"));
+            var best=t.getList("Best",Tag.TAG_COMPOUND);
+            if(best.isEmpty()) Cozy.center(g,font,"No sales yet",x+221,y+127,Cozy.TEXT_SOFT);
+            for(int i=0;i<Math.min(3,best.size());i++) {
+                var item=best.getCompound(i);
+                var id=ResourceLocation.tryParse(item.getString("Item"));
+                var stack=id==null?ItemStack.EMPTY:new ItemStack(BuiltInRegistries.ITEM.get(id));
+                int top=y+104+18*i;
+                String count="x"+item.getInt("Count");
+                int right=x+282-font.width(count);
+                g.renderItem(stack,x+158,top);
+                Cozy.text(g,font,fit(stack.isEmpty()?"Unknown":stack.getHoverName().getString(),right-x-181),x+177,top+4,Cozy.TEXT);
+                Cozy.text(g,font,count,right,top+4,Cozy.TEAL);
+                if(mx>=x+156 && mx<x+285 && my>=top && my<top+17) hovered=stack;
+            }
+            long change=(long)gross-t.getInt("Previous");
+            String info=t.getBoolean("Interrupted") ? (partial?"Interrupted day • Partial tracking":"Interrupted day • Recorded totals only")
+                :partial?"Partial day • Full tracking begins tomorrow"
+                :live?"Estimate after wages and automatic bills"
+                :!t.contains("Previous")?"Net is earnings less wages and auto bills"
+                :change==0?"Earnings matched the previous day":Math.abs(change)+(change>0?" more":" fewer")+" emeralds than the day before";
+            Cozy.round(g,x+10,y+168,280,20,Cozy.CREAM_LO);
+            Cozy.center(g,font,fit(info,268),x+150,y+174,Cozy.TEAL);
         }
-        long change=(long)gross-t.getInt("Previous");
-        String info=t.getBoolean("Interrupted") ? (partial?"Interrupted day • Partial tracking":"Interrupted day • Recorded totals only")
-            :partial?"Partial day • Full tracking begins tomorrow"
-            :live?"Estimate after wages and automatic bills"
-            :!t.contains("Previous")?"Net is earnings less wages and auto bills"
-            :change==0?"Earnings matched the previous day":Math.abs(change)+(change>0?" more":" fewer")+" emeralds than the day before";
-        Cozy.round(g,x+10,y+168,280,20,Cozy.CREAM_LO);
-        Cozy.center(g,font,fit(info,268),x+150,y+174,Cozy.TEAL);
+        rating(g,t);
         Cozy.center(g,font,(index+1)+" of "+pages.size(),x+63,y+199,Cozy.TEXT_LIGHT);
         for(var widget:renderables) widget.render(g,mx,my,pt);
         g.pose().popPose();
@@ -238,7 +255,7 @@ public final class ReportScreen extends Screen {
         else if(mx>=x+32 && mx<x+107 && my>=y-10 && my<y && font.width(t.getString("Name"))>75)
             g.renderTooltip(font,Component.literal(t.getString("Name")),mx,my);
         else if(!hovered.isEmpty()) g.renderTooltip(font,hovered,mx,my);
-        else if(mx>=x+200 && mx<x+290 && my>=y+37 && my<y+77)
+        else if(!showing && mx>=x+200 && mx<x+290 && my>=y+37 && my<y+77)
             g.renderTooltip(font,Component.literal("Earnings less wages and automatic bills"),mx,my);
     }
 }

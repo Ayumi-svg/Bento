@@ -182,3 +182,10 @@ Players who stay awake can see the closing rating and net emeralds in a side car
 ## 1.8.5 — Clearer report shortcut
 
 The dawn card now says “Press O to open” using the current binding. Longer names get a shorter prompt. Unbound or exceptionally long bindings point to the chat link.
+
+## 1.9.0 — Reputation and satisfaction
+
+- Open Service from the register meter or a daily report. Review happy, neutral and upset visits, closing reputation, actual point changes and tips.
+- Rewards slow at 50 and 75. Earn five stars at 100 and retain them down to 95. Quiet days no longer drain points.
+- Correct change, quick meals, favorites, cravings and thoughtful service matter. Incorrect change and negative critic reviews no longer collect the normal sale bonus. Wage shortfalls affect the closing report.
+- Keep existing scores and sales history. Older days with no service snapshot stay sales-only.
