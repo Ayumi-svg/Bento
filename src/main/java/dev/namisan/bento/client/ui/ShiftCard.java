@@ -39,6 +39,8 @@ final class ShiftCard {
         }
     }
 
+    static boolean busy() { return note!=null || !pending.isEmpty(); }
+
     static void render(GuiGraphics g,long now,BlockPos pos) {
         var mc=Minecraft.getInstance();
         if(mc.player==null || pos==null) return;

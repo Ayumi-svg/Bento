@@ -77,6 +77,7 @@ public final class WaiterHud {
         boolean want = ClientConfig.HUD.get() && data != null && now - lastUpdate < 3000 && mc.screen == null;
         if(mc.screen instanceof HudEditor) return;
         if(want && ClientConfig.SHOW_CARDS.get()) ShiftCard.render(g,now,pos);
+        if(mc.screen==null) ReportCard.render(g,now,want && ShiftCard.busy());
         want &= ClientConfig.SHOW_STATS.get();
         if (want && !visible) { visible = true; shownAt = now; }
         if (!want && visible) { visible = false; hiddenAt = now; }

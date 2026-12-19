@@ -174,3 +174,7 @@ The daily report now shows five tilted stars in an arch. Gold stars bounce in wi
 ## 1.8.3 — Daily report reliability
 
 All schedules share a dawn cutoff. Rewinding carries open totals forward. Skipping several days settles the recorded day once. The Ledger keeps five completed days plus today, trimming older snapshots on load. Interrupted days are labeled. Reports opens grouped results on waking or offers a quiet clickable chat link while awake. The existing morningReports setting controls both.
+
+## 1.8.4 — Dawn report cards
+
+Players who stay awake can see the closing rating and net emeralds in a side card. Press O to open the full report. Several shops share one card with a combined net. Staff messages get priority, and the chat link stays available after the card expires.

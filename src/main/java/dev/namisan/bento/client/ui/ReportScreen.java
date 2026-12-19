@@ -21,7 +21,7 @@ public final class ReportScreen extends Screen {
     private static Object world;
     private static long deadline,ready;
     private static void sync(Minecraft mc) {
-        if(world!=mc.level) { world=mc.level; pending.clear(); notices.clear(); requested=null; deadline=ready=0; }
+        if(world!=mc.level) { world=mc.level; ReportCard.clear(); pending.clear(); notices.clear(); requested=null; deadline=ready=0; }
     }
     public static void receive(Minecraft mc,CompoundTag day) {
         sync(mc);
@@ -33,10 +33,11 @@ public final class ReportScreen extends Screen {
     }
     public static void checkMorning(Minecraft mc) {
         sync(mc);
+        ReportCard.tick(mc);
         if(mc.player==null || mc.level==null) return;
         long now=Util.getMillis();
         if(!mc.player.isAlive() || !ClientConfig.MORNING.get()) {
-            pending.clear(); requested=null; deadline=0; return;
+            ReportCard.clear(); pending.clear(); requested=null; deadline=0; return;
         }
         if(mc.player.isSleeping()) { deadline=now+15000; return; }
         if(requested!=null && mc.screen==null) {
@@ -51,10 +52,12 @@ public final class ReportScreen extends Screen {
             .forEach(pages::add);
         pending.clear(); deadline=0;
         if(wake) {
+            ReportCard.clear();
             mc.setScreen(new ReportScreen(null,pages));
             return;
         }
         notices.put(++serial,pages);
+        ReportCard.show(serial,pages);
         if(notices.size()>5) notices.remove(notices.keySet().iterator().next());
         String label=pages.size()==1 ? "Daily report" : "Daily reports ("+pages.size()+" shops)";
         var click=new net.minecraft.network.chat.ClickEvent(
@@ -72,6 +75,7 @@ public final class ReportScreen extends Screen {
             mc.gui.getChat().addMessage(Component.literal("View recent reports in the Ledger."));
             return 0;
         }
+        ReportCard.dismiss(id);
         return 1;
     }
 

@@ -29,10 +29,11 @@ public final class BentoClient {
     public static final ModelLayerLocation EXTRAS_LAYER = new ModelLayerLocation(Bento.id("staff_extras"), "main");
 
     public static final KeyMapping WARDROBE = new KeyMapping("key.bento.wardrobe", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.bento");
+    public static final KeyMapping REPORT = new KeyMapping("key.bento.report", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.bento");
     public static final KeyMapping HUD_KEY = new KeyMapping("key.bento.hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.bento");
 
     @SubscribeEvent
-    static void keys(RegisterKeyMappingsEvent e) { e.register(HUD_KEY); e.register(WARDROBE); }
+    static void keys(RegisterKeyMappingsEvent e) { e.register(REPORT); e.register(HUD_KEY); e.register(WARDROBE); }
 
     @SubscribeEvent
     static void layers(RegisterGuiLayersEvent e) {
