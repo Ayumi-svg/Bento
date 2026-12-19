@@ -200,3 +200,7 @@ The dawn card now says “Press O to open” using the current binding. Longer n
 
 - Aligned the five stars with the right edge of the report shortcut.
 - The Team tab moves both totals right when Remove buttons are unnecessary. Long player names and the owner label scale together.
+
+## 1.9.3 — Quieter reports
+
+Removed the report chat shortcut and its command. Open the side card with the assigned key or visit the Ledger later. Only `/bento dev preview` remains.

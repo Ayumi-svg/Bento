@@ -9,19 +9,18 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** A transient shortcut to the same immutable snapshot as the chat link. */
+/** Holds the snapshot only while the card is active. */
 final class ReportCard {
     private static final int DURATION=12000;
     private static final ItemStack BOOK=new ItemStack(Items.WRITABLE_BOOK);
-    private record Summary(int id,String name,int stars,long net,boolean partial,boolean interrupted) {}
+    private record Summary(boolean preview,ListTag pages,String name,int stars,long net,boolean partial,boolean interrupted) {}
     private static Summary active;
     private static long age,last;
     private static boolean visible;
 
-    static boolean realNotice() { return active!=null && active.id()!=0; }
+    static boolean realNotice() { return active!=null && !active.preview(); }
     static void clear() { active=null; age=last=0; visible=false; }
-    static void dismiss(int id) { if(active!=null && active.id()==id) clear(); }
-    static void show(int id,ListTag pages) {
+    static void show(boolean preview,ListTag pages) {
         clear();
         if(!ClientConfig.HUD.get() || !ClientConfig.SHOW_CARDS.get()) return;
         var first=pages.getCompound(0);
@@ -33,7 +32,7 @@ final class ReportCard {
             partial|=day.getBoolean("Partial");
             interrupted|=day.getBoolean("Interrupted");
         }
-        active=new Summary(id,single?first.getString("Name"):pages.size()+" shops",
+        active=new Summary(preview,pages,single?first.getString("Name"):pages.size()+" shops",
             single?first.getInt("Stars"):0,net,partial,interrupted);
     }
 
@@ -43,8 +42,7 @@ final class ReportCard {
         if(mc.screen!=null || mc.options.hideGui) { last=0; visible=false; }
         while(BentoClient.REPORT.consumeClick()) {
             if(visible && active!=null) {
-                if(active.id()==0) ReportScreen.openSample();
-                else ReportScreen.openNotice(active.id());
+                ReportScreen.openNotice(active.pages());
             }
         }
     }
@@ -67,7 +65,7 @@ final class ReportCard {
         Cozy.wood(g,0,0,191,54);
         Cozy.round(g,3,3,185,48,Cozy.CREAM);
         Cozy.round(g,5,5,181,15,Cozy.TEAL);
-        Cozy.text(g,f,active.id()==0?"Report preview":active.interrupted()?"Recorded totals":"Daily report",10,9,Cozy.CREAM_HI);
+        Cozy.text(g,f,active.preview()?"Report preview":active.interrupted()?"Recorded totals":"Daily report",10,9,Cozy.CREAM_HI);
         // Align the last star and shortcut with the same inset from the teal header.
         int right=182;
         if(active.stars()>0) Cozy.stars(g,right-(4*9+7),9,active.stars());
@@ -80,7 +78,7 @@ final class ReportCard {
         String hint="Press "+binding+" to open";
         // Preserve the entire key name when the full instruction would crowd the total.
         if(f.width(hint)>94) hint="Press "+binding;
-        if(key.isUnbound() || f.width(hint)>94) hint=active.id()==0?"Preview":"Open via chat";
+        if(key.isUnbound() || f.width(hint)>94) hint=active.preview()?"Preview":"View in Ledger";
         int width=Math.max(65,Math.min(94,f.width(hint))+8);
         int left=right-width;
         Cozy.text(g,f,fit(f,amount,left-44),40,37,active.net()<0?Cozy.RED_LO:Cozy.TEAL);

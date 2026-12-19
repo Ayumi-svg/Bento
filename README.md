@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.9.2 · Pumpkyy · All Rights Reserved**
+**1.9.3 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -71,7 +71,7 @@ Anyone who helps run an unlocked shop joins its team automatically. The owner ca
 team, invite nearby players and remove members. The Team tab shows who rang up and collected what, five people per page.
 
 For a private shop, set **Team only** first. The owner can use **Invite nearby** to immediately add all living non-spectator players within 10 blocks of the owner in the same dimension. No acceptance step is required. Invitees can collect emeralds. Check who is nearby first. Removing a player revokes register access while the lock is enabled. An unlocked shop allows them to join again.
-Online teammates receive level-up messages. Each register closes at dawn on every schedule. Sleeping teammates see a grouped report on waking. Awake teammates get a 12-second side card after staff messages. Press **O** (or your assigned key) while it is visible or click the chat link later. Rebind the shortcut under Controls → Bento. The Shift Cards settings control size, position and visibility. Disabling cards leaves chat available. Turn Reports off to silence both. The Ledger keeps today and five completed days. Interrupted days show recorded totals only. A rewind keeps sales open until the next dawn, and skipped days incur no extra wages.
+Online teammates receive level-up messages. Each register closes at dawn on every schedule. Sleeping teammates see a grouped report on waking. Awake teammates get a 12-second side card after staff messages. Press **O** (or your assigned key) while it is visible or use the Ledger later. Rebind the shortcut under Controls → Bento. The Shift Cards settings control size, position and visibility. Turn Reports off to disable both wake popups and report cards. The Ledger keeps today and five completed days. Interrupted days show recorded totals only. A rewind keeps sales open until the next dawn, and skipped days incur no extra wages.
 
 ### Preview a report card
 
@@ -168,7 +168,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.9.2.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.9.3.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

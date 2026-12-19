@@ -15,9 +15,6 @@ public final class ClientTicks {
             .then(net.minecraft.commands.Commands.literal("dev")
                 .then(net.minecraft.commands.Commands.literal("preview")
                     .executes(ctx->dev.namisan.bento.client.ui.ReportScreen.preview()))));
-        e.getDispatcher().register(net.minecraft.commands.Commands.literal("bentoreport")
-            .then(net.minecraft.commands.Commands.argument("id",com.mojang.brigadier.arguments.IntegerArgumentType.integer())
-                .executes(ctx->dev.namisan.bento.client.ui.ReportScreen.openNotice(ctx.getArgument("id",Integer.class)))));
     }
 
     @SubscribeEvent

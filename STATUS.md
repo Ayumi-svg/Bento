@@ -1,8 +1,8 @@
-# Bento 1.9.2 • Pre-release
+# Bento 1.9.3 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
-ReportScreen groups incoming snapshots by shop. Recent sleepers get a popup. Awake players get a slide-in ReportCard with a configurable O shortcut and a clickable chat link to the same snapshot. Staff cards take priority. The notice shares their placement and scale. The last five links are available in the current world. Reports uses the existing morningReports preference for both. Ledger access is independent. The five animated stars and sound sliders are unchanged.
+ReportScreen groups incoming snapshots by shop. Recent sleepers get a popup. Awake players get a slide-in ReportCard with a configurable O shortcut. Staff cards take priority. The notice shares their placement and scale. Only the active card retains its snapshot. Reports uses the existing morningReports preference for both. Ledger access is independent. The five animated stars and sound sliders are unchanged.
 
 Due Date is optional. The auxiliary art-generators folder is separate from the game build. For ent_preview.py set VILLAGER_TEXTURE to your local villager texture.
 

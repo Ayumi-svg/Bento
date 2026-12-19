@@ -15,13 +15,11 @@ import java.util.*;
 public final class ReportScreen extends Screen {
     // Sleep and register packets can arrive in either order. Wait for the bed screen to close.
     private static final Map<UUID,CompoundTag> pending=new LinkedHashMap<>();
-    private static final Map<Integer,ListTag> notices=new LinkedHashMap<>();
-    private static int serial;
     private static ListTag requested;
     private static Object world;
     private static long deadline,ready;
     private static void sync(Minecraft mc) {
-        if(world!=mc.level) { world=mc.level; ReportCard.clear(); pending.clear(); notices.clear(); requested=null; deadline=ready=0; }
+        if(world!=mc.level) { world=mc.level; ReportCard.clear(); pending.clear(); requested=null; deadline=ready=0; }
     }
     public static void receive(Minecraft mc,CompoundTag day) {
         sync(mc);
@@ -56,17 +54,10 @@ public final class ReportScreen extends Screen {
             mc.setScreen(new ReportScreen(null,pages));
             return;
         }
-        notices.put(++serial,pages);
-        ReportCard.show(serial,pages);
-        if(notices.size()>5) notices.remove(notices.keySet().iterator().next());
-        String label=pages.size()==1 ? "Daily report" : "Daily reports ("+pages.size()+" shops)";
-        var click=new net.minecraft.network.chat.ClickEvent(
-            net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND,"/bentoreport "+serial);
-        mc.gui.getChat().addMessage(Component.literal(label+" • Open")
-            .withStyle(style->style.withColor(Cozy.GOLD_HI & 0xffffff).withUnderlined(true).withClickEvent(click)));
+        ReportCard.show(false,pages);
     }
 
-    // Local test data only. Never insert a sample into the player's five real notices.
+    // Local test data only.
     private static ListTag sample() {
         var day=new CompoundTag();
         day.putString("Name","Preview Café");
@@ -97,26 +88,13 @@ public final class ReportScreen extends Screen {
             mc.gui.getChat().addMessage(Component.literal(error));
             return 0;
         }
-        ReportCard.show(0,sample());
+        ReportCard.show(true,sample());
         return 1;
     }
 
-    static void openSample() {
-        requested=sample();
-        ReportCard.dismiss(0);
-    }
-
-    public static int openNotice(int id) {
-        var mc=Minecraft.getInstance();
-        sync(mc);
-        requested=notices.get(id);
-        if(requested==null || !ClientConfig.MORNING.get()) {
-            requested=null;
-            mc.gui.getChat().addMessage(Component.literal("View recent reports in the Ledger."));
-            return 0;
-        }
-        ReportCard.dismiss(id);
-        return 1;
+    static void openNotice(ListTag snapshot) {
+        requested=snapshot;
+        ReportCard.clear();
     }
 
     private final ShopScreen parent;
