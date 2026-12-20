@@ -251,3 +251,10 @@ Two small gold strokes replace the oversized register motif. The finish continue
 - Open Ledger → Goals to track customers, meals, income and peak stars. Six Minecraft advancements use vanilla icons.
 - Direct-sale stock belongs to one register. Use the guidebook to override proximity for neighboring shops.
 - Subtle edge shading on the register display leaves the two gold strokes clear.
+
+## 1.12.1 — Shop identity
+
+- The nearest shop’s name appears above its tier and stars in the HUD.
+- Seven guidebook chapters show Bento items and explain setup, prices, service and kitchen troubleshooting.
+- The Bento tab opens on joining a world. The six existing achievement IDs stay intact.
+- The apple guidebook fills a 16×16 item texture with standard inventory scaling.

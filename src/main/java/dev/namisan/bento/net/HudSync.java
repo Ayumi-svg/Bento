@@ -74,6 +74,7 @@ public final class HudSync {
         else if (r.trading() && !stocked && r.dishes().isEmpty()) { alert = "Stock shelves or set a menu."; kind = 1; }
 
         t.putInt("Stars", r.stars());
+        t.putString("Name",r.displayName());
         t.putString("Level", RegisterBlockEntity.levelName(r.level()));
         t.putBoolean("Open", r.open);
         t.putBoolean("Trading",r.trading());

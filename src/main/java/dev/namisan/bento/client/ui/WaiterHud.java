@@ -91,6 +91,7 @@ public final class WaiterHud {
 
     static HudBox preview(GuiGraphics g) {
         CompoundTag sample=new CompoundTag();
+        sample.putString("Name","Pumpkyy Café");
         sample.putString("Level","Stall");
         sample.putInt("Stars",4);
         sample.putBoolean("Open",true);
@@ -108,18 +109,23 @@ public final class WaiterHud {
         if (!hot0.isEmpty()) need = Math.max(need, font.width("♨ Craving: " + hot0) + 26);
         need = Math.max(need, font.width(data.getString("Alert")) + 22);
         need = Math.max(need, font.width(data.getString("Level")) + 75);
-        int w = Math.min(need, 260), h = 94;
+        String name=data.getString("Name");
+        if(name.isBlank()) name="Bento Shop";
+        int w=Math.min(260,Math.max(need,font.width(name)+21)), h=106;
+        if(font.width(name)>w-21) name=font.plainSubstrByWidth(name,w-21-font.width("..."))+"...";
         HudBox box=HudBox.place(g,false,w+MS,h);
         int x=MS,y=0;
         box.begin(g,slide,200);
         // panel
         Cozy.panel(g, x, y, w, h, Cozy.WOOD, Cozy.WOOD_HI, Cozy.WOOD_LO);
-        Cozy.round(g, x + 4, y + 16, w - 8, h - 21, Cozy.CREAM);
+        Cozy.title(g,font,name,x+10,y+6);
+        y+=12;
+        Cozy.round(g, x + 4, y + 16, w - 8, h - 33, Cozy.CREAM);
         Cozy.round(g, x + 12, y + 55, w - 24, 1, Cozy.WOOD_HI);
         // header: level, open state, stars
         boolean open = data.getBoolean("Open"), night = data.getBoolean("Night");
         String head = data.getString("Level");
-        Cozy.title(g, font, head, x + 10, y + 5);
+        Cozy.text(g, font, head, x + 10, y + 5, Cozy.CREAM);
         Cozy.stars(g, x + w - 53, y + 5, data.getInt("Stars"));
         int dot = !open ? Cozy.RED : !data.getBoolean("Trading") || night ? Cozy.STEEL : Cozy.GREEN;
         Cozy.round(g, x + 12 + font.width(head), y + 6, 5, 5, dot);
@@ -175,7 +181,7 @@ public final class WaiterHud {
                 sx = 1 - 0.08f * st; sy = 1 + 0.12f * st; }
         }
         // the chef peeks out from the panel's left side, feet on the panel's bottom edge
-        int mx = x - MS + 2, my = y + h - MS - 2;
+        int mx = x - MS + 2, my = h - MS - 2;
         g.pose().pushPose();
         g.pose().translate(mx + MS / 2f, my + MS - hop, 0);
         g.pose().scale(sx, sy, 1);

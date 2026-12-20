@@ -1,0 +1,13 @@
+{
+  "display": {
+    "icon": {"id": "bento:guidebook"},
+    "title": "Bento",
+    "description": "Start a shop with a cash register. Open the Bento Guidebook for tips.",
+    "background": "minecraft:textures/block/stripped_oak_log.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "welcome": {"trigger": "minecraft:tick"}
+  }
+}
