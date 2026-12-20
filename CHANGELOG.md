@@ -222,3 +222,7 @@ Repainted all nine items with 16×16 tiles. Honey wood, teal panels, coral uphol
 All nine furnishings come in Hearth, Sage and Mulled Wine. Existing shops keep their IDs and use Hearth. Chairs have plain wooden backs. Display shelves fit within one block, and the register and other furnishings have fewer overlapping faces.
 
 The apple guidebook marks the creative tab. Each earned report star plays its own hit from the new recording.
+
+## 1.11.1 — Furniture grain and menu spacing
+
+Mapped the grain to the size of each wood face across all three finishes. Dining chairs have open slatted backs. The register keeps its signature shape. The creative tab book now renders at 87.5% scale, and Add held has extra space between its icon and text.

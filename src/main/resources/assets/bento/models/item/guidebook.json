@@ -1,4 +1,5 @@
 {
+ "display": {"gui": {"scale": [0.875, 0.875, 0.875]}},
  "parent": "minecraft:item/generated",
  "textures": {
   "layer0": "bento:item/guidebook"

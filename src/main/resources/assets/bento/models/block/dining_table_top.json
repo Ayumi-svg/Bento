@@ -21,36 +21,36 @@
     "north": {
      "uv": [
       0,
-      0,
+      5,
       16,
-      16
+      7
      ],
      "texture": "#butter"
     },
     "south": {
      "uv": [
       0,
-      0,
+      5,
       16,
-      16
+      7
      ],
      "texture": "#butter"
     },
     "east": {
      "uv": [
       0,
-      0,
+      5,
       16,
-      16
+      7
      ],
      "texture": "#butter"
     },
     "west": {
      "uv": [
       0,
-      0,
+      5,
       16,
-      16
+      7
      ],
      "texture": "#butter"
     },

@@ -26,6 +26,7 @@ public class CozyButton extends AbstractButton {
     private final Runnable action;
     public Style style;
     public ItemStack icon = ItemStack.EMPTY;
+    int iconGap=2;
     // Keep the press alive when a packet or a tab switch rebuilds this widget.
     private static java.lang.ref.WeakReference<Object> pressedScreen = new java.lang.ref.WeakReference<>(null);
     private static int pressX, pressY, pressW, pressH;
@@ -81,7 +82,7 @@ public class CozyButton extends AbstractButton {
         g.fill(x + 3, y + 2, x + w - 3, y + 3, hi);
 
         int textW = font.width(getMessage());
-        int iconW = icon.isEmpty() ? 0 : 12;
+        int iconW = icon.isEmpty() ? 0 : textW==0 ? 11 : 11+iconGap;
         if(textW+iconW>w-5 && textW>0) iconW=0;
         float fit=Math.min(1f,(w-4f)/Math.max(1,textW+iconW));
         g.pose().translate(cx, y+h/2f,0);
@@ -91,7 +92,7 @@ public class CozyButton extends AbstractButton {
         int ty = y + (h - 3) / 2 - 3;
         if (iconW>0) {
             g.pose().pushPose();
-            g.pose().translate(textW==0 ? x+(w-11)/2f : tx-13, y+(h-13)/2f, 0);
+            g.pose().translate(textW==0 ? x+(w-11)/2f : tx-iconW, y+(h-13)/2f, 0);
             g.pose().scale(0.6875f, 0.6875f, 1);
             g.renderItem(icon, 0, 0);
             g.pose().popPose();

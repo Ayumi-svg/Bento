@@ -89,6 +89,7 @@ public final class DiningScreen extends Screen {
             next=button(137,184,32,">",CozyButton.Style.CREAM,()->page++);
         } else {
             held=button(12,184,92,"Add held",CozyButton.Style.STEEL,()->send(-2,""));
+            held.iconGap=4;
             shuffle=button(109,184,69,"Shuffle",CozyButton.Style.CREAM,()->send(-1,""));
         }
     }
