@@ -12,9 +12,9 @@
     1
    ],
    "to": [
-    3,
+    4,
     13,
-    3
+    4
    ],
    "faces": {
     "north": {
@@ -22,7 +22,7 @@
       1,
       4,
       14,
-      6
+      7
      ],
      "texture": "#coffee",
      "rotation": 90
@@ -32,7 +32,7 @@
       1,
       4,
       14,
-      6
+      7
      ],
      "texture": "#coffee",
      "rotation": 90
@@ -42,7 +42,7 @@
       1,
       4,
       14,
-      6
+      7
      ],
      "texture": "#coffee",
      "rotation": 90
@@ -52,26 +52,26 @@
       1,
       4,
       14,
-      6
+      7
      ],
      "texture": "#coffee",
      "rotation": 90
     },
     "up": {
      "uv": [
-      7,
-      4,
+      6,
+      6,
       9,
-      6
+      9
      ],
      "texture": "#coffee"
     },
     "down": {
      "uv": [
-      7,
-      4,
+      6,
+      6,
       9,
-      6
+      9
      ],
      "texture": "#coffee"
     }

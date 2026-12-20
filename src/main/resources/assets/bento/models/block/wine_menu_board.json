@@ -1,8 +1,8 @@
 {
  "parent": "bento:block/menu_board",
  "textures": {
-  "particle": "bento:block/slate",
-  "slate": "bento:block/slate",
+  "particle": "bento:block/wine_slate",
+  "slate": "bento:block/wine_slate",
   "cedar": "bento:block/wine_cedar"
  }
 }

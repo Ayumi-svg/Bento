@@ -147,13 +147,14 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
         float size = 0.55f * s;
         pose.scale(-size, -size, size);
         var last = pose.last();
-        var vc = buf.getBuffer(RenderType.entityCutoutNoCull(EMOTES));
+        // Use front-facing text quads to avoid directional lighting on the reaction sprite.
+        var vc = buf.getBuffer(RenderType.text(EMOTES));
         float u0 = (id - 1) / 5f, u1 = id / 5f;
         int light = 0xF000F0;
-        vc.addVertex(last, -0.5f, -0.5f, 0).setColor(-1).setUv(u0, 0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, 0, 1, 0);
-        vc.addVertex(last, -0.5f, 0.5f, 0).setColor(-1).setUv(u0, 1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, 0, 1, 0);
-        vc.addVertex(last, 0.5f, 0.5f, 0).setColor(-1).setUv(u1, 1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, 0, 1, 0);
-        vc.addVertex(last, 0.5f, -0.5f, 0).setColor(-1).setUv(u1, 0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, 0, 1, 0);
+        vc.addVertex(last, 0.5f, -0.5f, 0).setColor(-1).setUv(u1, 0).setLight(light);
+        vc.addVertex(last, 0.5f, 0.5f, 0).setColor(-1).setUv(u1, 1).setLight(light);
+        vc.addVertex(last, -0.5f, 0.5f, 0).setColor(-1).setUv(u0, 1).setLight(light);
+        vc.addVertex(last, -0.5f, -0.5f, 0).setColor(-1).setUv(u0, 0).setLight(light);
         pose.popPose();
     }
 

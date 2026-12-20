@@ -3,7 +3,7 @@
  "textures": {
   "particle": "bento:block/sage_coffee",
   "coffee": "bento:block/sage_coffee",
-  "closed_right": "bento:block/closed_right",
-  "closed": "bento:block/closed"
+  "closed_right": "bento:block/sage_closed_right",
+  "closed": "bento:block/sage_closed"
  }
 }

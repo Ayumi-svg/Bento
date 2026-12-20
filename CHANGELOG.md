@@ -230,3 +230,9 @@ Mapped the grain to the size of each wood face across all three finishes. Dining
 ## 1.11.2 — Simple dining furniture
 
 Tables have straight two-pixel legs and a flush wood border that follows exposed edges. Chairs have a single back rail and a flat seat. The counter, shelf, case, crate and menu board use simpler surfaces. Both sides of the shop sign have larger lettering. The register keeps its shape, and existing finish IDs and recipes still work.
+
+## 1.11.3 — Café colors
+
+Hearth now pairs apricot with toasted wood, Sage pairs mint with teal, and Mulled Wine pairs rose with plum. Each finish has its own board and sign colors. Soft highlights and shadows stay on the existing 16×16 surfaces. Table legs are three pixels wide, including their collision bounds.
+
+Customer reactions now use bright, depth-tested sprite rendering. The sprite artwork and timing are unchanged.
