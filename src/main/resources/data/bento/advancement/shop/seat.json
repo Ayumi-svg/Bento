@@ -1,0 +1,41 @@
+{
+  "parent": "bento:shop/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_stairs"
+    },
+    "title": "Table for two",
+    "description": "Get a dining table and a chair.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "dining_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:dining_table",
+              "bento:sage_dining_table",
+              "bento:wine_dining_table"
+            ]
+          }
+        ]
+      }
+    },
+    "dining_chair": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:dining_chair",
+              "bento:sage_dining_chair",
+              "bento:wine_dining_chair"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

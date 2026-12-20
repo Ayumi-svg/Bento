@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.12.1 · Pumpkyy · All Rights Reserved**
+**1.12.2 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -36,7 +36,7 @@ Set **diningPatience** in the host's common config. Forgiving gives 210 seconds,
 ## Bento Guidebook
 
 Craft a book and an apple together in any arrangement. Use it in the air to open seven illustrated chapters. It is also in the Bento creative tab.
-The upper HUD names the nearest shop. Click the name tag in the register to rename it. Open Advancements and select the orange Bento book to see the six awards.
+The upper HUD names the nearest shop. Click the name tag in the register to rename it. Open Advancements and select the orange Bento book to see the twelve awards. Six track your equipment and six track shop milestones.
 
 [Guidebook](docs/guide.png) · [Shop goals](docs/goals.png) · [Shop HUD](docs/shop-hud.png) · [Advancements](docs/advancements.png)
 
@@ -217,7 +217,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.12.1.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.12.2.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

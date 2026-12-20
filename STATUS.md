@@ -1,4 +1,4 @@
-# Bento 1.12.1 • Pre-release
+# Bento 1.12.2 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -37,3 +37,5 @@ For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the
 1.12.0 passed 45 standalone GameTests including overlapping registers, persistent shelf links and milestone awards. Checked guide pages, goals and register finishes in the client. The sprite was transcribed from the rendered reference. Live multiplayer and shaders remain untested.
 
 1.12.1 passed 45 standalone GameTests. Checked the HUD with short and 32-character names, seven guide chapters, two GUI scales and the Bento advancement root on world entry. Verified the 16×16 book and all six award paths in the JAR.
+
+1.12.2 passed 45 standalone GameTests. Checked the centered Orange HUD, long names, the 13-node advancement tree and a guidebook unlock in-client.

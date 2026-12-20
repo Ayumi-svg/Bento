@@ -1,0 +1,25 @@
+{
+  "parent": "bento:shop/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": "By the book",
+    "description": "Get a Bento Guidebook.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "guidebook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:guidebook"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

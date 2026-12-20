@@ -118,7 +118,7 @@ public final class WaiterHud {
         box.begin(g,slide,200);
         // panel
         Cozy.panel(g, x, y, w, h, Cozy.WOOD, Cozy.WOOD_HI, Cozy.WOOD_LO);
-        Cozy.title(g,font,name,x+10,y+6);
+        Cozy.title(g,font,name,x+(w-font.width(name))/2,y+6);
         y+=12;
         Cozy.round(g, x + 4, y + 16, w - 8, h - 33, Cozy.CREAM);
         Cozy.round(g, x + 12, y + 55, w - 24, 1, Cozy.WOOD_HI);

@@ -258,3 +258,7 @@ Two small gold strokes replace the oversized register motif. The finish continue
 - Seven guidebook chapters show Bento items and explain setup, prices, service and kitchen troubleshooting.
 - The Bento tab opens on joining a world. The six existing achievement IDs stay intact.
 - The apple guidebook fills a 16×16 item texture with standard inventory scaling.
+
+## 1.12.2 — Shop setup
+
+- Centered the name in the shop HUD. Added six equipment advancements for the book, till, retail collection, dining set, kitchen and sign. Each piece can be acquired separately.

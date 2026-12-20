@@ -1,0 +1,27 @@
+{
+  "parent": "bento:shop/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_nugget"
+    },
+    "title": "Open for business",
+    "description": "Get a cash register in any finish.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "cash_register": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:cash_register",
+              "bento:sage_cash_register",
+              "bento:wine_cash_register"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
