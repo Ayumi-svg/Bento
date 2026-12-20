@@ -1,4 +1,4 @@
-# Bento 1.11.5 • Pre-release
+# Bento 1.12.0 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -8,7 +8,7 @@ Due Date is optional. The auxiliary art-generators folder is separate from the g
 
 Reputation and customer satisfaction are in the register and daily reports. Reputation stores actual changes in quarter points by category and counts customer outcomes separately. ShopReports snapshots the totals before clearing them at dawn. The five-star buffer and fractional credit survive saves. Older reports remain sales-only.
 
-Menu boards now persist nine listings per block. The kitchen holds eighteen stacks. Dining orders come from boards only. See README for controls and migration. Next up are milestones and achievements.
+Menu boards now persist nine listings per block. The kitchen holds eighteen stacks. Dining orders come from boards only. See README for controls and migration.
 
 For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the 1.9.0 JAR installed. Checked the register and switching between Service and Sales with simulated visits at GUI scale 2. Live multiplayer and long-run balance still need playtesting.
 
@@ -33,3 +33,5 @@ For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the
 1.11.4 passed 43 standalone GameTests and all 48 table geometry checks. Verified the three register finishes side by side, dining furniture and shelves in the client. All 63 block textures are 16×16. No integration changes.
 
 1.11.5 passed 43 standalone GameTests. Inspected the front, side and rear views in all three finishes. Verified the creative tab references the guidebook item and its packaged sprite. No separate in-game tab screenshot.
+
+1.12.0 passed 45 standalone GameTests including overlapping registers, persistent shelf links and milestone awards. Checked guide pages, goals and register finishes in the client. The sprite was transcribed from the rendered reference. Live multiplayer and shaders remain untested.

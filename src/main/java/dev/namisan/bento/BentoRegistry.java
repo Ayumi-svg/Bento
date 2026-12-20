@@ -85,7 +85,7 @@ public final class BentoRegistry {
     }
     private static final Finish SAGE=Finish.create("sage_"), WINE=Finish.create("wine_");
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> GUIDE_ICON =
-            ITEMS.registerSimpleItem("guidebook",new Item.Properties().stacksTo(1));
+            ITEMS.register("guidebook", () -> new GuidebookItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RegisterBlockEntity>> REGISTER_BE =
             BLOCK_ENTITIES.register("cash_register", () -> BlockEntityType.Builder.of(RegisterBlockEntity::new, REGISTER.get(), SAGE.till.get(), WINE.till.get()).build(null));
@@ -138,6 +138,7 @@ public final class BentoRegistry {
     static void tabContents(BuildCreativeModeTabContentsEvent e) {
         if (e.getTab() == TAB.get()) {
             e.accept(REGISTER.get());
+            e.accept(GUIDE_ICON.get());
             e.accept(SHELF.get());
             e.accept(COUNTER.get());
             e.accept(CRATE.get());

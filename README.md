@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.11.5 · Pumpkyy · All Rights Reserved**
+**1.12.0 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -33,6 +33,26 @@ Set **diningPatience** in the host's common config. Forgiving gives 210 seconds,
 3. For dining, place chairs beside tables and select dishes on the board. Add a **Serving Counter** for waiters.
 4. During scheduled hours, customers walk in from 16-28 blocks away.
 
+## Bento Guidebook
+
+Craft a book and an apple together in any arrangement. Use it in the air to open six illustrated chapters. It is also in the Bento creative tab.
+
+[Guidebook](docs/guide.png) · [Shop goals](docs/goals.png)
+
+### Neighboring shops
+
+Display shelves, market crates and pastry cases default to the nearest loaded register within 12 blocks along each horizontal axis and four vertically. Ties use block coordinates. Walls and floors do not determine ownership. The register that brings in a shopper handles their checkout. For two tills in one room, split the shelves between them.
+
+1. Hold the guidebook, sneak and use your register.
+2. Within 60 seconds, sneak and use the shelf. You must own both the selected register and any shop currently assigned to that shelf.
+3. Repeat the same pair to restore automatic selection. With no selection, sneak-use a shelf to check its till. Sneak-use an ordinary block to clear your selection.
+
+A manual link reserves stock while its register is unloaded. If the register position is loaded and empty, the shelf returns to automatic mode. Links control stock, not walking routes, restaurant seating, kitchen counters or menu boards.
+
+### Milestones
+
+Open Ledger and select Goals for the current shop. Online owners and team members receive vanilla advancements when the register is ticking. Progress stays with the register when packed. Previous earnings and customer totals carry over. The meal counter starts on upgrade and the peak star count starts at the current rating.
+
 ## Blocks
 
 ![Hearth furniture](docs/hearth.png)
@@ -45,7 +65,7 @@ Hearth pairs warm oak with terracotta and seafoam seats. Sage uses pale wood and
 
 All nine furnishings have three finishes. **Hearth** uses the original recipes. For **Sage**, use green dye. For **Mulled Wine**, use red dye. In the chair recipe, put the dye between the two sticks to make two chairs. For other furnishings, replace one wooden ingredient as shown in the recipe viewer. A packed register keeps its finish and till balance.
 
-- **Cash Register**: the shop itself. Everything within 12 blocks belongs to it.
+- **Cash Register**: the shop itself. Each register has its own stock assignments, queue, till and goals.
   Right-click: shop book (Overview, Staff, Team, Ledger, Hours). When a customer waits at the
   front and you have no cashier, right-click opens the checkout (Enter rings it up).
   Sneak + right-click always opens the shop book.
@@ -196,7 +216,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.11.5.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.12.0.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

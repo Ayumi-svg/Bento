@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A display shelf: 6 slots, each sold as "bundle items for price emeralds". */
 public class ShelfBlockEntity extends ShopContainerBlockEntity {
+    BlockPos linkedTill;
+    public void link(BlockPos pos) { linkedTill=pos; setChanged(); }
     public static final int SLOTS = 6;
     private final int[] price = new int[SLOTS];
     private final int[] bundle = new int[SLOTS];
@@ -136,6 +138,7 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.saveAdditional(tag, reg);
+        if(linkedTill!=null) tag.putLong("BentoTill",linkedTill.asLong());
         tag.putIntArray("Price", price);
         tag.putIntArray("Bundle", bundle);
     }
@@ -143,6 +146,7 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.loadAdditional(tag, reg);
+        linkedTill=tag.contains("BentoTill")?BlockPos.of(tag.getLong("BentoTill")):null;
         int[] p = tag.getIntArray("Price"), b = tag.getIntArray("Bundle");
         for (int i = 0; i < SLOTS; i++) {
             price[i] = i < p.length ? p[i] : 0;

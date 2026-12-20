@@ -1101,4 +1101,54 @@ public class BentoTests {
         h.assertTrue(Math.abs(sword2 - sword) < 0.01, "boost should not touch gear: " + sword + " -> " + sword2);
         h.succeed();
     }
+    @GameTest(template="floor",timeoutTicks=40,batch="bento_links")
+    public static void nearbyTillsKeepSeparateStock(GameTestHelper h) {
+        var l=h.getLevel();
+        var a=new BlockPos(3,2,5);
+        var b=a.east(6);
+        var p=a.east();
+        h.setBlock(a,BentoRegistry.REGISTER.get().defaultBlockState());
+        h.setBlock(b,BentoRegistry.REGISTER.get().defaultBlockState());
+        h.setBlock(p,BentoRegistry.SHELF.get().defaultBlockState());
+        h.setBlock(a.east(3),BentoRegistry.CRATE.get().defaultBlockState());
+        RegisterBlockEntity left=h.getBlockEntity(a),right=h.getBlockEntity(b);
+        ShelfBlockEntity shelf=h.getBlockEntity(p);
+        var owner=h.makeMockServerPlayerInLevel();
+        left.owner=right.owner=owner.getUUID();
+        left.scan(l); right.scan(l);
+        h.assertTrue(left.shelves().size()==2 && right.shelves().isEmpty(),"Nearest or tie selection failed");
+        ShopLinks.use(owner,right.getBlockPos());
+        ShopLinks.use(owner,shelf.getBlockPos());
+        h.assertTrue(!left.shelves().contains(shelf.getBlockPos()) && right.shelves().contains(shelf.getBlockPos()),"Pin did not transfer ownership");
+        var saved=shelf.saveWithId(l.registryAccess());
+        shelf.link(null);
+        shelf.loadWithComponents(saved,l.registryAccess());
+        h.assertTrue(ShopLinks.resolve(l,shelf)==right,"Pin lost on reload");
+        ShopLinks.use(owner,right.getBlockPos());
+        ShopLinks.use(owner,shelf.getBlockPos());
+        h.assertTrue(ShopLinks.resolve(l,shelf)==left,"Reset did not restore nearest");
+        h.succeed();
+    }
+
+    @GameTest(template="floor",timeoutTicks=40,batch="bento_goals")
+    public static void shopGoalsSurviveReload(GameTestHelper h) {
+        var l=h.getLevel();
+        var pos=new BlockPos(4,2,4);
+        h.setBlock(pos,BentoRegistry.REGISTER.get().defaultBlockState());
+        RegisterBlockEntity r=h.getBlockEntity(pos);
+        r.mealsPaid=10; r.bestStars=5; r.served=100; r.lifetime=40000;
+        var owner=h.makeMockServerPlayerInLevel();
+        r.owner=owner.getUUID();
+        var tag=r.saveWithId(l.registryAccess());
+        r.mealsPaid=r.bestStars=0;
+        r.loadWithComponents(tag,l.registryAccess());
+        dev.namisan.bento.shop.Milestone.check(l,r);
+        for(var m:dev.namisan.bento.shop.Milestone.values()) {
+            h.assertTrue(m.progress(r.snapshot(l,null))==m.goal,"Progress missing for "+m.id);
+            h.assertTrue(l.getServer().getAdvancements().get(Bento.id("shop/"+m.id))!=null,"Award not loaded: "+m.id);
+            var award=l.getServer().getAdvancements().get(Bento.id("shop/"+m.id));
+            h.assertTrue(owner.getAdvancements().getOrStartProgress(award).isDone(),"Award not granted: "+m.id);
+        }
+        h.succeed();
+    }
 }

@@ -59,6 +59,7 @@ public class ShelfBlock extends BaseEntityBlock {
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                                                   net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if(held.is(dev.namisan.bento.BentoRegistry.GUIDE_ICON.get())) return net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (held.isEmpty() || !(level.getBlockEntity(pos) instanceof ShelfBlockEntity be)) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
         net.minecraft.world.item.ItemStack left = be.stock(held.copy());

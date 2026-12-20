@@ -244,3 +244,10 @@ Each finish pairs natural wood with colored panels and cream details. The regist
 ## 1.11.5 — Register trim and shelf backs
 
 Two small gold strokes replace the oversized register motif. The finish continues around the display housing. The back of each shelf now has a single framed panel matching its sides. Pumpkyy's new orange book design supplies the guidebook sprite and creative tab icon.
+
+## 1.12.0 — The shopkeeper’s guide
+
+- Craft a book with an apple for a six-chapter guide. The creative tab uses the same sprite.
+- Open Ledger → Goals to track customers, meals, income and peak stars. Six Minecraft advancements use vanilla icons.
+- Direct-sale stock belongs to one register. Use the guidebook to override proximity for neighboring shops.
+- Subtle edge shading on the register display leaves the two gold strokes clear.

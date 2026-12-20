@@ -46,8 +46,8 @@ import net.minecraft.core.Holder;
 import java.util.*;
 
 /**
- * The cash register is the shop. Everything within {@link #RANGE} blocks
- * (shelves, serving counters, chairs by tables) belongs to it. It brings in
+ * The register scans for dining furniture and resolves shelf links within {@link #RANGE} blocks.
+ * It brings in
  * customers, keeps the till, pays staff and tracks the shop's star rating.
  */
 public class RegisterBlockEntity extends BlockEntity {
@@ -94,6 +94,7 @@ public class RegisterBlockEntity extends BlockEntity {
     public int[] history = new int[7];
     public long lifetime;
     public int served;
+    public int mealsPaid, bestStars;
     public int owed;
     public final Map<String, Integer> todayItems = new LinkedHashMap<>();
     public final List<UUID> staff = new ArrayList<>();
@@ -299,6 +300,8 @@ public class RegisterBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel sl)) return;
         be.alignDay();
         be.tick++;
+        if(be.stars()>be.bestStars) { be.bestStars=be.stars(); be.setChanged(); }
+        if(be.tick%100==1) dev.namisan.bento.shop.Milestone.check(sl,be);
         if (be.tick % 20 == 1) be.reconcile();
         if (be.saleAnim > 0) be.saleAnim--;
         if (be.tick % 100 == 1) be.scan(sl);
@@ -400,7 +403,7 @@ public class RegisterBlockEntity extends BlockEntity {
                     if (!sl.isLoaded(m)) continue;
                     BlockState s = sl.getBlockState(m);
                     if (s.getBlock() instanceof MenuBoardBlock) menus.add(m.immutable());
-                    else if (s.getBlock() instanceof ShelfBlock) sh.add(m.immutable());
+                    else if (s.getBlock() instanceof ShelfBlock && sl.getBlockEntity(m) instanceof ShelfBlockEntity shelf && ShopLinks.resolve(sl,shelf)==this) sh.add(m.immutable());
                     else if (s.getBlock() instanceof CounterBlock) co.add(m.immutable());
                     else if (dev.namisan.bento.shop.Seating.isSeat(s) && dev.namisan.bento.shop.Seating.isDiningSeat(sl, m)) ch.add(m.immutable());
                 }
@@ -410,7 +413,7 @@ public class RegisterBlockEntity extends BlockEntity {
     // ---- customers ---------------------------------------------------------------------
     private void trySpawn(ServerLevel sl) {
         List<BlockPos> stocked = new ArrayList<>();
-        for (BlockPos p : shelves) if (sl.getBlockEntity(p) instanceof ShelfBlockEntity s && s.hasStock()) stocked.add(p);
+        for (BlockPos p : shelves) if (sl.getBlockEntity(p) instanceof ShelfBlockEntity s && s.hasStock() && ShopLinks.resolve(sl,s)==this) stocked.add(p);
         BlockPos freeChair = null;
         if (!chairs.isEmpty() && !dishes().isEmpty()) {
             List<BlockPos> free = new ArrayList<>();
@@ -589,6 +592,7 @@ public class RegisterBlockEntity extends BlockEntity {
         String key = BuiltInRegistries.ITEM.getKey(food.getItem()).toString();
         todayItems.merge(key, 1, Integer::sum);
         reports.sale(true,tip);
+        mealsPaid++;
         earn(price + tip);
         served++;
         servedToday++;
@@ -914,6 +918,7 @@ public class RegisterBlockEntity extends BlockEntity {
         t.putIntArray("History", history);
         t.put("Reports",reports.pages(this));
         t.putLong("Lifetime", lifetime);
+        t.putInt("MealsPaid", mealsPaid); t.putInt("BestStars", Math.max(stars(),bestStars));
         t.putInt("Served", served);
         t.putInt("Owed", owed);
         t.putString("Owner", ownerName);
@@ -1023,6 +1028,7 @@ public class RegisterBlockEntity extends BlockEntity {
         tag.putIntArray("History", history);
         reports.save(tag);
         tag.putLong("Lifetime", lifetime);
+        tag.putInt("MealsPaid", mealsPaid); tag.putInt("BestStars", Math.max(stars(),bestStars));
         tag.putInt("Served", served);
         tag.putInt("Owed", owed);
         tag.putBoolean("Minigame", minigame);
@@ -1080,6 +1086,7 @@ public class RegisterBlockEntity extends BlockEntity {
         int[] h = tag.getIntArray("History");
         for (int i = 0; i < history.length; i++) history[i] = i < h.length ? h[i] : 0;
         lifetime = tag.getLong("Lifetime");
+        mealsPaid=tag.getInt("MealsPaid"); bestStars=tag.getInt("BestStars");
         served = tag.getInt("Served");
         owed = tag.getInt("Owed");
         minigame = tag.getBoolean("Minigame");

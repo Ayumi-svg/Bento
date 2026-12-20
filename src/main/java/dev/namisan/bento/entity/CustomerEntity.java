@@ -268,12 +268,13 @@ public class CustomerEntity extends BentoNpc {
         }
         BlockPos shelfPos = plan.get(planIndex);
         if (!(sl.getBlockEntity(shelfPos) instanceof ShelfBlockEntity shelf)) { planIndex++; return; }
+        if (!reg.shelves().contains(shelfPos) && dev.namisan.bento.block.ShopLinks.resolve(sl,shelf)!=reg) { planIndex++; browseTicks=0; return; }
         BlockPos stand = shelf.standSpot();
         if (stand == null) { planIndex++; return; }
         if (!walkTo(BentoNpc.center(stand), 0.7)) { browseTicks = 0; return; }
         faceBlock(shelfPos);
         if (++browseTicks < (trait() == Trait.EAGER ? 18 : 30) + random.nextInt(10)) return;
-        pickFrom(sl, shelf, reg);
+        if (dev.namisan.bento.block.ShopLinks.resolve(sl,shelf)==reg) pickFrom(sl, shelf, reg);
         planIndex++;
         browseTicks = 0;
     }

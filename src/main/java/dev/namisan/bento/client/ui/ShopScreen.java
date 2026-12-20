@@ -82,6 +82,8 @@ public class ShopScreen extends Screen {
             addRenderableWidget(b);
         }
         int cx = x0 + 10, cy = y0 + 58;
+        if(tab==3) addRenderableWidget(new CozyButton(cx+91,cy+1,66,15,Component.literal("Goals"),
+            CozyButton.Style.GOLD,()->minecraft.setScreen(new GuideScreen(this,data))).icon(new ItemStack(Items.GOLD_INGOT)));
         if(tab==3 && !data.getList("Reports",Tag.TAG_COMPOUND).isEmpty())
             addRenderableWidget(new CozyButton(cx+170,cy+126,104,18,Component.literal("Daily reports"),
                 CozyButton.Style.GREEN,()->minecraft.setScreen(new ReportScreen(this,data.getList("Reports",Tag.TAG_COMPOUND))))
