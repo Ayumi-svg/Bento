@@ -240,3 +240,7 @@ Customer reactions now use bright, depth-tested sprite rendering. The sprite art
 ## 1.11.4 — Mixed materials
 
 Each finish pairs natural wood with colored panels and cream details. The register keeps its shape and gains an enamel casing, brass trim, a receipt slot and a small display badge. Table tops are three pixels thick. Their upper surface stays at the same height and the straight legs keep their three-pixel width.
+
+## 1.11.5 — Register trim and shelf backs
+
+Two small gold strokes replace the oversized register motif. The finish continues around the display housing. The back of each shelf now has a single framed panel matching its sides. Pumpkyy's new orange book design supplies the guidebook sprite and creative tab icon.

@@ -4,7 +4,7 @@ build/
 /build/*
 !/build/libs/
 /build/libs/*
-!/build/libs/bento-neoforge-1.21.1-1.11.4.jar
+!/build/libs/bento-neoforge-1.21.1-1.11.5.jar
 run/
 runs/
 out/

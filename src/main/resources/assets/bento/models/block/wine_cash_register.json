@@ -10,6 +10,7 @@
   "cherry": "bento:block/wine_cherry",
   "porcelain": "bento:block/wine_porcelain",
   "till": "bento:block/wine_till",
-  "badge": "bento:block/wine_badge"
+  "badge": "bento:block/wine_badge",
+  "enamel": "bento:block/wine_badge"
  }
 }

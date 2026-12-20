@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.11.4 · Pumpkyy · All Rights Reserved**
+**1.11.5 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -37,7 +37,7 @@ Set **diningPatience** in the host's common config. Forgiving gives 210 seconds,
 
 ![Hearth furniture](docs/hearth.png)
 
-[Register finishes](docs/registers.png) · [Joined dining tables](docs/tables.png) · [Open and closed signs](docs/signs.png)
+[Register finishes](docs/registers.png) · [Side view](docs/register-side.png) · [Shelf backs](docs/shelf-back.png) · [Joined dining tables](docs/tables.png) · [Open and closed signs](docs/signs.png)
 
 [See Sage](docs/sage.png) · [See Mulled Wine](docs/wine.png) · [Side-by-side shelves](docs/shelf.png) · [Creative tab icon](docs/guidebook.png)
 
@@ -196,7 +196,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.11.4.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.11.5.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

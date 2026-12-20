@@ -40,14 +40,13 @@
      "texture": "#lagoon"
     },
     "south": {
+     "texture": "#lagoon",
      "uv": [
       1,
-      4,
-      15,
-      6
-     ],
-     "texture": "#lagoon",
-     "rotation": 90
+      1,
+      2.75,
+      15
+     ]
     },
     "west": {
      "uv": [
@@ -112,14 +111,13 @@
      "texture": "#lagoon"
     },
     "south": {
-     "uv": [
-      1,
-      4,
-      15,
-      6
-     ],
      "texture": "#lagoon",
-     "rotation": 90
+     "uv": [
+      13.25,
+      1,
+      15,
+      15
+     ]
     },
     "west": {
      "uv": [
@@ -184,13 +182,13 @@
      "rotation": 90
     },
     "south": {
+     "texture": "#lagoon",
      "uv": [
-      2,
+      2.75,
       1,
-      14,
+      13.25,
       15
-     ],
-     "texture": "#walnut"
+     ]
     },
     "west": {
      "uv": [

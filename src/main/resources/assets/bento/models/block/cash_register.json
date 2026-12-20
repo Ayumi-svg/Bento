@@ -12,7 +12,8 @@
   "price": "bento:block/price",
   "porcelain": "bento:block/porcelain",
   "till": "bento:block/till",
-  "badge": "bento:block/badge"
+  "badge": "bento:block/badge",
+  "enamel": "bento:block/badge"
  },
  "elements": [
   {
@@ -578,31 +579,31 @@
      "texture": "#badge"
     },
     "south": {
+     "texture": "#enamel",
      "uv": [
-      2,
-      5,
-      13,
-      9.5
-     ],
-     "texture": "#butter"
+      0,
+      0,
+      3,
+      4
+     ]
     },
     "east": {
+     "texture": "#enamel",
      "uv": [
-      6,
-      5,
-      9.5,
-      9.5
-     ],
-     "texture": "#butter"
+      0,
+      0,
+      3,
+      4
+     ]
     },
     "west": {
+     "texture": "#enamel",
      "uv": [
-      6,
-      5,
-      9.5,
-      9.5
-     ],
-     "texture": "#butter"
+      0,
+      0,
+      3,
+      4
+     ]
     },
     "up": {
      "uv": [
@@ -614,13 +615,13 @@
      "texture": "#porcelain"
     },
     "down": {
+     "texture": "#enamel",
      "uv": [
-      2,
-      6,
-      13,
-      9.5
-     ],
-     "texture": "#butter"
+      0,
+      0,
+      3,
+      4
+     ]
     }
    }
   },
@@ -640,10 +641,10 @@
      "uv": [
       0,
       0,
-      16,
-      16
+      3,
+      4
      ],
-     "texture": "#price"
+     "texture": "#enamel"
     },
     "south": {
      "uv": [
@@ -658,37 +659,37 @@
      "uv": [
       0,
       0,
-      16,
-      16
+      3,
+      4
      ],
-     "texture": "#price"
+     "texture": "#enamel"
     },
     "west": {
      "uv": [
       0,
       0,
-      16,
-      16
+      3,
+      4
      ],
-     "texture": "#price"
+     "texture": "#enamel"
     },
     "up": {
      "uv": [
       0,
       0,
-      16,
-      16
+      3,
+      4
      ],
-     "texture": "#price"
+     "texture": "#enamel"
     },
     "down": {
      "uv": [
       0,
       0,
-      16,
-      16
+      3,
+      4
      ],
-     "texture": "#price"
+     "texture": "#enamel"
     }
    }
   }

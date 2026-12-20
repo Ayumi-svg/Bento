@@ -10,6 +10,7 @@
   "cherry": "bento:block/sage_cherry",
   "porcelain": "bento:block/sage_porcelain",
   "till": "bento:block/sage_till",
-  "badge": "bento:block/sage_badge"
+  "badge": "bento:block/sage_badge",
+  "enamel": "bento:block/sage_badge"
  }
 }
