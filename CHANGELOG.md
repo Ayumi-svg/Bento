@@ -212,3 +212,7 @@ Choose dishes on a searchable Menu Board, add exact held samples and pair boards
 ## 1.10.1 — Menu and inventory polish
 
 Two illustrated rows explain how to list and serve dishes. Each of the nine block items has its own inventory centering and scale. Placed and held models are unchanged.
+
+## 1.10.2 — Café textures
+
+Repainted all nine items with 16×16 tiles. Honey wood, teal panels, coral upholstery and brass details replace the fine grain. Both sign states and the connected table pieces share the palette. Gameplay and inventory alignment are unchanged.

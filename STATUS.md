@@ -1,4 +1,4 @@
-# Bento 1.10.1 • Pre-release
+# Bento 1.10.2 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -19,3 +19,5 @@ For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the
 1.10.0 passed 42 standalone GameTests, including locked menu edits, stale selections, board migration and waiter pickup from slot 18. Client checks covered the menu and counter at scale 2 and Browse at scales 2 and 3. Live multiplayer and third-party food packs still need playtesting.
 
 1.10.1 passed 42 standalone GameTests. Checked the Menu Board at GUI scales 2 and 3 and all nine icons in the creative inventory hotbar.
+
+1.10.2 uses 18 shared 16×16 block textures. Checked all nine creative inventory icons and the placed shop in the client. All 42 standalone GameTests passed. Previous artwork is in f85ed5e.

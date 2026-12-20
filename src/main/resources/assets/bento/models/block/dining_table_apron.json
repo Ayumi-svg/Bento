@@ -1,8 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "all": "bento:block/dining_table_apron",
-  "particle": "bento:block/dining_table_apron"
+  "particle": "bento:block/jade",
+  "jade": "bento:block/jade"
  },
  "elements": [
   {
@@ -19,57 +19,57 @@
    "faces": {
     "north": {
      "uv": [
-      0.0,
-      0.0,
-      8.0,
-      1.0
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     },
     "south": {
      "uv": [
-      8.0,
-      0.0,
-      16.0,
-      1.0
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     },
     "east": {
      "uv": [
-      0.0,
-      1.0,
-      0.75,
-      2.0
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     },
     "west": {
      "uv": [
-      0.75,
-      1.0,
-      1.5,
-      2.0
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     },
     "up": {
      "uv": [
-      1.5,
-      1.0,
-      9.5,
-      1.75
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     },
     "down": {
      "uv": [
-      0.0,
-      2.0,
-      8.0,
-      2.75
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#all"
+     "texture": "#jade"
     }
    }
   }

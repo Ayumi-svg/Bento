@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.10.1 · Pumpkyy · All Rights Reserved**
+**1.10.2 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -34,6 +34,11 @@ Set **diningPatience** in the host's common config. Forgiving gives 210 seconds,
 4. During scheduled hours, customers walk in from 16-28 blocks away.
 
 ## Blocks
+
+![Bento inventory](docs/inventory-icons.png)
+
+[Market](docs/cafe-market.png) · [Dining area](docs/cafe-dining.png) · [Menu and counter](docs/cafe-menu.png)
+
 - **Cash Register**: the shop itself. Everything within 12 blocks belongs to it.
   Right-click: shop book (Overview, Staff, Team, Ledger, Hours). When a customer waits at the
   front and you have no cashier, right-click opens the checkout (Enter rings it up).
@@ -185,7 +190,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.10.1.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.10.2.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release
