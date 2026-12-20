@@ -208,3 +208,7 @@ Removed the report chat shortcut and its command. Open the side card with the as
 ## 1.10.0 — Restaurant overhaul
 
 Choose dishes on a searchable Menu Board, add exact held samples and pair boards for eighteen listings. Diners order before food is stocked. Waiters pick up matching dishes from the expanded counter, and the HUD flags missing meals. Guests take time to browse, eat and linger. Hosts can tune dining patience. Update both client and server for the new counter layout.
+
+## 1.10.1 — Menu and inventory polish
+
+Two illustrated rows explain how to list and serve dishes. Each of the nine block items has its own inventory centering and scale. Placed and held models are unchanged.

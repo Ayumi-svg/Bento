@@ -119,6 +119,18 @@ public final class DiningScreen extends Screen {
         return true;
     }
 
+    private final ItemStack book=new ItemStack(Items.WRITABLE_BOOK);
+    private final ItemStack meal=new ItemStack(Items.MUSHROOM_STEW);
+
+    private void tipRow(GuiGraphics g,int top,int fill,int ink,ItemStack icon,String title,String detail) {
+        int left=x+17, row=y+top;
+        Cozy.round(g,left,row,234,28,fill);
+        Cozy.round(g,left+4,row+4,20,20,Cozy.CREAM_HI);
+        g.renderItem(icon,left+6,row+6);
+        Cozy.text(g,font,title,left+29,row+4,ink);
+        Cozy.text(g,font,detail,left+29,row+16,Cozy.TEXT);
+    }
+
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
         var b=board();
         if(b==null) return;
@@ -146,11 +158,8 @@ public final class DiningScreen extends Screen {
             Cozy.text(g,font,view.wide()?"Double board":"Single board",x+20,y+41,Cozy.TEXT);
             Cozy.text(g,font,"Right-click to remove",x+248-font.width("Right-click to remove"),y+41,Cozy.TEXT_SOFT);
             if(!view.wide()) Cozy.center(g,font,"Pair two boards for 18 dishes",x+134,y+89,Cozy.TEXT_SOFT);
-            Cozy.round(g,x+19,y+111,230,1,Cozy.CREAM_LO);
-            Cozy.text(g,font,"Choose dishes • No food used",x+20,y+121,0xff29625a);
-            Cozy.text(g,font,"Browse or add a dish from your hand.",x+20,y+135,Cozy.TEXT);
-            Cozy.text(g,font,"Put orders on the serving counter",x+20,y+149,Cozy.TEXT);
-            Cozy.text(g,font,"or serve guests yourself.",x+20,y+161,Cozy.TEXT);
+            tipRow(g,111,0xffd5e6cd,0xff275d49,book,"List a dish","Browse or add held food at no cost.");
+            tipRow(g,143,0xffffdfaa,0xff86411f,meal,"Serve an order","Use the counter or serve by hand.");
         }
         int hover=cell(mx,my);
         if(hover>=0 && hover<(browse?results.size()-page*PAGE:cap)) UiPops.hover(x+hover%9*26,y+hover/9*26,true);

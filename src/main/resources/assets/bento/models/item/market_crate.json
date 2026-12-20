@@ -1,3 +1,22 @@
 {
- "parent": "bento:block/market_crate"
+  "parent": "bento:block/market_crate",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.089,
+        0.704,
+        0
+      ],
+      "scale": [
+        0.627,
+        0.627,
+        0.627
+      ]
+    }
+  }
 }
