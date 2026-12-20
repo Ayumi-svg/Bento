@@ -27,7 +27,7 @@ public class ShopSignBlock extends Block {
     public static final MapCodec<ShopSignBlock> CODEC = simpleCodec(ShopSignBlock::new);
     public static final DirectionProperty FACING = FacingBlock.FACING;
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
-    private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(7, 0, 7, 9, 10, 9), Block.box(1, 10, 7, 15, 16.5, 9)));
+    private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(7, 0, 7, 9, 8, 9), Block.box(0, 8, 7, 16, 16, 9)));
 
     public ShopSignBlock(Properties p) {
         super(p);

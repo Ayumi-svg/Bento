@@ -4,7 +4,6 @@
   "particle": "bento:block/wine_lagoon",
   "lagoon": "bento:block/wine_lagoon",
   "walnut": "bento:block/wine_walnut",
-  "coffee": "bento:block/wine_coffee",
   "butter": "bento:block/wine_butter",
   "honey": "bento:block/wine_honey"
  }

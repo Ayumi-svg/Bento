@@ -1,9 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "bento:block/walnut",
-  "coffee": "bento:block/coffee",
-  "brass": "bento:block/brass"
+  "particle": "bento:block/coffee",
+  "coffee": "bento:block/coffee"
  },
  "elements": [
   {
@@ -13,186 +12,68 @@
     1
    ],
    "to": [
-    3.5,
-    11,
-    3.5
+    3,
+    13,
+    3
    ],
    "faces": {
     "north": {
      "uv": [
-      2,
-      5,
-      13,
-      7.5
-     ],
-     "texture": "#coffee",
-     "rotation": 90
-    },
-    "south": {
-     "uv": [
-      2,
-      5,
-      13,
-      7.5
+      1,
+      4,
+      14,
+      6
      ],
      "texture": "#coffee",
      "rotation": 90
     },
     "east": {
      "uv": [
-      2,
-      5,
-      13,
-      7.5
+      1,
+      4,
+      14,
+      6
+     ],
+     "texture": "#coffee",
+     "rotation": 90
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      14,
+      6
      ],
      "texture": "#coffee",
      "rotation": 90
     },
     "west": {
      "uv": [
-      2,
-      5,
-      13,
-      7.5
+      1,
+      4,
+      14,
+      6
      ],
      "texture": "#coffee",
      "rotation": 90
     },
     "up": {
      "uv": [
-      6,
-      5,
-      8.5,
-      7.5
-     ],
-     "texture": "#coffee"
-    }
-   }
-  },
-  {
-   "from": [
-    0.6,
-    0,
-    0.6
-   ],
-   "to": [
-    3.9,
-    1.2,
-    3.9
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6,
-      5,
-      9.3,
-      6.2
-     ],
-     "texture": "#coffee"
-    },
-    "south": {
-     "uv": [
-      6,
-      5,
-      9.3,
-      6.2
-     ],
-     "texture": "#coffee"
-    },
-    "east": {
-     "uv": [
-      6,
-      5,
-      9.3,
-      6.2
-     ],
-     "texture": "#coffee"
-    },
-    "west": {
-     "uv": [
-      6,
-      5,
-      9.3,
-      6.2
-     ],
-     "texture": "#coffee"
-    },
-    "up": {
-     "uv": [
-      6,
-      6,
-      9.3,
-      9.3
-     ],
-     "texture": "#coffee"
-    }
-   }
-  },
-  {
-   "from": [
-    0.7,
-    7,
-    0.7
-   ],
-   "to": [
-    3.8,
-    8,
-    3.8
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6,
-      5,
-      9.1,
+      7,
+      4,
+      9,
       6
      ],
-     "texture": "#brass"
-    },
-    "south": {
-     "uv": [
-      6,
-      5,
-      9.1,
-      6
-     ],
-     "texture": "#brass"
-    },
-    "east": {
-     "uv": [
-      6,
-      5,
-      9.1,
-      6
-     ],
-     "texture": "#brass"
-    },
-    "west": {
-     "uv": [
-      6,
-      5,
-      9.1,
-      6
-     ],
-     "texture": "#brass"
-    },
-    "up": {
-     "uv": [
-      6,
-      6,
-      9.1,
-      9.1
-     ],
-     "texture": "#brass"
+     "texture": "#coffee"
     },
     "down": {
      "uv": [
-      6,
-      6,
-      9.1,
-      9.1
+      7,
+      4,
+      9,
+      6
      ],
-     "texture": "#brass"
+     "texture": "#coffee"
     }
    }
   }

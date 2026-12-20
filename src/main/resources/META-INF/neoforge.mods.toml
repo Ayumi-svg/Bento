@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="bento"
-version="1.11.1"
+version="1.11.2"
 displayName="Bento"
 authors="Pumpkyy"
 description='''Run a cozy shop and restaurant. Customers walk in, buy from your shelves, eat at your tables and pay in emeralds.'''

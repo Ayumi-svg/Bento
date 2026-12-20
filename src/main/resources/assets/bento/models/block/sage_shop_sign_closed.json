@@ -1,8 +1,9 @@
 {
  "parent": "bento:block/shop_sign_closed",
  "textures": {
+  "particle": "bento:block/sage_coffee",
   "coffee": "bento:block/sage_coffee",
-  "butter": "bento:block/sage_butter",
-  "honey": "bento:block/sage_honey"
+  "closed_right": "bento:block/closed_right",
+  "closed": "bento:block/closed"
  }
 }

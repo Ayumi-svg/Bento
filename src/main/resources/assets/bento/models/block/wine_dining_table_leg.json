@@ -1,8 +1,7 @@
 {
  "parent": "bento:block/dining_table_leg",
  "textures": {
-  "particle": "bento:block/wine_walnut",
-  "coffee": "bento:block/wine_coffee",
-  "brass": "bento:block/wine_brass"
+  "particle": "bento:block/wine_coffee",
+  "coffee": "bento:block/wine_coffee"
  }
 }

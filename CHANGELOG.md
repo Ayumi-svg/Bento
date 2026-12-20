@@ -226,3 +226,7 @@ The apple guidebook marks the creative tab. Each earned report star plays its ow
 ## 1.11.1 — Furniture grain and menu spacing
 
 Mapped the grain to the size of each wood face across all three finishes. Dining chairs have open slatted backs. The register keeps its signature shape. The creative tab book now renders at 87.5% scale, and Add held has extra space between its icon and text.
+
+## 1.11.2 — Simple dining furniture
+
+Tables have straight two-pixel legs and a flush wood border that follows exposed edges. Chairs have a single back rail and a flat seat. The counter, shelf, case, crate and menu board use simpler surfaces. Both sides of the shop sign have larger lettering. The register keeps its shape, and existing finish IDs and recipes still work.

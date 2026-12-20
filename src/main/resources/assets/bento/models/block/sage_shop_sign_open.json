@@ -1,8 +1,9 @@
 {
  "parent": "bento:block/shop_sign_open",
  "textures": {
+  "particle": "bento:block/sage_coffee",
   "coffee": "bento:block/sage_coffee",
-  "butter": "bento:block/sage_butter",
-  "honey": "bento:block/sage_honey"
+  "open_right": "bento:block/open_right",
+  "open": "bento:block/open"
  }
 }

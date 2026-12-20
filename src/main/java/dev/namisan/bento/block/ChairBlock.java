@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class ChairBlock extends Block {
     public static final MapCodec<ChairBlock> CODEC = simpleCodec(ChairBlock::new);
     public static final DirectionProperty FACING = FacingBlock.FACING;
-    private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(2, 0, 2, 14, 9.5, 14), Block.box(2, 9.5, 11.5, 14, 19, 14.5)));
+    private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(2, 9, 12, 14, 17, 14)));
 
     public ChairBlock(Properties p) {
         super(p);

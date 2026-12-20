@@ -1,11 +1,9 @@
 {
  "parent": "bento:block/dining_table",
  "textures": {
-  "particle": "bento:block/sage_honey",
+  "particle": "bento:block/sage_butter",
   "butter": "bento:block/sage_butter",
   "honey": "bento:block/sage_honey",
-  "jade": "bento:block/sage_jade",
-  "coffee": "bento:block/sage_coffee",
-  "brass": "bento:block/sage_brass"
+  "coffee": "bento:block/sage_coffee"
  }
 }

@@ -2,7 +2,37 @@
  "multipart": [
   {
    "apply": {
-    "model": "bento:block/wine_dining_table_top"
+    "model": "bento:block/wine_dining_table_top",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_edge_join",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner_join",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "west": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 0
    }
   },
   {
@@ -10,7 +40,67 @@
     "north": "false"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_apron"
+    "model": "bento:block/wine_dining_table_edge",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "west": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "west": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_leg",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_edge_join",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner_join",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "north": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 90
    }
   },
   {
@@ -18,8 +108,67 @@
     "east": "false"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_cross",
+    "model": "bento:block/wine_dining_table_edge",
     "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false",
+    "north": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false",
+    "north": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_leg",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_edge_join",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner_join",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "east": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 180
    }
   },
   {
@@ -27,52 +176,102 @@
     "south": "false"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_apron",
+    "model": "bento:block/wine_dining_table_edge",
     "y": 180
    }
   },
   {
    "when": {
-    "west": "false"
+    "south": "false",
+    "east": "true"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_cross",
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "east": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "east": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_leg",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_edge_join",
     "y": 270
    }
   },
   {
    "when": {
-    "north": "false",
+    "west": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner_join",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "south": "false"
+   },
+   "apply": {
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "west": "false"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_leg"
+    "model": "bento:block/wine_dining_table_edge",
+    "y": 270
    }
   },
   {
    "when": {
-    "north": "false",
-    "east": "false"
+    "west": "false",
+    "south": "true"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_leg",
-    "y": 90
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 270
    }
   },
   {
    "when": {
-    "south": "false",
-    "east": "false"
+    "west": "false",
+    "south": "false"
    },
    "apply": {
-    "model": "bento:block/wine_dining_table_leg",
-    "y": 180
+    "model": "bento:block/wine_dining_table_corner",
+    "y": 270
    }
   },
   {
    "when": {
-    "south": "false",
-    "west": "false"
+    "west": "false",
+    "south": "false"
    },
    "apply": {
     "model": "bento:block/wine_dining_table_leg",

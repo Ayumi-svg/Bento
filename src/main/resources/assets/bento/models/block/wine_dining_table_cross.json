@@ -1,7 +1,0 @@
-{
- "parent": "bento:block/dining_table_cross",
- "textures": {
-  "particle": "bento:block/wine_jade",
-  "jade": "bento:block/wine_jade"
- }
-}

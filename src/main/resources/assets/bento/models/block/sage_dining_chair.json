@@ -1,12 +1,9 @@
 {
  "parent": "bento:block/dining_chair",
  "textures": {
-  "particle": "bento:block/sage_walnut",
+  "particle": "bento:block/sage_coffee",
   "coffee": "bento:block/sage_coffee",
-  "cushion": "bento:block/sage_cushion",
-  "jade": "bento:block/sage_jade",
   "butter": "bento:block/sage_butter",
-  "honey": "bento:block/sage_honey",
-  "walnut": "bento:block/sage_walnut"
+  "seat": "bento:block/sage_seat"
  }
 }

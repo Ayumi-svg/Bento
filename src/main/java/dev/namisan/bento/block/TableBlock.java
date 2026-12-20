@@ -15,14 +15,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Dining table that joins with its neighbours: shared top, rails only on open edges, legs only on outer corners. */
+/** Dining table that joins with its neighbours: shared top, painted borders only on open edges, legs only on outer corners. */
 public class TableBlock extends Block {
     public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
             SOUTH = BlockStateProperties.SOUTH, WEST = BlockStateProperties.WEST;
-    private static final VoxelShape TOP = Block.box(0, 11, 0, 16, 15, 16);
-    private static final VoxelShape LEG_NW = Block.box(1, 0, 1, 3.5, 11, 3.5), LEG_NE = Block.box(12.5, 0, 1, 15, 11, 3.5),
-            LEG_SE = Block.box(12.5, 0, 12.5, 15, 11, 15), LEG_SW = Block.box(1, 0, 12.5, 3.5, 11, 15);
+    private static final VoxelShape TOP = Block.box(0, 13, 0, 16, 15, 16);
+    private static final VoxelShape LEG_NW = Block.box(1, 0, 1, 3, 13, 3), LEG_NE = Block.box(13, 0, 1, 15, 13, 3),
+            LEG_SE = Block.box(13, 0, 13, 15, 13, 15), LEG_SW = Block.box(1, 0, 13, 3, 13, 15);
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
     static {
         for (int m = 0; m < 16; m++) {

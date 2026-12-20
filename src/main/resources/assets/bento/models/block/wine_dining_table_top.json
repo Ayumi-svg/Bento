@@ -2,7 +2,7 @@
  "parent": "bento:block/dining_table_top",
  "textures": {
   "particle": "bento:block/wine_honey",
-  "butter": "bento:block/wine_butter",
-  "honey": "bento:block/wine_honey"
+  "honey": "bento:block/wine_honey",
+  "butter": "bento:block/wine_butter"
  }
 }

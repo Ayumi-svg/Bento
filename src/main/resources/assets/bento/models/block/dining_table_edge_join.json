@@ -1,0 +1,51 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "bento:block/butter",
+  "butter": "bento:block/butter",
+  "honey": "bento:block/honey"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    13,
+    0
+   ],
+   "to": [
+    15,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      4,
+      15,
+      6
+     ],
+     "texture": "#butter"
+    },
+    "up": {
+     "uv": [
+      1,
+      1,
+      15,
+      2
+     ],
+     "texture": "#honey"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      15,
+      5
+     ],
+     "texture": "#butter"
+    }
+   }
+  }
+ ]
+}

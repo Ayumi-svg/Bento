@@ -1,11 +1,9 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "bento:block/cedar",
-  "cedar": "bento:block/cedar",
+  "particle": "bento:block/slate",
   "slate": "bento:block/slate",
-  "butter": "bento:block/butter",
-  "honey": "bento:block/honey"
+  "cedar": "bento:block/cedar"
  },
  "elements": [
   {
@@ -16,201 +14,65 @@
    ],
    "to": [
     16,
-    14.5,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      1,
-      16,
-      13.5
-     ],
-     "texture": "#cedar"
-    },
-    "south": {
-     "uv": [
-      0,
-      1,
-      16,
-      13.5
-     ],
-     "texture": "#cedar"
-    },
-    "east": {
-     "uv": [
-      1,
-      5,
-      13.5,
-      7
-     ],
-     "texture": "#cedar",
-     "rotation": 90
-    },
-    "west": {
-     "uv": [
-      1,
-      5,
-      13.5,
-      7
-     ],
-     "texture": "#cedar",
-     "rotation": 90
-    },
-    "up": {
-     "uv": [
-      0,
-      5,
-      16,
-      7
-     ],
-     "texture": "#cedar"
-    },
-    "down": {
-     "uv": [
-      0,
-      5,
-      16,
-      7
-     ],
-     "texture": "#cedar"
-    }
-   }
-  },
-  {
-   "from": [
-    1,
-    3,
-    13.5
-   ],
-   "to": [
-    15,
-    14,
-    14
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    },
-    "south": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#slate"
-    }
-   }
-  },
-  {
-   "from": [
-    0.5,
-    14.5,
-    13
-   ],
-   "to": [
-    15.5,
     16,
     16
    ],
    "faces": {
     "north": {
+     "texture": "#slate",
      "uv": [
       0,
-      5,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "uv": [
+      1,
+      4,
       15,
-      6.5
+      6
      ],
-     "texture": "#butter"
+     "texture": "#cedar",
+     "rotation": 90
     },
     "south": {
      "uv": [
       0,
-      5,
-      15,
-      6.5
+      1,
+      16,
+      15
      ],
-     "texture": "#butter"
-    },
-    "east": {
-     "uv": [
-      6,
-      5,
-      9,
-      6.5
-     ],
-     "texture": "#butter"
+     "texture": "#cedar"
     },
     "west": {
      "uv": [
-      6,
-      5,
-      9,
-      6.5
+      1,
+      4,
+      15,
+      6
      ],
-     "texture": "#butter"
+     "texture": "#cedar",
+     "rotation": 90
     },
     "up": {
      "uv": [
       0,
-      5,
-      15,
-      8
+      4,
+      16,
+      6
      ],
-     "texture": "#honey"
+     "texture": "#cedar"
     },
     "down": {
      "uv": [
       0,
-      5,
-      15,
-      8
+      4,
+      16,
+      6
      ],
-     "texture": "#honey"
+     "texture": "#cedar"
     }
    }
   }
