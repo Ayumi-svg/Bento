@@ -7,6 +7,9 @@
   "butter": "bento:block/wine_butter",
   "brass": "bento:block/wine_brass",
   "honey": "bento:block/wine_honey",
-  "cherry": "bento:block/wine_cherry"
+  "cherry": "bento:block/wine_cherry",
+  "porcelain": "bento:block/wine_porcelain",
+  "till": "bento:block/wine_till",
+  "badge": "bento:block/wine_badge"
  }
 }

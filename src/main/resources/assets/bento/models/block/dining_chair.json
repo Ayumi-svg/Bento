@@ -526,7 +526,7 @@
       12,
       7
      ],
-     "texture": "#butter"
+     "texture": "#seat"
     },
     "east": {
      "uv": [
@@ -535,7 +535,7 @@
       9,
       6
      ],
-     "texture": "#butter",
+     "texture": "#seat",
      "rotation": 90
     },
     "south": {
@@ -545,7 +545,7 @@
       12,
       7
      ],
-     "texture": "#butter"
+     "texture": "#seat"
     },
     "west": {
      "uv": [
@@ -554,7 +554,7 @@
       9,
       6
      ],
-     "texture": "#butter",
+     "texture": "#seat",
      "rotation": 90
     },
     "up": {
@@ -564,7 +564,7 @@
       12,
       6
      ],
-     "texture": "#butter"
+     "texture": "#seat"
     },
     "down": {
      "uv": [
@@ -573,7 +573,7 @@
       12,
       6
      ],
-     "texture": "#butter"
+     "texture": "#seat"
     }
    }
   }

@@ -236,3 +236,7 @@ Tables have straight two-pixel legs and a flush wood border that follows exposed
 Hearth now pairs apricot with toasted wood, Sage pairs mint with teal, and Mulled Wine pairs rose with plum. Each finish has its own board and sign colors. Soft highlights and shadows stay on the existing 16×16 surfaces. Table legs are three pixels wide, including their collision bounds.
 
 Customer reactions now use bright, depth-tested sprite rendering. The sprite artwork and timing are unchanged.
+
+## 1.11.4 — Mixed materials
+
+Each finish pairs natural wood with colored panels and cream details. The register keeps its shape and gains an enamel casing, brass trim, a receipt slot and a small display badge. Table tops are three pixels thick. Their upper surface stays at the same height and the straight legs keep their three-pixel width.

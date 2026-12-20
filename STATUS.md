@@ -1,4 +1,4 @@
-# Bento 1.11.3 • Pre-release
+# Bento 1.11.4 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
@@ -29,3 +29,5 @@ For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the
 1.11.2 passed 43 standalone GameTests. Verified all 48 table connection and finish combinations for full surface coverage and expected leg counts. Client checks included single, square and L-shaped tables, all three finishes, adjacent shelves and both shop sign states. No changes to Due Date integration.
 
 1.11.3 passed 43 standalone GameTests and 48 table geometry checks. Verified all finishes, three-pixel legs, menu boards and all five bright reaction sprites in the client. The final client-only shader change was checked in Minecraft after the server tests. No shader packs or live multiplayer tested.
+
+1.11.4 passed 43 standalone GameTests and all 48 table geometry checks. Verified the three register finishes side by side, dining furniture and shelves in the client. All 63 block textures are 16×16. No integration changes.

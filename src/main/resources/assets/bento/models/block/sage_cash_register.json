@@ -7,6 +7,9 @@
   "butter": "bento:block/sage_butter",
   "brass": "bento:block/sage_brass",
   "honey": "bento:block/sage_honey",
-  "cherry": "bento:block/sage_cherry"
+  "cherry": "bento:block/sage_cherry",
+  "porcelain": "bento:block/sage_porcelain",
+  "till": "bento:block/sage_till",
+  "badge": "bento:block/sage_badge"
  }
 }

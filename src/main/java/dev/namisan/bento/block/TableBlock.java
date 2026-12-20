@@ -20,9 +20,9 @@ public class TableBlock extends Block {
     public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
             SOUTH = BlockStateProperties.SOUTH, WEST = BlockStateProperties.WEST;
-    private static final VoxelShape TOP = Block.box(0, 13, 0, 16, 15, 16);
-    private static final VoxelShape LEG_NW = Block.box(1, 0, 1, 4, 13, 4), LEG_NE = Block.box(12, 0, 1, 15, 13, 4),
-            LEG_SE = Block.box(12, 0, 12, 15, 13, 15), LEG_SW = Block.box(1, 0, 12, 4, 13, 15);
+    private static final VoxelShape TOP = Block.box(0, 12, 0, 16, 15, 16);
+    private static final VoxelShape LEG_NW = Block.box(1, 0, 1, 4, 12, 4), LEG_NE = Block.box(12, 0, 1, 15, 12, 4),
+            LEG_SE = Block.box(12, 0, 12, 15, 12, 15), LEG_SW = Block.box(1, 0, 12, 4, 12, 15);
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
     static {
         for (int m = 0; m < 16; m++) {
