@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class CounterMenu extends BaseShopMenu {
     public static final int W = 186, H = 196;
-    public static final int SLOTS_X = 12, SLOTS_Y = 46, INV_X = 12, INV_Y = 112;
+    public static final int SLOTS_X = 12, SLOTS_Y = 42, INV_X = 12, INV_Y = 112;
     public final BlockPos pos;
 
     public CounterMenu(int id, Inventory inv, BlockPos pos) {
@@ -27,7 +27,7 @@ public class CounterMenu extends BaseShopMenu {
     private CounterMenu(int id, Inventory inv, Container c, BlockPos pos) {
         super(BentoRegistry.COUNTER_MENU.get(), id, c);
         this.pos = pos;
-        for (int i = 0; i < CounterBlockEntity.SLOTS; i++) addSlot(new FilteredSlot(c, i, SLOTS_X + i * 18, SLOTS_Y));
+        for (int i = 0; i < CounterBlockEntity.SLOTS; i++) addSlot(new FilteredSlot(c, i, SLOTS_X + i%9 * 18, SLOTS_Y + i/9 * 29));
         addPlayerInv(inv, INV_X, INV_Y);
     }
 }

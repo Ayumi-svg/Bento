@@ -40,11 +40,19 @@ public final class HudSync {
         CompoundTag t = new CompoundTag();
         int shoppers = 0, diners = 0, waiting = 0;
         boolean critic = false;
-        String wantDish = null;
+        String wantDish = null, missing = null;
+        int urgent=Integer.MAX_VALUE;
         for (UUID u : r.customerIds()) {
             if (!(sl.getEntity(u) instanceof CustomerEntity c)) continue;
             if (c.kind == CustomerEntity.Kind.DINER) diners++; else shoppers++;
-            if (c.waitingForFood()) { waiting++; if (wantDish == null) wantDish = c.order().getHoverName().getString(); }
+            if (c.waitingForFood()) {
+                waiting++;
+                if (wantDish==null) wantDish=c.order().getHoverName().getString();
+                if(c.waiter==null && c.patience<urgent && r.counterWith(c.order())==null) {
+                    urgent=c.patience;
+                    missing=c.order().getHoverName().getString();
+                }
+            }
             if (c.critic()) critic = true;
         }
         boolean waiterWorking = false;
@@ -60,9 +68,10 @@ public final class HudSync {
         int kind = 0;
         if (atTill) { alert = "Customer at the register!"; kind = 2; }
         else if (waiting > 0 && !waiterWorking) { alert = "A table wants " + wantDish + "!"; kind = 2; }
+        else if (missing!=null) { alert="Prepare "+missing; kind=2; }
         else if (critic) { alert = "A food critic is here!"; kind = 1; }
         else if (r.rushHour() && r.trading()) { alert = "Rush hour!"; kind = 1; }
-        else if (r.trading() && !stocked && r.counters().isEmpty()) { alert = "Shelves are empty."; kind = 1; }
+        else if (r.trading() && !stocked && r.dishes().isEmpty()) { alert = "Stock shelves or set a menu."; kind = 1; }
 
         t.putInt("Stars", r.stars());
         t.putString("Level", RegisterBlockEntity.levelName(r.level()));

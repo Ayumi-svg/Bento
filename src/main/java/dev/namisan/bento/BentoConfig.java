@@ -8,6 +8,12 @@ public final class BentoConfig {
     public static final ModConfigSpec.DoubleValue PRICE_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue FOOD_BOOST;
     public static final ModConfigSpec.IntValue MAX_CUSTOMERS;
+    public enum Pace {
+        FORGIVING(210), STANDARD(120), DEMANDING(75);
+        public final int seconds;
+        Pace(int seconds) { this.seconds=seconds; }
+    }
+    public static final ModConfigSpec.EnumValue<Pace> DINING;
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         PRICE_MULTIPLIER = b.comment("Scales every price and customer wallet. 3.0 = steak ~4, stew meal ~10, diamond ~12.",
@@ -18,6 +24,8 @@ public final class BentoConfig {
                 .defineInRange("foodPriceBoost", 1.0, 0.25, 10.0);
         MAX_CUSTOMERS = b.comment("Most customers one shop can have at the same time, however famous it gets.")
                 .defineInRange("maxCustomersPerShop", 12, 2, 40);
+        DINING=b.comment("Base time to serve a diner in seconds. Forgiving 210, Standard 120, Demanding 75. Personalities adjust this.")
+            .defineEnum("diningPatience",Pace.STANDARD);
         SPEC = b.build();
     }
 

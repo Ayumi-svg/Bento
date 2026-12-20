@@ -39,7 +39,7 @@ public final class BentoNet {
     }
 
     public static void register(RegisterPayloadHandlersEvent e) {
-        PayloadRegistrar r = e.registrar("1");
+        PayloadRegistrar r = e.registrar("2");
         r.playToClient(ShopView.TYPE, ShopView.CODEC, BentoNet::onView);
         r.playToServer(ShopAction.TYPE, ShopAction.CODEC, BentoNet::onAction);
         r.playToClient(HudSync.Hud.TYPE, HudSync.Hud.CODEC, HudSync::onClient);
@@ -54,7 +54,10 @@ public final class BentoNet {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer p)) return;
             if (p.distanceToSqr(a.pos().getCenter()) > 64) return;
-            if (p.level().getBlockEntity(a.pos()) instanceof RegisterBlockEntity r) r.action(p, a.action(), a.arg());
+            if (!p.level().isLoaded(a.pos())) return;
+            if (p.level().getBlockEntity(a.pos()) instanceof dev.namisan.bento.block.MenuBoardBlockEntity board)
+                board.edit(p,a.action(),a.arg());
+            else if (a.action()>=0 && p.level().getBlockEntity(a.pos()) instanceof RegisterBlockEntity r) r.action(p, a.action(), a.arg());
         });
     }
 
@@ -77,6 +80,10 @@ public final class BentoNet {
     public static void sendCheckout(ServerPlayer p, RegisterBlockEntity r, CompoundTag data) {
         if (!canReceive(p)) return;
         PacketDistributor.sendToPlayer(p, new ShopView(r.getBlockPos(), 1, data));
+    }
+
+    public static void sendMenu(ServerPlayer p,BlockPos pos) {
+        if(canReceive(p)) PacketDistributor.sendToPlayer(p,new ShopView(pos,4,new CompoundTag()));
     }
 
     private BentoNet() {}

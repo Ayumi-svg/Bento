@@ -1,5 +1,6 @@
 package dev.namisan.bento.block;
 
+import dev.namisan.bento.shop.Pricing;
 import dev.namisan.bento.block.Reputation.Reason;
 
 import dev.namisan.bento.BentoRegistry;
@@ -377,7 +378,19 @@ public class RegisterBlockEntity extends BlockEntity {
         chairsTaken.values().removeIf(u -> !customers.contains(u));
     }
 
+    private List<BlockPos> boards=List.of();
+
+    public java.util.Set<ItemStack> dishes() {
+        var choices=net.minecraft.world.item.ItemStackLinkedSet.createTypeAndComponentsSet();
+        for(var pos:boards) {
+            if(!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof MenuBoardBlockEntity board)) continue;
+            for(var entry:board.menu) if(Pricing.isServable(entry.item())) choices.add(entry.item());
+        }
+        return choices;
+    }
+
     public void scan(ServerLevel sl) {
+        var menus=new ArrayList<BlockPos>();
         List<BlockPos> sh = new ArrayList<>(), co = new ArrayList<>(), ch = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = -range; x <= range; x++)
@@ -386,11 +399,12 @@ public class RegisterBlockEntity extends BlockEntity {
                     m.setWithOffset(worldPosition, x, y, z);
                     if (!sl.isLoaded(m)) continue;
                     BlockState s = sl.getBlockState(m);
-                    if (s.getBlock() instanceof ShelfBlock) sh.add(m.immutable());
+                    if (s.getBlock() instanceof MenuBoardBlock) menus.add(m.immutable());
+                    else if (s.getBlock() instanceof ShelfBlock) sh.add(m.immutable());
                     else if (s.getBlock() instanceof CounterBlock) co.add(m.immutable());
                     else if (dev.namisan.bento.shop.Seating.isSeat(s) && dev.namisan.bento.shop.Seating.isDiningSeat(sl, m)) ch.add(m.immutable());
                 }
-        shelves = sh; counters = co; chairs = ch;
+        boards=menus; shelves = sh; counters = co; chairs = ch;
     }
 
     // ---- customers ---------------------------------------------------------------------
@@ -398,9 +412,7 @@ public class RegisterBlockEntity extends BlockEntity {
         List<BlockPos> stocked = new ArrayList<>();
         for (BlockPos p : shelves) if (sl.getBlockEntity(p) instanceof ShelfBlockEntity s && s.hasStock()) stocked.add(p);
         BlockPos freeChair = null;
-        boolean food = false;
-        for (BlockPos p : counters) if (sl.getBlockEntity(p) instanceof CounterBlockEntity c && c.hasFood()) food = true;
-        if (food) {
+        if (!chairs.isEmpty() && !dishes().isEmpty()) {
             List<BlockPos> free = new ArrayList<>();
             for (BlockPos c : chairs) if (!chairsTaken.containsKey(c) && !dev.namisan.bento.shop.Seating.occupied(sl, c, null)) free.add(c);
             if (!free.isEmpty()) freeChair = free.get(sl.random.nextInt(free.size()));
@@ -408,7 +420,7 @@ public class RegisterBlockEntity extends BlockEntity {
         boolean canShop = !stocked.isEmpty();
         boolean canDine = freeChair != null;
         if (!canShop && !canDine) return;
-        boolean dine = canDine && (!canShop || sl.random.nextBoolean());
+        boolean dine = canDine && (!canShop || sl.random.nextInt(3)!=0);
 
         BlockPos target = dine ? freeChair : queueSpot(0);
         BlockPos spawn = findSpawn(sl, target);
@@ -512,7 +524,7 @@ public class RegisterBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel sl)) return null;
         CustomerEntity best = null;
         for (UUID u : customers) {
-            if (sl.getEntity(u) instanceof CustomerEntity c && c.waitingForFood()
+            if (sl.getEntity(u) instanceof CustomerEntity c && c.readyForWaiter()
                     && (c.waiter == null || c.waiter.equals(w.getUUID()) || !(sl.getEntity(c.waiter) instanceof StaffEntity))
                     && counterWith(c.order()) != null) {
                 if (best == null || c.patience < best.patience) best = c;
@@ -925,6 +937,7 @@ public class RegisterBlockEntity extends BlockEntity {
         t.putInt("WaitingFood", waiting);
         t.putInt("Queue", queue.size());
         t.putInt("Shelves", shelves.size());
+        t.putInt("Boards",boards.size());
         t.putInt("Counters", counters.size());
         t.putInt("Seats", chairs.size());
         long time = sl.getDayTime() % 24000L;

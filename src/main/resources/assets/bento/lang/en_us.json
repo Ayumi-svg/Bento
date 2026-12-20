@@ -27,6 +27,8 @@
  "bento.configuration.foodPriceBoost.tooltip": "Extra multiplier for food, drinks, cakes and meals only. 2.0 = food sells for double. Customers bring bigger wallets to match.",
  "bento.configuration.maxCustomersPerShop": "Max customers per shop",
  "bento.configuration.maxCustomersPerShop.tooltip": "Most customers one shop can have at the same time, however famous it gets.",
+ "bento.configuration.diningPatience": "Diner patience",
+ "bento.configuration.diningPatience.tooltip": "Base wait for food. Forgiving gives 210 seconds, Standard 120 and Demanding 75. Customer traits also affect patience.",
  "bento.configuration.waiterHud": "Waiter HUD",
  "bento.configuration.waiterHud.tooltip": "Show the little waiter with shop info near your shop (toggle in game with B).",
  "bento.configuration.hudScale": "Waiter HUD size",

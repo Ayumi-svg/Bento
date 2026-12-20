@@ -143,7 +143,7 @@ public class StaffEntity extends BentoNpc {
                 waitingTicks = 0;
                 return;
             }
-            dropCarried(null);
+            release(null);
             getNavigation().stop();
             if (++waitingTicks % 100 == 1) sl.sendParticles(ParticleTypes.NOTE, getX(), getY() + 2.2, getZ(), 1, 0, 0, 0, 0.5);
             return;
@@ -162,7 +162,7 @@ public class StaffEntity extends BentoNpc {
             }
         }
         if (onBreak()) {
-            dropCarried(reg);
+            release(reg);
             if (tickCount % 40 == 0) sl.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 2.1, getZ(), 1, 0.1, 0.05, 0.1, 0.0);
             return;
         }
@@ -205,10 +205,11 @@ public class StaffEntity extends BentoNpc {
             return;
         }
         Entity e = sl.getEntity(diner);
-        if (!(e instanceof CustomerEntity c) || !c.waitingForFood()) { release(reg); return; }
+        if (!(e instanceof CustomerEntity c) || !c.waitingForFood() || !getUUID().equals(c.waiter)) { release(reg); return; }
         if (carried.isEmpty()) {
             BlockPos stand = reg.counterSpot(takenFrom);
-            if (stand == null || !walkTo(BentoNpc.center(stand), 0.8)) return;
+            if (stand==null) { release(reg); return; }
+            if (!walkTo(BentoNpc.center(stand), 0.8)) return;
             faceBlock(takenFrom);
             if (sl.getBlockEntity(takenFrom) instanceof CounterBlockEntity counter) {
                 ItemStack dish = counter.takeOne(c.order());

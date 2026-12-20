@@ -9,15 +9,13 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Wall menu: shows what's on the nearby serving counters, with prices. */
+/** Wall menu: advertises the dishes selected by the team. */
 public class MenuBoardBlock extends BaseEntityBlock {
     public static final MapCodec<MenuBoardBlock> CODEC = simpleCodec(MenuBoardBlock::new);
     public static final DirectionProperty FACING = FacingBlock.FACING;
@@ -39,7 +37,10 @@ public class MenuBoardBlock extends BaseEntityBlock {
     protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MenuBoardBlockEntity board)
-            board.turn(player.isShiftKeyDown());
+            if(player instanceof net.minecraft.server.level.ServerPlayer sp && board.editable(sp)) {
+                if(player.isShiftKeyDown()) board.shuffle();
+                else dev.namisan.bento.net.BentoNet.sendMenu(sp,pos);
+            } else player.displayClientMessage(net.minecraft.network.chat.Component.literal("Only the shop team can edit this menu."),true);
         return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
     }
 
@@ -52,8 +53,4 @@ public class MenuBoardBlock extends BaseEntityBlock {
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new MenuBoardBlockEntity(pos, state); }
 
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, BentoRegistry.MENU_BOARD_BE.get(), MenuBoardBlockEntity::serverTick);
-    }
 }

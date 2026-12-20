@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 public final class ClientHooks {
     public static void onShopView(BentoNet.ShopView v) {
         Minecraft mc = Minecraft.getInstance();
+        if(v.kind()==4) { mc.setScreen(new dev.namisan.bento.client.ui.DiningScreen(v.pos())); return; }
         if(v.kind()==3) { dev.namisan.bento.client.ui.ReportScreen.receive(mc,v.data()); return; }
         if (v.kind()==2) {
             if(mc.screen instanceof dev.namisan.bento.client.ui.ReportScreen report) report.update(v.pos(),v.data());

@@ -11,9 +11,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Serving counter: the kitchen pass. Cooked food placed here is the restaurant menu. */
+/** Serving counter: the kitchen pass. Waiters collect prepared orders here. */
 public class CounterBlockEntity extends ShopContainerBlockEntity {
-    public static final int SLOTS = 9;
+    public static final int SLOTS = 18;
 
     public CounterBlockEntity(BlockPos pos, BlockState state) {
         super(BentoRegistry.COUNTER_BE.get(), pos, state, SLOTS);

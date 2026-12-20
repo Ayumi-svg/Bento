@@ -204,3 +204,7 @@ The dawn card now says “Press O to open” using the current binding. Longer n
 ## 1.9.3 — Quieter reports
 
 Removed the report chat shortcut and its command. Open the side card with the assigned key or visit the Ledger later. Only `/bento dev preview` remains.
+
+## 1.10.0 — Restaurant overhaul
+
+Choose dishes on a searchable Menu Board, add exact held samples and pair boards for eighteen listings. Diners order before food is stocked. Waiters pick up matching dishes from the expanded counter, and the HUD flags missing meals. Guests take time to browse, eat and linger. Hosts can tune dining patience. Update both client and server for the new counter layout.

@@ -31,15 +31,17 @@ public class MenuBoardRenderer implements BlockEntityRenderer<MenuBoardBlockEnti
         pose.mulPose(Axis.YP.rotationDegrees(-f.toYRot() + 180));
         pose.translate(0, 0, (13.5 / 16.0 - 0.5) - 0.004); // the chalk-board surface (board hangs on the back edge of the block)
         var view = be.spread();
-        var menu = view.owner().menu;
+        var menu = view.entries();
+        int half=(menu.size()+1)/2;
+        if(view.wide()) menu=view.right()?menu.subList(half,menu.size()):menu.subList(0,half);
         String title = view.wide() ? (view.right() ? "MENU  II" : "MENU  I") : "MENU";
-        if (view.pages()>1) title += "  "+(view.page()+1)+"/"+view.pages();
+
         text(pose,buf,title,0,13.15f/16,0xF2D27A,light,Math.min(0.009f,0.77f/font.width(title)));
-        if (view.size()==0) text(pose,buf,menu.isEmpty() ? "Stock a counter" : "Bon appétit!",0,8.5f/16,0xBFD8CC,light,0.0075f);
-        boolean large = view.wide() && view.size()<=6;
+        if (menu.size()==0) text(pose,buf,view.entries().isEmpty() ? "Choose dishes" : "Bon appétit!",0,8.5f/16,0xBFD8CC,light,0.0075f);
+        boolean large = view.wide() && menu.size()<=6;
         int cols = large ? 2 : 3;
-        for (int i=0; i<view.size(); i++) {
-            var e = menu.get(view.start()+i);
+        for (int i=0; i<menu.size(); i++) {
+            var e = menu.get(i);
             float cx = ((cols-1)*0.5f-i%cols)*(large ? 0.423f : 0.285f);
             float cy = (10.65f-i/cols*3.04f)/16;
             pose.pushPose();

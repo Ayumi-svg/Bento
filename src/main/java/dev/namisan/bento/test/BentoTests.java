@@ -22,6 +22,46 @@ import java.util.List;
 @GameTestHolder(Bento.MODID)
 @PrefixGameTestTemplate(false)
 public class BentoTests {
+    @GameTest(template="floor", timeoutTicks=80,batch="menu_permissions")
+    public static void menuTeamAndStaleClicks(GameTestHelper h) {
+        var p=new BlockPos(6,2,6);
+        var r=shop(h,p);
+        var owner=h.makeMockServerPlayerInLevel();
+        var guest=h.makeMockServerPlayerInLevel();
+        r.owner=owner.getUUID();
+        r.membersOnly=true;
+        h.setBlock(p.above(),BentoRegistry.MENU_BOARD.get().defaultBlockState());
+        MenuBoardBlockEntity b=h.getBlockEntity(p.above());
+        String bread=String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getId(Items.BREAD));
+        b.edit(guest,-3,bread);
+        h.assertTrue(b.menu.isEmpty(),"Locked board allowed outsider");
+        b.edit(owner,-3,bread);
+        h.assertTrue(b.menu.size()==1,"Owner could not list bread");
+        var stamp=b.spread().stamp();
+        b.addDish(new ItemStack(Items.CAKE));
+        b.edit(owner,-4,stamp);
+        h.assertTrue(b.menu.size()==2,"Removed from a stale screen");
+        b.edit(owner,-4,b.spread().stamp());
+        h.assertTrue(b.menu.size()==1 && b.menu.get(0).item().is(Items.CAKE),"Wrong removal");
+        h.succeed();
+    }
+
+    @GameTest(template="floor", timeoutTicks=80)
+    public static void oldBoardBecomesCurated(GameTestHelper h) {
+        var pos=new BlockPos(7,2,7);
+        h.setBlock(pos,BentoRegistry.MENU_BOARD.get().defaultBlockState());
+        MenuBoardBlockEntity board=h.getBlockEntity(pos);
+        board.addDish(new ItemStack(Items.BREAD));
+        var reg=h.getLevel().registryAccess();
+        var old=board.getUpdateTag(reg);
+        old.remove("Curated");
+        board.loadWithComponents(old,reg);
+        board.onLoad();
+        h.assertTrue(board.menu.size()==1 && board.getUpdateTag(reg).getBoolean("Curated"),"Saved menu lost");
+        h.assertTrue(!board.addDish(new ItemStack(Items.BREAD)),"Repeated a dish");
+        h.succeed();
+    }
+
     @GameTest(template="floor",batch="team_invite")
     public static void teamInvites(GameTestHelper h) {
         var r=shop(h,new BlockPos(5,2,5));
@@ -470,13 +510,16 @@ public class BentoTests {
         MenuBoardBlockEntity a=h.getBlockEntity(pos), b=h.getBlockEntity(pos.west());
         var owner = a.spread().owner();
         h.assertTrue(owner==b.spread().owner() && a.spread().wide(),"Pair not linked");
-        owner.menu.clear();
-        for(int i=0;i<20;i++) owner.menu.add(new MenuBoardBlockEntity.Entry(new ItemStack(Items.BREAD),i));
-        h.assertTrue(a.spread().size()+b.spread().size()==a.spread().count(),"Spread count");
-        int before = a.spread().page();
-        b.turn(false);
-        h.assertTrue(a.spread().page()!=before && a.spread().page()==b.spread().page(),"Shared next page");
-        h.assertTrue(a.spread().start()!=b.spread().start(),"Duplicate halves");
+        for(int i=0;i<18;i++) {
+            var sample=new ItemStack(Items.BREAD,5);
+            sample.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Bread "+i));
+            h.assertTrue(a.addDish(sample) && sample.getCount()==5,"Sample consumed or variant rejected");
+        }
+        h.assertTrue(!b.addDish(new ItemStack(Items.APPLE)),"Exceeded paired capacity");
+        h.assertTrue(a.menu.size()==9 && b.menu.size()==9,"Both halves should persist nine dishes");
+        var first=a.spread().entries().get(0).item();
+        b.shuffle();
+        h.assertTrue(!ItemStack.isSameItemSameComponents(first,a.spread().entries().get(0).item()),"Shuffle failed");
         h.setBlock(pos.west(),net.minecraft.world.level.block.Blocks.AIR);
         h.assertTrue(!a.spread().wide() && a.spread().capacity()==9,"Unpair");
         h.succeed();
@@ -515,7 +558,7 @@ public class BentoTests {
         h.succeed();
     }
     @GameTest(template = "floor", timeoutTicks = 60)
-    public static void fullMenuAndOverflow(GameTestHelper h) {
+    public static void curatedMenuAndCapacity(GameTestHelper h) {
         BlockPos pos = new BlockPos(8,3,8);
         h.setBlock(pos,BentoRegistry.MENU_BOARD.get().defaultBlockState());
         h.setBlock(pos.below(),BentoRegistry.COUNTER.get().defaultBlockState());
@@ -528,12 +571,17 @@ public class BentoTests {
         for (int i=0;i<9;i++) first.setItem(i,new ItemStack(dishes.get(i)));
         second.setItem(0,new ItemStack(Items.BREAD));
         second.setItem(1,new ItemStack(Items.COOKED_CHICKEN));
-        MenuBoardBlockEntity.serverTick(h.getLevel(),board.getBlockPos(),board.getBlockState(),board);
-        for (var dish : dishes) h.assertTrue(board.menu.stream().anyMatch(e -> e.item().is(dish)), "Missing dish "+dish);
-        h.assertTrue(board.menu.stream().filter(e -> e.item().is(Items.BREAD)).count()==1,"Duplicate bread");
-        h.assertTrue(board.menu.size()>=10,"Overflow page missing");
-        var firstDish = board.menu.get(0).item();
-        board.turn(true);
+        h.assertTrue(board.menu.isEmpty(),"Counter stock leaked onto the board");
+        h.assertTrue(!board.addDish(new ItemStack(Items.STONE)),"Stone on menu");
+        for(var dish:dishes) h.assertTrue(board.addDish(new ItemStack(dish)),"Missing dish "+dish);
+        h.assertTrue(!board.addDish(new ItemStack(Items.COOKED_CHICKEN)) && board.menu.size()==9,"Overflow");
+        first.setItem(17,new ItemStack(Items.MILK_BUCKET));
+        var saved=first.getUpdateTag(h.getLevel().registryAccess());
+        first.clearContent();
+        first.loadWithComponents(saved,h.getLevel().registryAccess());
+        h.assertTrue(first.getItem(17).is(Items.MILK_BUCKET) && first.getItem(0).is(Items.BREAD),"Counter reload");
+        var firstDish=board.menu.get(0).item();
+        board.shuffle();
         h.assertTrue(!ItemStack.isSameItemSameComponents(firstDish,board.menu.get(0).item()),"Shuffle did not change first dish");
         h.assertTrue(board.getUpdateTag(h.getLevel().registryAccess()).getList("Menu",10).size()==board.menu.size(),"Sync lost entries");
         h.succeed();
@@ -660,7 +708,11 @@ public class BentoTests {
         BlockPos counterPos = new BlockPos(13, 2, 13);
         h.setBlock(counterPos, facing(BentoRegistry.COUNTER.get().defaultBlockState(), Direction.NORTH));
         CounterBlockEntity counter = h.getBlockEntity(counterPos);
-        counter.setItem(0, new ItemStack(Items.COOKED_BEEF, 4));
+        var boardPos=counterPos.above();
+        h.setBlock(boardPos,BentoRegistry.MENU_BOARD.get().defaultBlockState());
+        MenuBoardBlockEntity board=h.getBlockEntity(boardPos);
+        board.addDish(new ItemStack(Items.COOKED_BEEF));
+        counter.setItem(0,new ItemStack(Items.APPLE,4));
         r.range = 11; // stay inside this test's own area
         r.scan(h.getLevel());
         h.assertTrue(r.chairs().size() == 1, "chair next to the table was not found");
@@ -679,7 +731,13 @@ public class BentoTests {
             return n;
         };
         int[] before = {-1};
-        h.runAfterDelay(1, () -> before[0] = dishes.getAsInt());
+        h.onEachTick(()->{
+            if(c.waitingForFood() && before[0]<0) {
+                h.assertTrue(c.order().is(Items.COOKED_BEEF),"Diner chose an unlisted item");
+                counter.setItem(17,new ItemStack(Items.COOKED_BEEF,4));
+                before[0]=dishes.getAsInt();
+            }
+        });
         h.succeedWhen(() -> {
             if (r.served < 1) {
                 StringBuilder sb = new StringBuilder("diner has not paid yet; staff=" + r.staff.size() + " till=" + r.till + " counters=" + r.counters().size() + " events=" + r.events);

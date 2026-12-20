@@ -288,9 +288,10 @@ public class ShopScreen extends Screen {
     }
 
     private String setupTip() {
-        if (data.getInt("Shelves") == 0 && data.getInt("Counters") == 0) return "Place shelves or a serving counter nearby.";
-        if (data.getInt("Counters") > 0 && data.getInt("Seats") == 0) return "Put chairs next to a dining table.";
-        if (data.getInt("Seats") > 0 && data.getInt("Counters") == 0) return "Add a serving counter with cooked food.";
+        if (data.getInt("Boards")==0 && data.getInt("Seats")>0) return "Choose dishes on a Menu Board.";
+        if (data.getInt("Shelves")==0 && data.getInt("Boards")==0) return "Place a shelf or Menu Board nearby.";
+        if (data.getInt("Boards") > 0 && data.getInt("Seats") == 0) return "Put chairs next to a dining table.";
+        if (data.getInt("Seats") > 0 && data.getInt("Counters") == 0) return "A counter lets waiters pick up meals.";
         return null;
     }
 

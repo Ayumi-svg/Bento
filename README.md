@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.9.3 · Pumpkyy · All Rights Reserved**
+**1.10.0 · Pumpkyy · All Rights Reserved**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -9,11 +9,28 @@ Works independently. For a shop economy with recurring bills, pair it with [Due 
 
 [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
+## Running a restaurant
+
+![Menu editor](docs/menu-board.png)
+![Food and drink catalogue](docs/browse.png)
+![Serving counter](docs/kitchen.png)
+
+1. Hang a **Menu Board** within 12 blocks of the register. Put chairs beside tables. Right-click the board and select **Browse** with the spyglass. Search by dish or mod, then click a food or drink to list it. Green tiles are already listed.
+2. For a special variant, hold the exact dish in your main hand when opening the board and choose **Add held**. Listing takes no items. Waiters need a matching dish, including its components. Right-click a listed tile to remove it. **Shuffle** rearranges the display.
+3. One board holds nine dishes. Place a second facing the same way beside it for eighteen. Each block saves nine entries. Removing a board removes its own listings. Separate boards in range contribute to the same selection.
+4. Guests sit and read before ordering. Watch their order bubbles. A waiter collects a matching portion from the **Serving Counter** once prepared. You can also right-click a waiting guest with the dish yourself. Guests eat, pay at the table and linger. Editing the menu leaves current orders intact.
+
+The counter holds eighteen stacks. Stocking it never advertises food. Use a crate or shelf for direct sales. Board prices are base prices. Shop level, cravings, tips and critics can change the payout.
+
+Set **diningPatience** in the host's common config. Forgiving gives 210 seconds, Standard gives 120 and Demanding gives 75, before personality and rush adjustments. The clock starts when the guest orders.
+
+**Upgrading** — Back up your world and update the server and all clients together. Existing counters keep their original nine slots. Check old boards after upgrading. Their last saved selection becomes a starting menu up to the board capacity. Extra listings can be added again through Browse.
+
 ## Getting started
 1. Stand where your cashier will stand and place the **Cash Register**. Customers line up on the
    other side (the side with the green price screen).
-2. Put **Display Shelves** (goods) and/or a **Serving Counter** (food and drinks) within 12 blocks.
-3. For a restaurant: **Dining Tables** with **Dining Chairs** beside them.
+2. Put **Display Shelves** for direct sales or a **Menu Board** for dining within 12 blocks.
+3. For dining, place chairs beside tables and select dishes on the board. Add a **Serving Counter** for waiters.
 4. During scheduled hours, customers walk in from 16-28 blocks away.
 
 ## Blocks
@@ -24,12 +41,12 @@ Works independently. For a shop economy with recurring bills, pair it with [Due 
 - **Display Shelf**: 6 slots. Each slot sells "N items for P emeralds".
   Green tag = fair, gold = pricey (fewer buyers), red = nobody buys. Click a tag
   to reset it to the fair price. Shift-click +/- to step by 5.
-- **Serving Counter**: food and drinks placed here is the restaurant menu.
+- **Serving Counter** holds prepared orders for waiters.
 - **Dining Table + Dining Chair**: chairs next to a table become seats.
   Chairs turn to face a table automatically when placed next to one. Tables join up into one big
   table (shared top, legs only on the outer corners).
 - **Market Crate** (produce stall) and **Pastry Case** (glass bakery case): sell exactly like shelves.
-- **Menu Board**: hang it on a wall; it shows what's on your serving counters with prices.
+- **Menu Board** lists the dishes your guests can order.
 - **Shop Sign**: OPEN / CLOSED. Flip it to open or close the shop; it follows the register too.
 - Right-click a shelf, crate, case or counter while holding items to stock them straight in.
 - The Serving Counter takes food, drinks, cakes, pies and feasts (Farmer's Delight etc.).
@@ -90,7 +107,7 @@ big bouncy hop. Reviews appear in the shop book.
 ## Customers
 - Come during scheduled hours while the shop is open and a player is within 48 blocks.
 - Shoppers visit 1-3 stocked shelves, then queue at the register.
-- Diners sit, order a dish from the counter (a bubble shows it), eat and pay at the table.
+- Diners sit, read the board, order a dish, eat and pay at the table.
   Serve them yourself by right-clicking them with the dish, or hire a waiter.
 - Waiting too long lowers your star rating; quick service raises it.
   More stars = more customers with fuller wallets.
@@ -168,7 +185,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.9.3.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.10.0.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

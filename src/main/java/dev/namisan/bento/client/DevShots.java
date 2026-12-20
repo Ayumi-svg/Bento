@@ -246,6 +246,8 @@ public final class DevShots {
         l.setBlockAndUpdate(origin.offset(-2, 0, -4), f(BentoRegistry.SIGN.get().defaultBlockState(), Direction.NORTH));
         for (int y = 0; y < 3; y++) for (int x = 2; x <= 6; x++) l.setBlockAndUpdate(origin.offset(x, y, -4), Blocks.SPRUCE_PLANKS.defaultBlockState());
         l.setBlockAndUpdate(origin.offset(4, 1, -3), f(BentoRegistry.MENU_BOARD.get().defaultBlockState(), Direction.SOUTH));
+        if(l.getBlockEntity(origin.offset(4,1,-3)) instanceof MenuBoardBlockEntity menu)
+            for(var item:java.util.List.of(Items.COOKED_BEEF,Items.MUSHROOM_STEW,Items.BAKED_POTATO,Items.PUMPKIN_PIE)) menu.addDish(new ItemStack(item));
         // a second board on the side of a pillar, facing east (like the bug report)
         l.setBlockAndUpdate(origin.offset(9, 0, 4), Blocks.SPRUCE_PLANKS.defaultBlockState());
         l.setBlockAndUpdate(origin.offset(9, 1, 4), Blocks.SPRUCE_PLANKS.defaultBlockState());

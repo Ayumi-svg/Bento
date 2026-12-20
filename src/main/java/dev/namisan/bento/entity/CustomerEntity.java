@@ -1,7 +1,7 @@
 package dev.namisan.bento.entity;
 
 import dev.namisan.bento.BentoRegistry;
-import dev.namisan.bento.block.CounterBlockEntity;
+
 import dev.namisan.bento.block.RegisterBlockEntity;
 import dev.namisan.bento.block.ShelfBlockEntity;
 import dev.namisan.bento.block.ChairBlock;
@@ -41,7 +41,7 @@ import java.util.UUID;
 /**
  * A shop visitor. Shoppers walk to shelves, pick goods they like at prices
  * they accept, queue at the register and pay. Diners sit at a chair by a
- * table, order a dish from the serving counter, eat it and pay at the table.
+ * table, order a dish from the menu board, eat it and pay at the table.
  */
 public class CustomerEntity extends BentoNpc {
     public enum Kind { SHOPPER, DINER }
@@ -373,6 +373,7 @@ public class CustomerEntity extends BentoNpc {
             Direction f = dev.namisan.bento.shop.Seating.tableSide(sl, chair);
             float yaw = f == null ? getYRot() : f.toYRot();
             setYRot(yaw); yBodyRot = yaw; yHeadRot = yaw;
+            browseMenuTicks=(trait()==Trait.HURRIED?60:100)+random.nextInt(61);
             step = Step.SEATED;
             stepTicks = 0;
         }
@@ -388,29 +389,25 @@ public class CustomerEntity extends BentoNpc {
         return null;
     }
 
-    private int lingering;
+    private int lingering, browseMenuTicks, mealDuration, waiterDelay;
+    public boolean readyForWaiter() { return waitingForFood() && waited>=waiterDelay; }
 
     private void seated(RegisterBlockEntity reg) {
         keepSeatedFacing();
         if (lingering > 0) { if (--lingering == 0) leave(reg, null); return; }
-        if (stepTicks < 40) return;
-        // read the menu: any food in the serving counters that fits the budget
+        if (step!=Step.SEATED || stepTicks < browseMenuTicks) return;
         List<ItemStack> menu = new ArrayList<>();
-        for (BlockPos p : reg.counters()) {
-            if (level().getBlockEntity(p) instanceof CounterBlockEntity c) {
-                for (int i = 0; i < c.getContainerSize(); i++) {
-                    ItemStack s = c.getItem(i);
-                    if (!s.isEmpty() && Pricing.isServable(s) && Pricing.mealPrice(s, reg.premium()) <= wallet) {
-                        menu.add(s);
-                        if (personality().likes(s)) {
-                            menu.add(s);
-                            if (trait() == Trait.DISCERNING) menu.add(s);
-                        }
-                        if (reg.isHot(s)) { menu.add(s); menu.add(s); }
-                        if (critic() && Pricing.fairValue(s) >= 1.0) { menu.add(s); menu.add(s); }
-                    }
-                }
+        for (ItemStack s:reg.dishes()) {
+            int price=Pricing.mealPrice(s,reg.premium());
+            if(reg.isHot(s)) price=(int)Math.ceil(price*1.25);
+            if(price>wallet) continue;
+            menu.add(s);
+            if(personality().likes(s)) {
+                menu.add(s);
+                if(trait()==Trait.DISCERNING) menu.add(s);
             }
+            if(reg.isHot(s)) { menu.add(s); menu.add(s); }
+            if(critic() && Pricing.fairValue(s)>=1.0) { menu.add(s); menu.add(s); }
         }
         if (menu.isEmpty()) {
             reg.missed(dev.namisan.bento.block.Reputation.Reason.STOCK, 2, "found nothing on the menu");
@@ -422,7 +419,8 @@ public class CustomerEntity extends BentoNpc {
         if (critic()) say(pick(Pricing.fairValue(choice)>=1 ? Dialogue.FINE_ORDER : Dialogue.PLAIN_ORDER));
         else if (personality().likes(choice)) say(pick(Dialogue.FAV_ORDER));
         else say(wish());
-        patience = patienceFor(120);
+        patience = patienceFor(dev.namisan.bento.BentoConfig.DINING.get().seconds);
+        waiterDelay=40+random.nextInt(41);
         waited = 0;
         step = Step.WAITING_FOOD;
         level().playSound(null, blockPosition(), SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.5f, 1.2f);
@@ -433,7 +431,8 @@ public class CustomerEntity extends BentoNpc {
             Direction f = dev.namisan.bento.shop.Seating.tableSide(level(), chair);
             if (f != null) yBodyRot = f.toYRot();
         }
-        if (!isPassenger() && step != Step.LEAVE) {
+        if (!isPassenger() && step != Step.LEAVE && step!=Step.EATING && !paid) {
+            waiter=null;
             // knocked off the seat somehow: sit back down
             step = Step.TO_SEAT;
             if (!order().isEmpty()) setOrder(ItemStack.EMPTY);
@@ -442,6 +441,7 @@ public class CustomerEntity extends BentoNpc {
 
     private void waitFood(RegisterBlockEntity reg) {
         keepSeatedFacing();
+        if(step!=Step.WAITING_FOOD) return;
         waited++;
         setMood(patience < 20 * 40 ? 1 : 0);
         if (patience < 20 * 40 && !sweated) { sweated = true; emote(SWEAT); say(pick(Dialogue.WAIT)); }
@@ -458,6 +458,7 @@ public class CustomerEntity extends BentoNpc {
         setItemSlot(EquipmentSlot.MAINHAND, food.copyWithCount(1));
         setOrder(ItemStack.EMPTY);
         waiter = null;
+        mealDuration=(personality()==Personality.DOCKHAND?150:personality()==Personality.BOOKWORM?270:210)+random.nextInt(81);
         eatTicks = 0;
         step = Step.EATING;
         entityData.set(EATING, true);
@@ -468,11 +469,11 @@ public class CustomerEntity extends BentoNpc {
     private void eat(ServerLevel sl, RegisterBlockEntity reg) {
         keepSeatedFacing();
         ItemStack food = getMainHandItem();
-        if (++eatTicks % 8 == 0 && !food.isEmpty()) {
+        if (++eatTicks % 16 == 0 && !food.isEmpty()) {
             sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, food), getX(), getEyeY() - 0.2, getZ(), 4, 0.15, 0.05, 0.15, 0.05);
             sl.playSound(null, blockPosition(), food.getUseAnimation()==net.minecraft.world.item.UseAnim.DRINK ? SoundEvents.GENERIC_DRINK : SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 0.5f, 0.9f + random.nextFloat() * 0.2f);
         }
-        if (eatTicks < (personality() == Personality.DOCKHAND ? 75 : personality() == Personality.BOOKWORM ? 125 : 100)) return;
+        if (eatTicks < mealDuration) return;
         entityData.set(EATING, false);
         int price = Pricing.mealPrice(food, reg.premium());
         int tip = waited < 20 * 30 ? 1 + price / 5 : 0;
@@ -495,7 +496,7 @@ public class CustomerEntity extends BentoNpc {
         paid = true;
         step = Step.SEATED; // linger a moment to show how it felt
         stepTicks = -1000;
-        lingering = 30;
+        lingering = 60+random.nextInt(61);
     }
 
     // ---- leaving -------------------------------------------------------------------
@@ -504,6 +505,12 @@ public class CustomerEntity extends BentoNpc {
     public void leave(RegisterBlockEntity reg, String line) {
         if (step == Step.LEAVE) return;
         lastLeave = step + " reg=" + (reg != null) + " line=" + line + " plan=" + planIndex + "/" + plan.size();
+        if(!paid && kind==Kind.DINER && !getMainHandItem().isEmpty()) {
+            var left=getMainHandItem().copy();
+            setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            if(reg!=null) left=reg.returnToCounter(null,left);
+            if(!left.isEmpty()) spawnAtLocation(left);
+        }
         if (!paid) returnBasket();
         if (reg != null) {
             reg.leaveQueue(getUUID());
