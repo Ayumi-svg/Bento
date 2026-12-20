@@ -1,0 +1,22 @@
+{
+  "parent": "bento:block/wine_serving_counter",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        0.15,
+        0
+      ],
+      "scale": [
+        0.585,
+        0.585,
+        0.585
+      ]
+    }
+  }
+}

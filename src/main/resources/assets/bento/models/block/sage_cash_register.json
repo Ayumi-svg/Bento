@@ -1,0 +1,12 @@
+{
+ "parent": "bento:block/cash_register",
+ "textures": {
+  "particle": "bento:block/sage_coffee",
+  "coffee": "bento:block/sage_coffee",
+  "jade": "bento:block/sage_jade",
+  "butter": "bento:block/sage_butter",
+  "brass": "bento:block/sage_brass",
+  "honey": "bento:block/sage_honey",
+  "cherry": "bento:block/sage_cherry"
+ }
+}

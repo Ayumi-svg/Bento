@@ -41,10 +41,10 @@ public final class UiPops {
     static void glide() { if(Util.getMillis()-last>110) play(2,.43f); }
     static void star(int step) {
         if(!ClientConfig.SPEC.isLoaded()) return;
-        play(0,.30f);
+
         float volume=ClientConfig.STAR_VOLUME.get().floatValue()*.47f;
         if(volume>0) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(
-            SoundEvent.createVariableRangeEvent(Bento.id("ui.star")), .84f+.11f*step, volume));
+            SoundEvent.createVariableRangeEvent(Bento.id("ui.star"+(step+1))), 1f, volume));
     }
     private UiPops() {}
 }

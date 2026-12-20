@@ -3,11 +3,11 @@
  "textures": {
   "particle": "bento:block/coffee",
   "coffee": "bento:block/coffee",
-  "badge": "bento:block/badge",
   "lagoon": "bento:block/lagoon",
   "jade": "bento:block/jade",
   "butter": "bento:block/butter",
-  "honey": "bento:block/honey"
+  "honey": "bento:block/honey",
+  "walnut": "bento:block/walnut"
  },
  "elements": [
   {
@@ -88,7 +88,7 @@
       16,
       16
      ],
-     "texture": "#badge"
+     "texture": "#walnut"
     },
     "south": {
      "uv": [

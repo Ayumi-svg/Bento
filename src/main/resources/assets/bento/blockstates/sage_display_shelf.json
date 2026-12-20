@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bento:block/sage_display_shelf"
+  },
+  "facing=east": {
+   "model": "bento:block/sage_display_shelf",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bento:block/sage_display_shelf",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bento:block/sage_display_shelf",
+   "y": 270
+  }
+ }
+}

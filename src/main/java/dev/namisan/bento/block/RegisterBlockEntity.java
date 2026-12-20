@@ -865,7 +865,7 @@ public class RegisterBlockEntity extends BlockEntity {
         customers.clear();
         queue.clear();
         chairsTaken.clear();
-        ItemStack drop = new ItemStack(BentoRegistry.REGISTER.get());
+        ItemStack drop = new ItemStack(getBlockState().getBlock());
         CompoundTag data = saveWithId(sl.registryAccess());
         drop.set(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.of(data));
         if (!shopName.isEmpty()) drop.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(shopName));

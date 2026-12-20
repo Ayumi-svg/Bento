@@ -27,10 +27,10 @@ public class ShelfBlock extends BaseEntityBlock {
     private static final VoxelShape[] CRATE_SHAPES = FacingBlock.all(Shapes.or(Block.box(0, 0, 8.5, 16, 13, 16), Block.box(0, 0, 1, 16, 6, 8.5)));
     private static final VoxelShape[] CASE_SHAPES = FacingBlock.all(Block.box(0, 0, 0, 16, 16, 16));
     private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(
-            Block.box(0, 0, 14, 16, 17, 16),
-            Block.box(0, 0, 2, 2, 17, 16),
-            Block.box(14, 0, 2, 16, 17, 16),
-            Block.box(0, 15, 1, 16, 17, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 2, 2, 16, 16),
+            Block.box(14, 0, 2, 16, 16, 16),
+            Block.box(0, 14, 1, 16, 16, 16),
             Block.box(2, 0, 2, 14, 2, 14),
             Block.box(2, 7, 2, 14, 9, 14)));
 

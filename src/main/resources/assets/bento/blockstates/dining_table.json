@@ -18,7 +18,7 @@
     "east": "false"
    },
    "apply": {
-    "model": "bento:block/dining_table_apron",
+    "model": "bento:block/dining_table_cross",
     "y": 90
    }
   },
@@ -36,7 +36,7 @@
     "west": "false"
    },
    "apply": {
-    "model": "bento:block/dining_table_apron",
+    "model": "bento:block/dining_table_cross",
     "y": 270
    }
   },

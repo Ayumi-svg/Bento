@@ -1,0 +1,10 @@
+{
+ "parent": "bento:block/pastry_case",
+ "textures": {
+  "particle": "bento:block/sage_coffee",
+  "coffee": "bento:block/sage_coffee",
+  "cherry": "bento:block/sage_cherry",
+  "butter": "bento:block/sage_butter",
+  "honey": "bento:block/sage_honey"
+ }
+}

@@ -2,6 +2,8 @@
  "replace": false,
  "values": [
   "bento:dining_chair",
+  "bento:wine_dining_chair",
+  "bento:sage_dining_chair",
   {
    "id": "handcrafted:oak_chair",
    "required": false

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "S S",
+  "PPD"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  },
+  "D": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "id": "bento:sage_display_shelf",
+  "count": 1
+ }
+}

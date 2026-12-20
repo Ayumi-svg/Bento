@@ -1,0 +1,32 @@
+{
+ "replace": false,
+ "values": [
+  "bento:cash_register",
+  "bento:dining_chair",
+  "bento:dining_table",
+  "bento:display_shelf",
+  "bento:market_crate",
+  "bento:menu_board",
+  "bento:pastry_case",
+  "bento:serving_counter",
+  "bento:shop_sign",
+  "bento:sage_cash_register",
+  "bento:sage_dining_chair",
+  "bento:sage_dining_table",
+  "bento:sage_display_shelf",
+  "bento:sage_market_crate",
+  "bento:sage_menu_board",
+  "bento:sage_pastry_case",
+  "bento:sage_serving_counter",
+  "bento:sage_shop_sign",
+  "bento:wine_cash_register",
+  "bento:wine_dining_chair",
+  "bento:wine_dining_table",
+  "bento:wine_display_shelf",
+  "bento:wine_market_crate",
+  "bento:wine_menu_board",
+  "bento:wine_pastry_case",
+  "bento:wine_serving_counter",
+  "bento:wine_shop_sign"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bento:block/sage_market_crate"
+  },
+  "facing=east": {
+   "model": "bento:block/sage_market_crate",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bento:block/sage_market_crate",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bento:block/sage_market_crate",
+   "y": 270
+  }
+ }
+}

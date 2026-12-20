@@ -63,17 +63,41 @@ public final class BentoRegistry {
     public static final DeferredBlock<ChairBlock> CHAIR = block("dining_chair", ChairBlock::new);
 
     @SuppressWarnings("DataFlowIssue")
+    // Same gameplay and block entity types for each timber finish.
+    private record Finish(DeferredBlock<RegisterBlock> till, DeferredBlock<ShelfBlock> shelf,
+            DeferredBlock<CounterBlock> counter, DeferredBlock<CrateBlock> crate, DeferredBlock<PastryCaseBlock> pastry,
+            DeferredBlock<MenuBoardBlock> board, DeferredBlock<ShopSignBlock> sign,
+            DeferredBlock<TableBlock> table, DeferredBlock<ChairBlock> chair) {
+        static Finish create(String prefix) {
+            var till=BLOCKS.register(prefix+"cash_register",()->new RegisterBlock(wood()));
+            ITEMS.register(prefix+"cash_register",()->new RegisterItem(till.get(),new Item.Properties().stacksTo(1)));
+            return new Finish(till,block(prefix+"display_shelf",ShelfBlock::new),block(prefix+"serving_counter",CounterBlock::new),
+                block(prefix+"market_crate",CrateBlock::new),block(prefix+"pastry_case",PastryCaseBlock::new),
+                block(prefix+"menu_board",MenuBoardBlock::new),block(prefix+"shop_sign",ShopSignBlock::new),
+                block(prefix+"dining_table",TableBlock::new),block(prefix+"dining_chair",ChairBlock::new));
+        }
+
+        void display(BuildCreativeModeTabContentsEvent e) {
+            e.accept(till.get()); e.accept(shelf.get()); e.accept(counter.get());
+            e.accept(crate.get()); e.accept(pastry.get()); e.accept(board.get());
+            e.accept(sign.get()); e.accept(table.get()); e.accept(chair.get());
+        }
+    }
+    private static final Finish SAGE=Finish.create("sage_"), WINE=Finish.create("wine_");
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> GUIDE_ICON =
+            ITEMS.registerSimpleItem("guidebook",new Item.Properties().stacksTo(1));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RegisterBlockEntity>> REGISTER_BE =
-            BLOCK_ENTITIES.register("cash_register", () -> BlockEntityType.Builder.of(RegisterBlockEntity::new, REGISTER.get()).build(null));
+            BLOCK_ENTITIES.register("cash_register", () -> BlockEntityType.Builder.of(RegisterBlockEntity::new, REGISTER.get(), SAGE.till.get(), WINE.till.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShelfBlockEntity>> SHELF_BE =
-            BLOCK_ENTITIES.register("display_shelf", () -> BlockEntityType.Builder.of(ShelfBlockEntity::new, SHELF.get(), CRATE.get(), CASE.get()).build(null));
+            BLOCK_ENTITIES.register("display_shelf", () -> BlockEntityType.Builder.of(ShelfBlockEntity::new, SHELF.get(), CRATE.get(), CASE.get(), SAGE.shelf.get(), SAGE.crate.get(), SAGE.pastry.get(), WINE.shelf.get(), WINE.crate.get(), WINE.pastry.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MenuBoardBlockEntity>> MENU_BOARD_BE =
-            BLOCK_ENTITIES.register("menu_board", () -> BlockEntityType.Builder.of(MenuBoardBlockEntity::new, MENU_BOARD.get()).build(null));
+            BLOCK_ENTITIES.register("menu_board", () -> BlockEntityType.Builder.of(MenuBoardBlockEntity::new, MENU_BOARD.get(), SAGE.board.get(), WINE.board.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CounterBlockEntity>> COUNTER_BE =
-            BLOCK_ENTITIES.register("serving_counter", () -> BlockEntityType.Builder.of(CounterBlockEntity::new, COUNTER.get()).build(null));
+            BLOCK_ENTITIES.register("serving_counter", () -> BlockEntityType.Builder.of(CounterBlockEntity::new, COUNTER.get(), SAGE.counter.get(), WINE.counter.get()).build(null));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CustomerEntity>> CUSTOMER = ENTITIES.register("customer",
             () -> EntityType.Builder.<CustomerEntity>of(CustomerEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("bento:customer"));
@@ -89,7 +113,7 @@ public final class BentoRegistry {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("bento", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.bento"))
-            .icon(() -> new ItemStack(REGISTER.get()))
+            .icon(() -> new ItemStack(GUIDE_ICON.get()))
             .build());
 
     public static void register(IEventBus bus) {
@@ -122,6 +146,8 @@ public final class BentoRegistry {
             e.accept(SIGN.get());
             e.accept(TABLE.get());
             e.accept(CHAIR.get());
+            SAGE.display(e);
+            WINE.display(e);
         }
     }
 

@@ -2,6 +2,8 @@
  "replace": false,
  "values": [
   "bento:dining_table",
+  "bento:wine_dining_table",
+  "bento:sage_dining_table",
   {
    "id": "handcrafted:oak_table",
    "required": false

@@ -1,0 +1,22 @@
+{
+  "parent": "bento:block/wine_dining_table",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        0.047,
+        0
+      ],
+      "scale": [
+        0.593,
+        0.593,
+        0.593
+      ]
+    }
+  }
+}

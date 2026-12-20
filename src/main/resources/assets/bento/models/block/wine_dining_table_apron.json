@@ -1,0 +1,7 @@
+{
+ "parent": "bento:block/dining_table_apron",
+ "textures": {
+  "particle": "bento:block/wine_jade",
+  "jade": "bento:block/wine_jade"
+ }
+}

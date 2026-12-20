@@ -118,6 +118,7 @@ public final class ReportScreen extends Screen {
         }
     }
     private int x,y,index;
+    private static final int FIRST_STAR_MS=230, STAR_GAP_MS=240;
     private long start;
     private int played;
     private boolean service;
@@ -139,15 +140,14 @@ public final class ReportScreen extends Screen {
         }
         int count=Math.clamp(t.getInt("Stars"),0,5);
         long elapsed=Util.getMillis()-start;
-        int earned=Math.clamp((elapsed-230)/165+1,0,count);
-        if(elapsed<230) earned=0;
+        int earned=elapsed<FIRST_STAR_MS?0:Math.clamp((elapsed-FIRST_STAR_MS)/STAR_GAP_MS+1,0,count);
         if(earned>played) { UiPops.star(earned-1); played=earned; }
         // Paint the bouncing star last so its tips pass in front of its neighbours.
         for(int i=0;i<5;i++) if(i!=earned-1) drawStar(g,i,i<earned,elapsed);
         if(earned>0) drawStar(g,earned-1,true,elapsed);
     }
     private void drawStar(GuiGraphics g,int i,boolean lit,long elapsed) {
-        float age=Math.clamp((elapsed-230-165*i)/460f,0f,1f);
+        float age=Math.clamp((elapsed-FIRST_STAR_MS-STAR_GAP_MS*i)/460f,0f,1f);
         float wave=lit?(float)(Math.sin(age*3*Math.PI)*(1-age)*(1-age)):0;
         float scale=SIZE[i]*(lit?1+.48f*wave:.86f)/128;
         g.pose().pushPose();

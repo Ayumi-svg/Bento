@@ -1,8 +1,8 @@
-# Bento 1.10.2 • Pre-release
+# Bento 1.11.0 • Pre-release
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
-ReportScreen groups incoming snapshots by shop. Recent sleepers get a popup. Awake players get a slide-in ReportCard with a configurable O shortcut. Staff cards take priority. The notice shares their placement and scale. Only the active card retains its snapshot. Reports uses the existing morningReports preference for both. Ledger access is independent. The five animated stars and sound sliders are unchanged.
+ReportScreen groups incoming snapshots by shop. Recent sleepers get a popup. Awake players get a slide-in ReportCard with a configurable O shortcut. Staff cards take priority. The notice shares their placement and scale. Only the active card retains its snapshot. Reports uses the existing morningReports preference for both. Ledger access is independent. The five animated stars use separate recorded hits and share the existing sound controls.
 
 Due Date is optional. The auxiliary art-generators folder is separate from the game build. For ent_preview.py set VILLAGER_TEXTURE to your local villager texture.
 
@@ -21,3 +21,5 @@ For 1.9.0, verified 39 standalone Bento GameTests and 14 Due Date tests with the
 1.10.1 passed 42 standalone GameTests. Checked the Menu Board at GUI scales 2 and 3 and all nine icons in the creative inventory hotbar.
 
 1.10.2 uses 18 shared 16×16 block textures. Checked all nine creative inventory icons and the placed shop in the client. All 42 standalone GameTests passed. Previous artwork is in f85ed5e.
+
+1.11.0 passed all 43 standalone GameTests, including furniture placement and register packing. Checked all three finishes and adjacent shelves in the client. Verified the five audio onsets offline. Live audio, shaders and multiplayer still need playtesting. The guidebook is an icon only.

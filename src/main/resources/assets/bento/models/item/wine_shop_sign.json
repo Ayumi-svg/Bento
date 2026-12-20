@@ -1,0 +1,22 @@
+{
+  "parent": "bento:block/wine_shop_sign_open",
+  "display": {
+    "gui": {
+      "rotation": [
+        21,
+        210,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -0.344,
+        0
+      ],
+      "scale": [
+        0.766,
+        0.766,
+        0.766
+      ]
+    }
+  }
+}

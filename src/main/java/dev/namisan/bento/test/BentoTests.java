@@ -22,6 +22,40 @@ import java.util.List;
 @GameTestHolder(Bento.MODID)
 @PrefixGameTestTemplate(false)
 public class BentoTests {
+    @GameTest(template="floor",timeoutTicks=100,batch="timber")
+    public static void timberFinishes(GameTestHelper h) {
+        int row=0;
+        for(String prefix:List.of("","sage_","wine_")) {
+            int col=0;
+            for(String name:List.of("cash_register","display_shelf","market_crate","pastry_case","serving_counter","menu_board","shop_sign","dining_table","dining_chair")) {
+                var id=Bento.id(prefix+name);
+                var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(id).orElseThrow();
+                var p=new BlockPos(2+col++,2,3+row*4);
+                h.setBlock(p,block.defaultBlockState());
+                if(block instanceof net.minecraft.world.level.block.EntityBlock) {
+                    var entity=h.getLevel().getBlockEntity(h.absolutePos(p));
+                    h.assertTrue(entity!=null && entity.getType().isValid(block.defaultBlockState()),"Invalid block entity for "+id);
+                }
+                if(name.equals("display_shelf")) {
+                    var shape=block.defaultBlockState().getShape(h.getLevel(),h.absolutePos(p));
+                    h.assertTrue(shape.max(Direction.Axis.Y)==1.0,"Shelf exceeds one block");
+                }
+                if(name.equals("cash_register")) {
+                    RegisterBlockEntity r=h.getBlockEntity(p);
+                    r.till=17;
+                    h.destroyBlock(p);
+                    var drops=h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                        new net.minecraft.world.phys.AABB(h.absolutePos(p)).inflate(1));
+                    h.assertTrue(drops.size()==1 && drops.getFirst().getItem().is(block.asItem()),"Wrong finish dropped "+id);
+                    var saved=drops.getFirst().getItem().get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA);
+                    h.assertTrue(saved!=null && saved.copyTag().getInt("Till")==17,"Lost till "+id);
+                }
+            }
+            row++;
+        }
+        h.succeed();
+    }
+
     @GameTest(template="floor", timeoutTicks=80,batch="menu_permissions")
     public static void menuTeamAndStaleClicks(GameTestHelper h) {
         var p=new BlockPos(6,2,6);

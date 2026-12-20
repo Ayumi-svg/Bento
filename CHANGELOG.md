@@ -216,3 +216,9 @@ Two illustrated rows explain how to list and serve dishes. Each of the nine bloc
 ## 1.10.2 — Café textures
 
 Repainted all nine items with 16×16 tiles. Honey wood, teal panels, coral upholstery and brass details replace the fine grain. Both sign states and the connected table pieces share the palette. Gameplay and inventory alignment are unchanged.
+
+## 1.11.0 — Timber finishes
+
+All nine furnishings come in Hearth, Sage and Mulled Wine. Existing shops keep their IDs and use Hearth. Chairs have plain wooden backs. Display shelves fit within one block, and the register and other furnishings have fewer overlapping faces.
+
+The apple guidebook marks the creative tab. Each earned report star plays its own hit from the new recording.

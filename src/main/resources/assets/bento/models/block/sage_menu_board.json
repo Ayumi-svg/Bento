@@ -1,0 +1,9 @@
+{
+ "parent": "bento:block/menu_board",
+ "textures": {
+  "particle": "bento:block/sage_cedar",
+  "cedar": "bento:block/sage_cedar",
+  "butter": "bento:block/sage_butter",
+  "honey": "bento:block/sage_honey"
+ }
+}

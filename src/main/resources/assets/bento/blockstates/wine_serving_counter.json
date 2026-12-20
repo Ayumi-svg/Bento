@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bento:block/wine_serving_counter"
+  },
+  "facing=east": {
+   "model": "bento:block/wine_serving_counter",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bento:block/wine_serving_counter",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bento:block/wine_serving_counter",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "bento:block/menu_board",
+ "textures": {
+  "particle": "bento:block/wine_cedar",
+  "cedar": "bento:block/wine_cedar",
+  "butter": "bento:block/wine_butter",
+  "honey": "bento:block/wine_honey"
+ }
+}

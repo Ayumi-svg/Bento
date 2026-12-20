@@ -1,0 +1,11 @@
+{
+ "parent": "bento:block/display_shelf",
+ "textures": {
+  "particle": "bento:block/sage_lagoon",
+  "lagoon": "bento:block/sage_lagoon",
+  "walnut": "bento:block/sage_walnut",
+  "coffee": "bento:block/sage_coffee",
+  "butter": "bento:block/sage_butter",
+  "honey": "bento:block/sage_honey"
+ }
+}

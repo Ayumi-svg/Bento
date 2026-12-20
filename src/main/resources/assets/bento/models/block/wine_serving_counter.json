@@ -1,0 +1,12 @@
+{
+ "parent": "bento:block/serving_counter",
+ "textures": {
+  "particle": "bento:block/wine_coffee",
+  "coffee": "bento:block/wine_coffee",
+  "lagoon": "bento:block/wine_lagoon",
+  "jade": "bento:block/wine_jade",
+  "butter": "bento:block/wine_butter",
+  "honey": "bento:block/wine_honey",
+  "walnut": "bento:block/wine_walnut"
+ }
+}

@@ -4,10 +4,10 @@
   "particle": "bento:block/walnut",
   "coffee": "bento:block/coffee",
   "cushion": "bento:block/cushion",
-  "badge": "bento:block/badge",
   "jade": "bento:block/jade",
   "butter": "bento:block/butter",
-  "honey": "bento:block/honey"
+  "honey": "bento:block/honey",
+  "walnut": "bento:block/walnut"
  },
  "elements": [
   {
@@ -537,7 +537,7 @@
       16,
       16
      ],
-     "texture": "#badge"
+     "texture": "#walnut"
     },
     "south": {
      "uv": [
@@ -546,7 +546,7 @@
       16,
       16
      ],
-     "texture": "#badge"
+     "texture": "#walnut"
     },
     "east": {
      "uv": [

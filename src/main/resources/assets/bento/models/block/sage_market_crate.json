@@ -1,0 +1,10 @@
+{
+ "parent": "bento:block/market_crate",
+ "textures": {
+  "particle": "bento:block/sage_coffee",
+  "coffee": "bento:block/sage_coffee",
+  "cedar": "bento:block/sage_cedar",
+  "walnut": "bento:block/sage_walnut",
+  "mint": "bento:block/sage_mint"
+ }
+}
