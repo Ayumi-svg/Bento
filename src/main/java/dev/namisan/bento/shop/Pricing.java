@@ -1,10 +1,8 @@
 package dev.namisan.bento.shop;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 /**
  * What things are worth to customers. Fair value comes from {@link Valuation}
@@ -28,7 +26,7 @@ public final class Pricing {
     }
 
     public static boolean isFood(ItemStack s) {
-        return s.get(DataComponents.FOOD) != null;
+        return s.getFoodProperties(null) != null;
     }
 
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> EXTRA =
@@ -42,9 +40,9 @@ public final class Pricing {
         if (s.is(EXTRA)) return true;
         var use = s.getUseAnimation();
         return use == net.minecraft.world.item.UseAnim.EAT || use == net.minecraft.world.item.UseAnim.DRINK
-                || s.is(net.neoforged.neoforge.common.Tags.Items.FOODS)
-                || isFood(s) || s.is(net.neoforged.neoforge.common.Tags.Items.DRINKS)
-                || s.is(net.neoforged.neoforge.common.Tags.Items.FOODS_EDIBLE_WHEN_PLACED)
+                || Valuation.foodTag(s,"foods")
+                || isFood(s) || Valuation.foodTag(s,"drinks")
+                || Valuation.foodTag(s,"foods/edible_when_placed")
                 || Valuation.category(s) == Valuation.Category.SWEETS;
     }
 
@@ -57,18 +55,20 @@ public final class Pricing {
             v *= Math.max(0.2, 1.0 - (double) s.getDamageValue() / s.getMaxDamage());
         double m = dev.namisan.bento.BentoConfig.mult();
         // enchantments (on gear) and stored enchantments (books): rarer enchantments are worth more
-        for (var comp : new ItemEnchantments[]{s.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY),
-                s.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY)})
-            for (var e : comp.entrySet()) {
-                int cost = e.getKey().value().getAnvilCost();
-                v += m * e.getIntValue() * (1.0 + cost) * 0.8;
-            }
-        // potions: by strength and length of every effect; splash and lingering are worth more
-        var pot = s.get(DataComponents.POTION_CONTENTS);
-        if (pot != null) {
+        for (var e : net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(s).entrySet()) {
+            int cost = switch(e.getKey().getRarity()) {
+                case COMMON -> 1;
+                case UNCOMMON -> 2;
+                case RARE -> 4;
+                case VERY_RARE -> 8;
+            };
+            v += m * e.getValue() * (1.0 + cost) * 0.8;
+        }
+        var pot = net.minecraft.world.item.alchemy.PotionUtils.getMobEffects(s);
+        if (!pot.isEmpty()) {
             double pv = 0;
-            for (var eff : pot.getAllEffects()) {
-                double minutes = eff.getEffect().value().isInstantenous() ? 1.0 : eff.getDuration() / 1200.0;
+            for (var eff : pot) {
+                double minutes = eff.getEffect().isInstantenous() ? 1.0 : eff.getDuration() / 1200.0;
                 pv += (eff.getAmplifier() + 1) * (1.0 + minutes) * 1.2;
             }
             if (s.is(Items.SPLASH_POTION)) pv *= 1.2;

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:beacon"
+    },
+    "title": "Household name",
+    "description": "Earn 40,000 emeralds at one shop.",
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "bento:shop/shop"
+}

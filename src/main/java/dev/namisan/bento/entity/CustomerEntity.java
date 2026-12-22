@@ -85,18 +85,18 @@ public class CustomerEntity extends BentoNpc {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder b) {
-        super.defineSynchedData(b);
-        b.define(LINE,"");
-        b.define(SAID,-200L);
-        b.define(EXIT,-1L);
-        b.define(ORDER, ItemStack.EMPTY);
-        b.define(MOOD, 0);
-        b.define(CRITIC, false);
-        b.define(DINING,false);
-        b.define(EATING, false);
-        b.define(EMOTE, 0);
-        b.define(EMOTE_AT, -100);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(LINE,"");
+        entityData.define(SAID,-200L);
+        entityData.define(EXIT,-1L);
+        entityData.define(ORDER, ItemStack.EMPTY);
+        entityData.define(MOOD, 0);
+        entityData.define(CRITIC, false);
+        entityData.define(DINING,false);
+        entityData.define(EATING, false);
+        entityData.define(EMOTE, 0);
+        entityData.define(EMOTE_AT, -100);
     }
 
     public static final int LOVE = 1, HAPPY = 2, OKAY = 3, ANGRY = 4, SWEAT = 5;
@@ -455,7 +455,7 @@ public class CustomerEntity extends BentoNpc {
 
     /** Hand the ordered dish over (by a waiter or a player). */
     public boolean serve(ItemStack food) {
-        if (!waitingForFood() || !ItemStack.isSameItemSameComponents(food, order())) return false;
+        if (!waitingForFood() || !ItemStack.isSameItemSameTags(food, order())) return false;
         setItemSlot(EquipmentSlot.MAINHAND, food.copyWithCount(1));
         setOrder(ItemStack.EMPTY);
         waiter = null;
@@ -611,7 +611,7 @@ public class CustomerEntity extends BentoNpc {
         ListTag items = new ListTag();
         for (int i = 0; i < basket.size(); i++) {
             CompoundTag t = new CompoundTag();
-            t.put("Item", basket.get(i).save(registryAccess()));
+            t.put("Item", basket.get(i).save(new CompoundTag()));
             t.put("From", NbtUtils.writeBlockPos(basketFrom.get(i)));
             items.add(t);
         }
@@ -622,16 +622,16 @@ public class CustomerEntity extends BentoNpc {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        shop = NbtUtils.readBlockPos(tag, "Shop").orElse(null);
+        shop = tag.contains("Shop",10)?NbtUtils.readBlockPos(tag.getCompound("Shop")):null;
         kind = Kind.values()[Math.min(tag.getInt("Kind"), 1)];
         entityData.set(DINING,kind==Kind.DINER);
         setCritic(tag.getBoolean("Critic"));
         for (Tag t : tag.getList("Basket", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            ItemStack s = ItemStack.parseOptional(registryAccess(), c.getCompound("Item"));
+            ItemStack s = ItemStack.of(c.getCompound("Item"));
             if (!s.isEmpty()) {
                 basket.add(s);
-                basketFrom.add(NbtUtils.readBlockPos(c, "From").orElse(blockPosition()));
+                basketFrom.add(c.contains("From",10)?NbtUtils.readBlockPos(c.getCompound("From")):blockPosition());
                 basketPrices.add(0);
             }
         }

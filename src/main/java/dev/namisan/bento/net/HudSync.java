@@ -8,14 +8,9 @@ import dev.namisan.bento.entity.StaffEntity;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 import java.util.UUID;
 
@@ -23,17 +18,12 @@ import java.util.UUID;
 public final class HudSync {
     public static final double RANGE = 24;
 
-    public record Hud(BlockPos pos, CompoundTag data) implements CustomPacketPayload {
-        public static final Type<Hud> TYPE = new Type<>(Bento.id("hud"));
-        public static final StreamCodec<ByteBuf, Hud> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, Hud::pos, ByteBufCodecs.COMPOUND_TAG, Hud::data, Hud::new);
-        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
-    }
+    public record Hud(BlockPos pos, CompoundTag data) {}
 
     public static void broadcast(ServerLevel sl, RegisterBlockEntity r) {
         ServerPlayer[] near = sl.players().stream()
                 .filter(p -> p.distanceToSqr(r.getBlockPos().getCenter()) < RANGE * RANGE)
-                .filter(p -> p.connection != null && p.connection.hasChannel(Hud.TYPE))
+                .filter(p -> p.connection != null)
                 .toArray(ServerPlayer[]::new);
         CompoundTag notice=r.shifts.poll(sl.getGameTime());
         if (near.length == 0) return;
@@ -100,11 +90,11 @@ public final class HudSync {
         }
         for (ServerPlayer p : near) {
             boolean show = notice!=null && dev.namisan.bento.shop.ShopIndex.closest(p,r.getBlockPos());
-            PacketDistributor.sendToPlayer(p,show ? withCard : hud);
+            dev.namisan.bento.net.BentoNet.send(p,show ? withCard : hud);
         }
     }
 
-    public static void onClient(Hud h, IPayloadContext ctx) {
+    public static void onClient(Hud h, net.minecraftforge.network.NetworkEvent.Context ctx) {
         if (FMLEnvironment.dist.isClient()) ctx.enqueueWork(() -> dev.namisan.bento.client.ui.WaiterHud.receive(h.pos(), h.data()));
     }
 

@@ -51,7 +51,7 @@ final class RenameScreen extends Screen {
         return super.keyPressed(key,scan,mods);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         Cozy.wood(g,x,y,254,124);
         g.renderItem(new ItemStack(Items.NAME_TAG),x+11,y+7);
         Cozy.title(g,font,"Rename shop",x+32,y+11);

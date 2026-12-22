@@ -54,7 +54,7 @@ final class ProfileScreen extends Screen {
     }
 
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
-        renderBackground(g,mx,my,pt);
+        renderBackground(g);
         String title, sub, trait, detail, perk;
         Item icon;
         if (npc instanceof CustomerEntity c) {

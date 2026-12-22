@@ -30,10 +30,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 
 import java.util.List;
 
@@ -47,7 +47,8 @@ public final class DevShots {
     private static int wait0;
 
     @SubscribeEvent
-    static void tick(ClientTickEvent.Post e) {
+    static void tick(ClientTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!ON) return;
         Minecraft mc = Minecraft.getInstance();
         if (wait > 0) { wait--; return; }
@@ -65,15 +66,15 @@ public final class DevShots {
             case 0 -> {
                 if (mc.level != null) return;
                 if (CONFIG_ONLY && mc.screen instanceof TitleScreen) {
-                    var c = net.neoforged.fml.ModList.get().getModContainerById(Bento.MODID).get();
-                    mc.setScreen(new net.neoforged.neoforge.client.gui.ConfigurationScreen(c, mc.screen));
+                    var c = net.minecraftforge.fml.ModList.get().getModContainerById(Bento.MODID).get();
+                    mc.setScreen(new WardrobeScreen(mc.screen,c));
                     wait = 20; stage = 200; return;
                 }
                 if (!(mc.screen instanceof TitleScreen)) { if (mc.screen != null && ++wait0 > 100) mc.setScreen(new TitleScreen()); return; }
                 shot(mc, "00_title");
                 var settings = new LevelSettings("bentoshots", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT);
                 mc.createWorldOpenFlows().createFreshLevel("bentoshots", settings, new WorldOptions(42L, false, false),
-                        reg -> reg.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
+                        reg -> reg.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
                 stage = 1;
             }
             case 1 -> {
@@ -159,7 +160,7 @@ public final class DevShots {
                     ServerPlayer p = server.getPlayerList().getPlayers().get(0);
                     BlockPos sp = origin.offset(-3, 0, 3);
                     p.teleportTo(sp.getX() + 0.5, sp.getY(), sp.getZ() - 2.5);
-                    if (server.overworld().getBlockEntity(sp) instanceof ShelfBlockEntity sh) p.openMenu(sh, b -> b.writeBlockPos(sp));
+                    if (server.overworld().getBlockEntity(sp) instanceof ShelfBlockEntity sh) net.minecraftforge.network.NetworkHooks.openScreen(p,sh,sp);
                 });
                 wait = 40; stage = 16;
             }

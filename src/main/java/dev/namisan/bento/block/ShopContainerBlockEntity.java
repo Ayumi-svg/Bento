@@ -41,7 +41,7 @@ public abstract class ShopContainerBlockEntity extends BlockEntity implements Co
     @Override
     public void setItem(int i, ItemStack s) {
         items.set(i, s);
-        s.limitSize(getMaxStackSize(s));
+        s.setCount(Math.min(s.getCount(),Math.min(getMaxStackSize(),s.getMaxStackSize())));
         changed();
     }
 
@@ -66,22 +66,22 @@ public abstract class ShopContainerBlockEntity extends BlockEntity implements Co
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.saveAdditional(tag, reg);
-        ContainerHelper.saveAllItems(tag, items, true, reg);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, items, true);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.loadAdditional(tag, reg);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         items.clear();
-        ContainerHelper.loadAllItems(tag, items, reg);
+        ContainerHelper.loadAllItems(tag, items);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider reg) {
+    public CompoundTag getUpdateTag() {
         CompoundTag t = new CompoundTag();
-        saveAdditional(t, reg);
+        saveAdditional(t);
         return t;
     }
 

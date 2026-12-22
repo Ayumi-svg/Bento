@@ -12,13 +12,13 @@ import net.minecraft.client.model.VillagerModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
@@ -36,14 +36,14 @@ public final class BentoClient {
     static void keys(RegisterKeyMappingsEvent e) { e.register(REPORT); e.register(HUD_KEY); e.register(WARDROBE); }
 
     @SubscribeEvent
-    static void layers(RegisterGuiLayersEvent e) {
-        e.registerAboveAll(Bento.id("waiter_hud"), dev.namisan.bento.client.ui.WaiterHud::render);
+    static void layers(RegisterGuiOverlaysEvent e) {
+        e.registerAboveAll("waiter_hud", (gui,g,partial,w,h) -> dev.namisan.bento.client.ui.WaiterHud.render(g,partial));
     }
 
     @SubscribeEvent
-    static void screens(RegisterMenuScreensEvent e) {
-        e.register(BentoRegistry.SHELF_MENU.get(), ShelfScreen::new);
-        e.register(BentoRegistry.COUNTER_MENU.get(), CounterScreen::new);
+    static void screens(FMLClientSetupEvent e) {
+        e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(BentoRegistry.SHELF_MENU.get(), ShelfScreen::new));
+        e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(BentoRegistry.COUNTER_MENU.get(), CounterScreen::new));
     }
 
     @SubscribeEvent

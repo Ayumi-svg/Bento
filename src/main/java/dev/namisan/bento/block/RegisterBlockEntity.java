@@ -384,7 +384,7 @@ public class RegisterBlockEntity extends BlockEntity {
     private List<BlockPos> boards=List.of();
 
     public java.util.Set<ItemStack> dishes() {
-        var choices=net.minecraft.world.item.ItemStackLinkedSet.createTypeAndComponentsSet();
+        var choices=net.minecraft.world.item.ItemStackLinkedSet.createTypeAndTagSet();
         for(var pos:boards) {
             if(!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof MenuBoardBlockEntity board)) continue;
             for(var entry:board.menu) if(Pricing.isServable(entry.item())) choices.add(entry.item());
@@ -613,7 +613,7 @@ public class RegisterBlockEntity extends BlockEntity {
     private void earn(int n) {
         int before = level();
         int deduction = economy != null && level instanceof ServerLevel && n > 0
-                ? Math.clamp(economy.applyAsInt(this, n), 0, n) : 0;
+                ? net.minecraft.util.Mth.clamp(economy.applyAsInt(this, n), 0, n) : 0;
         reports.deduction(deduction);
         till += n - deduction;
         if (deduction > 0) addEvent("Bill payment: " + deduction + " of " + n + " emeralds.");
@@ -673,7 +673,7 @@ public class RegisterBlockEntity extends BlockEntity {
                 var flower = level.getBlockState(pos);
                 if (flower.is(net.minecraft.tags.BlockTags.FLOWERS) ||
                     (flower.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock pot
-                        && pot.getPotted().defaultBlockState().is(net.minecraft.tags.BlockTags.FLOWERS))) {
+                        && pot.getContent().defaultBlockState().is(net.minecraft.tags.BlockTags.FLOWERS))) {
                     service.apply(this,Reason.CARE,1);
                     addEvent("The florist admired your flowers!");
                     break;
@@ -870,9 +870,9 @@ public class RegisterBlockEntity extends BlockEntity {
         queue.clear();
         chairsTaken.clear();
         ItemStack drop = new ItemStack(getBlockState().getBlock());
-        CompoundTag data = saveWithId(sl.registryAccess());
-        drop.set(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.of(data));
-        if (!shopName.isEmpty()) drop.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(shopName));
+        CompoundTag data = saveWithId();
+        net.minecraft.world.item.BlockItem.setBlockEntityData(drop,getType(),data);
+        if (!shopName.isEmpty()) drop.setHoverName(Component.literal(shopName));
         net.minecraft.world.Containers.dropItemStack(sl, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), drop);
         dev.namisan.bento.shop.ShopIndex.remove(shopId, worldPosition);
     }
@@ -1010,8 +1010,8 @@ public class RegisterBlockEntity extends BlockEntity {
 
     // ---- save ----------------------------------------------------------------------------------
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.saveAdditional(tag, reg);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if (owner != null) tag.putUUID("Owner", owner);
         tag.putString("OwnerName", ownerName);
         tag.putBoolean("Open", open);
@@ -1067,8 +1067,8 @@ public class RegisterBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.loadAdditional(tag, reg);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         reports.load(tag);
         service.load(tag);
         lastClock=tag.contains("ReportClock") ? tag.getLong("ReportClock") : -1;
@@ -1116,7 +1116,7 @@ public class RegisterBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider reg) { return new CompoundTag(); }
+    public CompoundTag getUpdateTag() { return new CompoundTag(); }
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

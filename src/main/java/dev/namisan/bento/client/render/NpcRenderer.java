@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>> {
-    private static final ResourceLocation BASE = ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png");
+    private static final ResourceLocation BASE = new ResourceLocation("textures/entity/villager/villager.png");
     private static final ResourceLocation EMOTES = Bento.id("textures/entity/emotes.png");
     private final StaffExtrasModel extras;
     private final net.minecraft.client.renderer.entity.ItemRenderer itemRenderer;
@@ -124,10 +124,10 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
 
     private static void box(com.mojang.blaze3d.vertex.VertexConsumer v,org.joml.Matrix4f m,
                             int x,int y,int r,int b,float z,int color) {
-        v.addVertex(m,x,y,z).setColor(color).setLight(0xF000F0);
-        v.addVertex(m,x,b,z).setColor(color).setLight(0xF000F0);
-        v.addVertex(m,r,b,z).setColor(color).setLight(0xF000F0);
-        v.addVertex(m,r,y,z).setColor(color).setLight(0xF000F0);
+        v.vertex(m,x,y,z).color(color).uv2(0xF000F0).endVertex();
+        v.vertex(m,x,b,z).color(color).uv2(0xF000F0).endVertex();
+        v.vertex(m,r,b,z).color(color).uv2(0xF000F0).endVertex();
+        v.vertex(m,r,y,z).color(color).uv2(0xF000F0).endVertex();
     }
 
     /** Emotion bubble: pops in with an overshoot, holds, then shrinks away (about 3 seconds). */
@@ -151,10 +151,10 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
         var vc = buf.getBuffer(RenderType.text(EMOTES));
         float u0 = (id - 1) / 5f, u1 = id / 5f;
         int light = 0xF000F0;
-        vc.addVertex(last, 0.5f, -0.5f, 0).setColor(-1).setUv(u1, 0).setLight(light);
-        vc.addVertex(last, 0.5f, 0.5f, 0).setColor(-1).setUv(u1, 1).setLight(light);
-        vc.addVertex(last, -0.5f, 0.5f, 0).setColor(-1).setUv(u0, 1).setLight(light);
-        vc.addVertex(last, -0.5f, -0.5f, 0).setColor(-1).setUv(u0, 0).setLight(light);
+        vc.vertex(last.pose(), 0.5f, -0.5f, 0).color(-1).uv(u1, 0).uv2(light).endVertex();
+        vc.vertex(last.pose(), 0.5f, 0.5f, 0).color(-1).uv(u1, 1).uv2(light).endVertex();
+        vc.vertex(last.pose(), -0.5f, 0.5f, 0).color(-1).uv(u0, 1).uv2(light).endVertex();
+        vc.vertex(last.pose(), -0.5f, -0.5f, 0).color(-1).uv(u0, 0).uv2(light).endVertex();
         pose.popPose();
     }
 
@@ -195,9 +195,9 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
         public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float limb, float limbAmt, float pt, float age, float yaw, float pitch) {
             if (e.isInvisible()) return;
             if (e instanceof StaffEntity s) {
-                renderColoredCutoutModel(getParentModel(), s.role() == StaffEntity.Role.CASHIER ? Wardrobe.staff(ClientConfig.CASHIER.get()).cashier() : Wardrobe.staff(ClientConfig.WAITER.get()).waiter(), pose, buf, light, e, -1);
+                renderColoredCutoutModel(getParentModel(), s.role() == StaffEntity.Role.CASHIER ? Wardrobe.staff(ClientConfig.CASHIER.get()).cashier() : Wardrobe.staff(ClientConfig.WAITER.get()).waiter(), pose, buf, light, e, 1f,1f,1f);
             } else {
-                renderColoredCutoutModel(getParentModel(), Wardrobe.customer(ClientConfig.VILLAGE.get(), e.look()), pose, buf, light, e, -1);
+                renderColoredCutoutModel(getParentModel(), Wardrobe.customer(ClientConfig.VILLAGE.get(), e.look()), pose, buf, light, e, 1f,1f,1f);
             }
         }
     }

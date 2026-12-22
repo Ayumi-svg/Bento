@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "PCP",
+  "PPD"
+ ],
+ "key": {
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  },
+  "C": {
+   "item": "minecraft:barrel"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "D": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "bento:sage_serving_counter",
+  "count": 1
+ }
+}

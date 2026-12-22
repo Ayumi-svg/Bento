@@ -1,6 +1,5 @@
 package dev.namisan.bento.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -24,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** OPEN / CLOSED sign. Flipping it opens or closes the nearest shop; it follows the register too. */
 public class ShopSignBlock extends Block {
-    public static final MapCodec<ShopSignBlock> CODEC = simpleCodec(ShopSignBlock::new);
     public static final DirectionProperty FACING = FacingBlock.FACING;
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(7, 0, 7, 9, 8, 9), Block.box(0, 8, 7, 16, 16, 9)));
@@ -34,11 +32,10 @@ public class ShopSignBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, true));
     }
 
-    @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, OPEN); }
-    @Override protected BlockState rotate(BlockState s, Rotation r) { return FacingBlock.rotate(s, r); }
-    @Override protected BlockState mirror(BlockState s, Mirror m) { return FacingBlock.mirror(s, m); }
-    @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).get2DDataValue()]; }
+    @Override public BlockState rotate(BlockState s, Rotation r) { return FacingBlock.rotate(s, r); }
+    @Override public BlockState mirror(BlockState s, Mirror m) { return FacingBlock.mirror(s, m); }
+    @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).get2DDataValue()]; }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
@@ -48,7 +45,7 @@ public class ShopSignBlock extends Block {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         RegisterBlockEntity r = RegisterBlockEntity.nearest(level, pos, RegisterBlockEntity.RANGE);
         if (r == null) {

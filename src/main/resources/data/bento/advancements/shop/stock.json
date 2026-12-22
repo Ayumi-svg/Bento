@@ -1,0 +1,55 @@
+{
+  "parent": "bento:shop/till",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrel"
+    },
+    "title": "Stock the shop",
+    "description": "Collect a display shelf, market crate and pastry case.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "display_shelf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:display_shelf",
+              "bento:sage_display_shelf",
+              "bento:wine_display_shelf"
+            ]
+          }
+        ]
+      }
+    },
+    "market_crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:market_crate",
+              "bento:sage_market_crate",
+              "bento:wine_market_crate"
+            ]
+          }
+        ]
+      }
+    },
+    "pastry_case": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:pastry_case",
+              "bento:sage_pastry_case",
+              "bento:wine_pastry_case"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

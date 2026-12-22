@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 /**
  * Draws a block's baked model from a block entity renderer (so it can squash
@@ -30,7 +30,7 @@ public final class ModelDraw {
     private static void quads(java.util.List<BakedQuad> qs, Level level, PoseStack pose, VertexConsumer vc, int light, int overlay) {
         for (BakedQuad q : qs) {
             float s = q.isShade() && level != null ? level.getShade(q.getDirection(), true) : 1f;
-            vc.putBulkData(pose.last(), q, s, s, s, 1f, light, overlay);
+            vc.putBulkData(pose.last(), q, s, s, s, light, overlay);
         }
     }
 

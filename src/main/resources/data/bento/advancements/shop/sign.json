@@ -1,0 +1,27 @@
+{
+  "parent": "bento:shop/till",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_sign"
+    },
+    "title": "Hang out your sign",
+    "description": "Get a shop sign.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "shop_sign": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:shop_sign",
+              "bento:sage_shop_sign",
+              "bento:wine_shop_sign"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

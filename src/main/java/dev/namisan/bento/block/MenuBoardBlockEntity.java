@@ -88,7 +88,7 @@ public class MenuBoardBlockEntity extends BlockEntity {
         var all=new ArrayList<>(view.entries());
         if(all.size()>=view.capacity() || sample.isEmpty() || !Pricing.isServable(sample)
             || !sample.isItemEnabled(level.enabledFeatures())
-            || all.stream().anyMatch(e->ItemStack.isSameItemSameComponents(e.item(),sample))) return false;
+            || all.stream().anyMatch(e->ItemStack.isSameItemSameTags(e.item(),sample))) return false;
         var one=sample.copyWithCount(1);
         all.add(new Entry(one,Pricing.mealPrice(one)));
         store(view,all);
@@ -140,12 +140,12 @@ public class MenuBoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.saveAdditional(tag, reg);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         ListTag l = new ListTag();
         for (Entry e : menu) {
             CompoundTag t = new CompoundTag();
-            t.put("Stack", e.item().save(reg));
+            t.put("Stack", e.item().save(new CompoundTag()));
             t.putInt("Price", e.price());
             l.add(t);
         }
@@ -155,8 +155,8 @@ public class MenuBoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.loadAdditional(tag, reg);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         revision=tag.getLong("Revision");
         menu.clear();
         // Old paired boards each cached the same stock. Split the saved list once.
@@ -165,7 +165,7 @@ public class MenuBoardBlockEntity extends BlockEntity {
             if(menu.size()==18) break;
             CompoundTag c = (CompoundTag) t;
             if (c.contains("Stack")) {
-                ItemStack.parse(reg,c.getCompound("Stack")).ifPresent(stack -> menu.add(new Entry(stack,c.getInt("Price"))));
+                java.util.Optional.of(ItemStack.of(c.getCompound("Stack"))).filter(s -> !s.isEmpty()).ifPresent(stack -> menu.add(new Entry(stack,c.getInt("Price"))));
                 continue;
             }
             ResourceLocation id = ResourceLocation.tryParse(c.getString("Item"));
@@ -176,9 +176,9 @@ public class MenuBoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider reg) {
+    public CompoundTag getUpdateTag() {
         CompoundTag t = new CompoundTag();
-        saveAdditional(t, reg);
+        saveAdditional(t);
         return t;
     }
 

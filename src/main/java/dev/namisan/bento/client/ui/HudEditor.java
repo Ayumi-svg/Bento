@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Uses the same client settings as NeoForge. Only write to disk on exit. */
+/** Uses the same client settings as MinecraftForge. Only write to disk on exit. */
 public final class HudEditor extends Screen {
     private final Screen parent;
     private boolean card,top,moving;
@@ -99,7 +99,7 @@ public final class HudEditor extends Screen {
         return true;
     }
     private static int percent(double offset,int space) {
-        return (int)Math.clamp(Math.round(100*(offset-HudBox.PAD)/Math.max(1,space-2*HudBox.PAD)),0,100);
+        return (int)net.minecraft.util.Mth.clamp(Math.round(100*(offset-HudBox.PAD)/Math.max(1,space-2*HudBox.PAD)),0,100);
     }
     @Override public boolean mouseDragged(double mx,double my,int key,double dx,double dy) {
         if(!moving) return super.mouseDragged(mx,my,key,dx,dy);

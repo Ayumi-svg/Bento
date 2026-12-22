@@ -18,8 +18,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.minecraftforge.fml.ModContainer;
 
 public final class WardrobeScreen extends Screen {
     private static final String[] GUESTS = {"Grower","Pie baker","Dockhand","Bookworm","Mountaineer","Florist","Forager","Silk trader","Food critic"};
@@ -66,8 +65,6 @@ public final class WardrobeScreen extends Screen {
         choices = new CozyButton[]{first, second, third};
         button(206,90,16,Component.literal("<"),Style.CREAM, () -> guest=(guest+8)%9);
         button(272,90,16,Component.literal(">"),Style.CREAM, () -> guest=(guest+1)%9);
-        if (mod != null) button(197,8,98,Component.literal("More settings"),Style.TAB,
-            () -> minecraft.setScreen(new ConfigurationScreen(mod,parent))).icon(new ItemStack(Items.COMPARATOR));
         button(13,188,42,Component.literal("HUD"),Style.STEEL,
             () -> minecraft.setScreen(new dev.namisan.bento.client.ui.HudEditor(this)));
         button(58,188,43,Component.literal("SFX"),Style.STEEL,
@@ -95,14 +92,14 @@ public final class WardrobeScreen extends Screen {
         pose.scale(31,31,-31);
         pose.mulPose(Axis.XP.rotationDegrees(9));
         pose.mulPose(Axis.YP.rotationDegrees(20));
-        layer(g,body,ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png"));
+        layer(g,body,new ResourceLocation("textures/entity/villager/villager.png"));
         layer(g,body,outfit);
         if (uniform!=null) layer(g,cap ? extras.cap : extras.bowtie,Wardrobe.staff(uniform).extras());
         pose.popPose();
         g.flush();
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
-        renderBackground(g,mx,my,pt);
+        renderBackground(g);
         g.pose().pushPose();
         Cozy.popIn(g,openedAt,x+152,y+109);
         Cozy.wood(g,x,y,304,218);

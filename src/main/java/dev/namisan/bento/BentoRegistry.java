@@ -22,20 +22,18 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Function;
 
 public final class BentoRegistry {
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Bento.MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Bento.MODID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Bento.MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Bento.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Bento.MODID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, Bento.MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Bento.MODID);
@@ -45,29 +43,29 @@ public final class BentoRegistry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0f, 3.0f).sound(SoundType.WOOD).noOcclusion();
     }
 
-    private static <B extends Block> DeferredBlock<B> block(String name, Function<BlockBehaviour.Properties, B> f) {
-        DeferredBlock<B> b = BLOCKS.register(name, () -> f.apply(wood()));
+    private static <B extends Block> RegistryObject<B> block(String name, Function<BlockBehaviour.Properties, B> f) {
+        RegistryObject<B> b = BLOCKS.register(name, () -> f.apply(wood()));
         ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
         return b;
     }
 
-    public static final DeferredBlock<RegisterBlock> REGISTER = BLOCKS.register("cash_register", () -> new RegisterBlock(wood()));
+    public static final RegistryObject<RegisterBlock> REGISTER = BLOCKS.register("cash_register", () -> new RegisterBlock(wood()));
     static { ITEMS.register("cash_register", () -> new dev.namisan.bento.block.RegisterItem(REGISTER.get(), new Item.Properties().stacksTo(1))); }
-    public static final DeferredBlock<ShelfBlock> SHELF = block("display_shelf", ShelfBlock::new);
-    public static final DeferredBlock<CounterBlock> COUNTER = block("serving_counter", CounterBlock::new);
-    public static final DeferredBlock<CrateBlock> CRATE = block("market_crate", CrateBlock::new);
-    public static final DeferredBlock<PastryCaseBlock> CASE = block("pastry_case", PastryCaseBlock::new);
-    public static final DeferredBlock<MenuBoardBlock> MENU_BOARD = block("menu_board", MenuBoardBlock::new);
-    public static final DeferredBlock<ShopSignBlock> SIGN = block("shop_sign", ShopSignBlock::new);
-    public static final DeferredBlock<TableBlock> TABLE = block("dining_table", TableBlock::new);
-    public static final DeferredBlock<ChairBlock> CHAIR = block("dining_chair", ChairBlock::new);
+    public static final RegistryObject<ShelfBlock> SHELF = block("display_shelf", ShelfBlock::new);
+    public static final RegistryObject<CounterBlock> COUNTER = block("serving_counter", CounterBlock::new);
+    public static final RegistryObject<CrateBlock> CRATE = block("market_crate", CrateBlock::new);
+    public static final RegistryObject<PastryCaseBlock> CASE = block("pastry_case", PastryCaseBlock::new);
+    public static final RegistryObject<MenuBoardBlock> MENU_BOARD = block("menu_board", MenuBoardBlock::new);
+    public static final RegistryObject<ShopSignBlock> SIGN = block("shop_sign", ShopSignBlock::new);
+    public static final RegistryObject<TableBlock> TABLE = block("dining_table", TableBlock::new);
+    public static final RegistryObject<ChairBlock> CHAIR = block("dining_chair", ChairBlock::new);
 
     @SuppressWarnings("DataFlowIssue")
     // Same gameplay and block entity types for each timber finish.
-    private record Finish(DeferredBlock<RegisterBlock> till, DeferredBlock<ShelfBlock> shelf,
-            DeferredBlock<CounterBlock> counter, DeferredBlock<CrateBlock> crate, DeferredBlock<PastryCaseBlock> pastry,
-            DeferredBlock<MenuBoardBlock> board, DeferredBlock<ShopSignBlock> sign,
-            DeferredBlock<TableBlock> table, DeferredBlock<ChairBlock> chair) {
+    private record Finish(RegistryObject<RegisterBlock> till, RegistryObject<ShelfBlock> shelf,
+            RegistryObject<CounterBlock> counter, RegistryObject<CrateBlock> crate, RegistryObject<PastryCaseBlock> pastry,
+            RegistryObject<MenuBoardBlock> board, RegistryObject<ShopSignBlock> sign,
+            RegistryObject<TableBlock> table, RegistryObject<ChairBlock> chair) {
         static Finish create(String prefix) {
             var till=BLOCKS.register(prefix+"cash_register",()->new RegisterBlock(wood()));
             ITEMS.register(prefix+"cash_register",()->new RegisterItem(till.get(),new Item.Properties().stacksTo(1)));
@@ -84,34 +82,34 @@ public final class BentoRegistry {
         }
     }
     private static final Finish SAGE=Finish.create("sage_"), WINE=Finish.create("wine_");
-    public static final net.neoforged.neoforge.registries.DeferredItem<Item> GUIDE_ICON =
+    public static final net.minecraftforge.registries.RegistryObject<Item> GUIDE_ICON =
             ITEMS.register("guidebook", () -> new GuidebookItem(new Item.Properties().stacksTo(1)));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RegisterBlockEntity>> REGISTER_BE =
+    public static final RegistryObject<BlockEntityType<RegisterBlockEntity>> REGISTER_BE =
             BLOCK_ENTITIES.register("cash_register", () -> BlockEntityType.Builder.of(RegisterBlockEntity::new, REGISTER.get(), SAGE.till.get(), WINE.till.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShelfBlockEntity>> SHELF_BE =
+    public static final RegistryObject<BlockEntityType<ShelfBlockEntity>> SHELF_BE =
             BLOCK_ENTITIES.register("display_shelf", () -> BlockEntityType.Builder.of(ShelfBlockEntity::new, SHELF.get(), CRATE.get(), CASE.get(), SAGE.shelf.get(), SAGE.crate.get(), SAGE.pastry.get(), WINE.shelf.get(), WINE.crate.get(), WINE.pastry.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MenuBoardBlockEntity>> MENU_BOARD_BE =
+    public static final RegistryObject<BlockEntityType<MenuBoardBlockEntity>> MENU_BOARD_BE =
             BLOCK_ENTITIES.register("menu_board", () -> BlockEntityType.Builder.of(MenuBoardBlockEntity::new, MENU_BOARD.get(), SAGE.board.get(), WINE.board.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CounterBlockEntity>> COUNTER_BE =
+    public static final RegistryObject<BlockEntityType<CounterBlockEntity>> COUNTER_BE =
             BLOCK_ENTITIES.register("serving_counter", () -> BlockEntityType.Builder.of(CounterBlockEntity::new, COUNTER.get(), SAGE.counter.get(), WINE.counter.get()).build(null));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<CustomerEntity>> CUSTOMER = ENTITIES.register("customer",
-            () -> EntityType.Builder.<CustomerEntity>of(CustomerEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("bento:customer"));
-    public static final DeferredHolder<EntityType<?>, EntityType<StaffEntity>> STAFF = ENTITIES.register("staff",
-            () -> EntityType.Builder.<StaffEntity>of(StaffEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("bento:staff"));
-    public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT = ENTITIES.register("seat",
+    public static final RegistryObject<EntityType<CustomerEntity>> CUSTOMER = ENTITIES.register("customer",
+            () -> EntityType.Builder.<CustomerEntity>of(CustomerEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(10).build("bento:customer"));
+    public static final RegistryObject<EntityType<StaffEntity>> STAFF = ENTITIES.register("staff",
+            () -> EntityType.Builder.<StaffEntity>of(StaffEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(10).build("bento:staff"));
+    public static final RegistryObject<EntityType<SeatEntity>> SEAT = ENTITIES.register("seat",
             () -> EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.25f, 0.05f).noSummon().clientTrackingRange(10).build("bento:seat"));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<ShelfMenu>> SHELF_MENU = MENUS.register("display_shelf",
-            () -> IMenuTypeExtension.create((id, inv, buf) -> new ShelfMenu(id, inv, buf.readBlockPos())));
-    public static final DeferredHolder<MenuType<?>, MenuType<CounterMenu>> COUNTER_MENU = MENUS.register("serving_counter",
-            () -> IMenuTypeExtension.create((id, inv, buf) -> new CounterMenu(id, inv, buf.readBlockPos())));
+    public static final RegistryObject<MenuType<ShelfMenu>> SHELF_MENU = MENUS.register("display_shelf",
+            () -> IForgeMenuType.create((id, inv, buf) -> new ShelfMenu(id, inv, buf.readBlockPos())));
+    public static final RegistryObject<MenuType<CounterMenu>> COUNTER_MENU = MENUS.register("serving_counter",
+            () -> IForgeMenuType.create((id, inv, buf) -> new CounterMenu(id, inv, buf.readBlockPos())));
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("bento", () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("bento", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.bento"))
             .icon(() -> new ItemStack(GUIDE_ICON.get()))
             .build());

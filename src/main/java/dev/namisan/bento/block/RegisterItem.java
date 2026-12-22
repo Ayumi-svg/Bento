@@ -1,13 +1,11 @@
 package dev.namisan.bento.block;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
@@ -17,13 +15,13 @@ public class RegisterItem extends BlockItem {
     public RegisterItem(Block block, Properties p) { super(block, p); }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+    public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level ctx, List<Component> lines, TooltipFlag flag) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
         if (data == null) {
             lines.add(Component.literal("A brand-new shop. Place it where your cashier stands.").withStyle(ChatFormatting.GRAY));
             return;
         }
-        CompoundTag t = data.copyTag();
+        CompoundTag t = data.copy();
         long life = t.getLong("Lifetime");
         int level = RegisterBlockEntity.levelFor(life);
         String owner = t.getString("OwnerName");

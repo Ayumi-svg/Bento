@@ -3,7 +3,6 @@ package dev.namisan.bento.client.ui;
 import dev.namisan.bento.Bento;
 import dev.namisan.bento.ClientConfig;
 import net.minecraft.Util;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -67,7 +66,7 @@ public final class WaiterHud {
             mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal("Waiter HUD " + (on ? "on" : "off")), true);
     }
 
-    public static void render(GuiGraphics g, DeltaTracker dt) {
+    public static void render(GuiGraphics g, float dt) {
         Minecraft mc = Minecraft.getInstance();
         if(world!=mc.level) {
             world=mc.level; data=null; pos=null; visible=false; ShiftCard.reset();

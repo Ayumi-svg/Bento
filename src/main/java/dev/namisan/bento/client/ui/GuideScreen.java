@@ -83,7 +83,7 @@ public final class GuideScreen extends Screen {
         g.renderItem(new ItemStack(item),left+3,top+3);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt){
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         g.pose().pushPose();
         Cozy.popIn(g,opened,x+150,y+110);
         Cozy.wood(g,x,y,300,220);

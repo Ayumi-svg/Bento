@@ -118,7 +118,7 @@ final class ShiftCard {
         pose.scale(32,32,-32);
         pose.mulPose(Axis.XP.rotationDegrees(7));
         pose.mulPose(Axis.YP.rotationDegrees(-24));
-        layer(g,body,ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png"));
+        layer(g,body,new ResourceLocation("textures/entity/villager/villager.png"));
         layer(g,body,cashier ? outfit.cashier() : outfit.waiter());
         layer(g,cashier ? extras.cap : extras.bowtie,outfit.extras());
         pose.popPose();

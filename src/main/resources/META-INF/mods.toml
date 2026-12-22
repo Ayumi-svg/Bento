@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="bento"
+version="1.12.2"
+displayName="Bento"
+authors="Pumpkyy"
+description='''Run a cozy shop and restaurant. Customers walk in, buy from your shelves, eat at your tables and pay in emeralds.'''
+[[dependencies.bento]]
+modId="forge"
+mandatory=true
+versionRange="[47.4,48)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.bento]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

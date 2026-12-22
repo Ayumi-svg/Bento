@@ -1,3 +1,7 @@
+# Bento 1.12.2 for Forge 1.20.1
+
+Ported shops, restaurant service, pricing, customer interactions, reports, guidebook and advancements. Updated networking, inventory tags and shop saves for Forge.
+
 # Development history
 
 ## 1.5.0

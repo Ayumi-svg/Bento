@@ -1,0 +1,17 @@
+{
+  "parent": "bento:shop/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": "First customer",
+    "description": "Serve your first customer.",
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

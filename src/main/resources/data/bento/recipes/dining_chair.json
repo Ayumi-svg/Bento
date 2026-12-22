@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "P  ",
+  "SSS",
+  "F F"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  },
+  "F": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "bento:dining_chair",
+  "count": 2
+ }
+}

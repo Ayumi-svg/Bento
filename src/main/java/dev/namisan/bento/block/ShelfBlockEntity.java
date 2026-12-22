@@ -43,7 +43,7 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
     @Override
     public void setItem(int i, ItemStack s) {
         ItemStack old = items.get(i);
-        boolean newKind = s.isEmpty() || old.isEmpty() || !ItemStack.isSameItemSameComponents(old, s);
+        boolean newKind = s.isEmpty() || old.isEmpty() || !ItemStack.isSameItemSameTags(old, s);
         super.setItem(i, s);
         if (newKind && !s.isEmpty()) autoPrice(i);
     }
@@ -86,7 +86,7 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
         for (int pass = 0; pass < 2 && !s.isEmpty(); pass++) {
             for (int i = 0; i < SLOTS && !s.isEmpty(); i++) {
                 ItemStack cur = items.get(i);
-                if (pass == 0 && !cur.isEmpty() && ItemStack.isSameItemSameComponents(cur, s)) {
+                if (pass == 0 && !cur.isEmpty() && ItemStack.isSameItemSameTags(cur, s)) {
                     int move = Math.min(s.getCount(), cur.getMaxStackSize() - cur.getCount());
                     cur.grow(move);
                     s.shrink(move);
@@ -106,7 +106,7 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
         if (!Pricing.sellable(s)) return s;
         for (int i = 0; i < SLOTS && !s.isEmpty(); i++) {
             ItemStack cur = items.get(i);
-            if (!cur.isEmpty() && ItemStack.isSameItemSameComponents(cur, s)) {
+            if (!cur.isEmpty() && ItemStack.isSameItemSameTags(cur, s)) {
                 int move = Math.min(s.getCount(), cur.getMaxStackSize() - cur.getCount());
                 cur.grow(move);
                 s.shrink(move);
@@ -136,16 +136,16 @@ public class ShelfBlockEntity extends ShopContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.saveAdditional(tag, reg);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if(linkedTill!=null) tag.putLong("BentoTill",linkedTill.asLong());
         tag.putIntArray("Price", price);
         tag.putIntArray("Bundle", bundle);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.loadAdditional(tag, reg);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         linkedTill=tag.contains("BentoTill")?BlockPos.of(tag.getLong("BentoTill")):null;
         int[] p = tag.getIntArray("Price"), b = tag.getIntArray("Bundle");
         for (int i = 0; i < SLOTS; i++) {

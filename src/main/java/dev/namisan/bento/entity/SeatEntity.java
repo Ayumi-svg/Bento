@@ -15,15 +15,15 @@ public class SeatEntity extends Entity {
         this.noPhysics = true;
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) {}
+    @Override protected void defineSynchedData() {}
     @Override protected void readAdditionalSaveData(CompoundTag tag) {}
     @Override protected void addAdditionalSaveData(CompoundTag tag) {}
     @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean isPickable() { return false; }
 
     @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dims, float scale) {
-        return Vec3.ZERO;
+    public double getPassengersRidingOffset() {
+        return 0;
     }
 
     @Override

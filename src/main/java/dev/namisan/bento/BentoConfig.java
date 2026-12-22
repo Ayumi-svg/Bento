@@ -1,21 +1,21 @@
 package dev.namisan.bento;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /** Economy settings (config/bento-common.toml). */
 public final class BentoConfig {
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.DoubleValue PRICE_MULTIPLIER;
-    public static final ModConfigSpec.DoubleValue FOOD_BOOST;
-    public static final ModConfigSpec.IntValue MAX_CUSTOMERS;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.DoubleValue PRICE_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue FOOD_BOOST;
+    public static final ForgeConfigSpec.IntValue MAX_CUSTOMERS;
     public enum Pace {
         FORGIVING(210), STANDARD(120), DEMANDING(75);
         public final int seconds;
         Pace(int seconds) { this.seconds=seconds; }
     }
-    public static final ModConfigSpec.EnumValue<Pace> DINING;
+    public static final ForgeConfigSpec.EnumValue<Pace> DINING;
     static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         PRICE_MULTIPLIER = b.comment("Scales every price and customer wallet. 3.0 = steak ~4, stew meal ~10, diamond ~12.",
                 "Raise it if your pack has expensive things to buy (houses...), lower it for a tighter economy.")
                 .defineInRange("priceMultiplier", 3.0, 0.1, 100.0);

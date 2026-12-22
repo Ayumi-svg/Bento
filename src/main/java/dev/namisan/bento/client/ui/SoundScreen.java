@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 public final class SoundScreen extends Screen {
     private final Screen parent;
@@ -17,7 +17,7 @@ public final class SoundScreen extends Screen {
         super(Component.literal("Bento sounds"));
         this.parent=parent;
     }
-    private void slider(int top,boolean star,ModConfigSpec.DoubleValue setting) {
+    private void slider(int top,boolean star,ForgeConfigSpec.DoubleValue setting) {
         addRenderableWidget(new AbstractSliderButton(x+17,y+top,216,15,Component.empty(),setting.get()/2) {
             { updateMessage(); }
             @Override protected void updateMessage() {
@@ -57,7 +57,7 @@ public final class SoundScreen extends Screen {
         addRenderableWidget(new CozyButton(x+168,y+143,71,19,Component.literal("Done"),CozyButton.Style.GREEN,this::onClose));
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         Cozy.wood(g,x,y,250,172);
         g.renderItem(new ItemStack(Items.NOTE_BLOCK),x+11,y+7);
         Cozy.title(g,font,"Bento sounds",x+32,y+11);

@@ -1,6 +1,5 @@
 package dev.namisan.bento.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,7 +16,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Dining table that joins with its neighbours: shared top, painted borders only on open edges, legs only on outer corners. */
 public class TableBlock extends Block {
-    public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
             SOUTH = BlockStateProperties.SOUTH, WEST = BlockStateProperties.WEST;
     private static final VoxelShape TOP = Block.box(0, 12, 0, 16, 15, 16);
@@ -41,7 +39,6 @@ public class TableBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false));
     }
 
-    @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(NORTH, EAST, SOUTH, WEST); }
 
     private static BooleanProperty prop(Direction d) {
@@ -57,13 +54,13 @@ public class TableBlock extends Block {
     public BlockState getStateForPlacement(BlockPlaceContext ctx) { return connect(defaultBlockState(), ctx.getLevel(), ctx.getClickedPos()); }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         if (d.getAxis().isHorizontal()) return s.setValue(prop(d), n.getBlock() instanceof TableBlock);
         return s;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         int m = (s.getValue(NORTH) ? 1 : 0) | (s.getValue(EAST) ? 2 : 0) | (s.getValue(SOUTH) ? 4 : 0) | (s.getValue(WEST) ? 8 : 0);
         return SHAPES[m];
     }

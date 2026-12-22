@@ -138,16 +138,16 @@ public final class ReportScreen extends Screen {
             Cozy.center(g,font,"Rating not recorded",x+150,y+19,Cozy.CREAM_LO);
             return;
         }
-        int count=Math.clamp(t.getInt("Stars"),0,5);
+        int count=net.minecraft.util.Mth.clamp(t.getInt("Stars"),0,5);
         long elapsed=Util.getMillis()-start;
-        int earned=elapsed<FIRST_STAR_MS?0:Math.clamp((elapsed-FIRST_STAR_MS)/STAR_GAP_MS+1,0,count);
+        int earned=elapsed<FIRST_STAR_MS?0:(int)Math.min(count,(elapsed-FIRST_STAR_MS)/STAR_GAP_MS+1);
         if(earned>played) { UiPops.star(earned-1); played=earned; }
         // Paint the bouncing star last so its tips pass in front of its neighbours.
         for(int i=0;i<5;i++) if(i!=earned-1) drawStar(g,i,i<earned,elapsed);
         if(earned>0) drawStar(g,earned-1,true,elapsed);
     }
     private void drawStar(GuiGraphics g,int i,boolean lit,long elapsed) {
-        float age=Math.clamp((elapsed-FIRST_STAR_MS-STAR_GAP_MS*i)/460f,0f,1f);
+        float age=net.minecraft.util.Mth.clamp((elapsed-FIRST_STAR_MS-STAR_GAP_MS*i)/460f,0f,1f);
         float wave=lit?(float)(Math.sin(age*3*Math.PI)*(1-age)*(1-age)):0;
         float scale=SIZE[i]*(lit?1+.48f*wave:.86f)/128;
         g.pose().pushPose();
@@ -196,7 +196,7 @@ public final class ReportScreen extends Screen {
         return font.width(s)<=w?s:font.plainSubstrByWidth(s,w-font.width("..."))+"...";
     }
     private void metric(GuiGraphics g,int left,Item icon,String label,String value,int color,int delay) {
-        float t=Math.clamp((Util.getMillis()-start-delay)/320f,0f,1f);
+        float t=Math.min(1f,Math.max(0f,(Util.getMillis()-start-delay)/320f));
         int top=y+37+Math.round((1-Cozy.easeOutBack(t))*4);
         Cozy.card(g,left,top,90,40);
         g.renderItem(new ItemStack(icon),left+5,top+5);
@@ -208,7 +208,7 @@ public final class ReportScreen extends Screen {
         Cozy.text(g,font,value,x+139-font.width(value),y+dy,Cozy.TEXT);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         var t=pages.getCompound(index);
         boolean live=t.getBoolean("Live"),partial=t.getBoolean("Partial");
         int guests=t.getInt("Guests"),gross=t.getInt("Gross");
@@ -225,7 +225,7 @@ public final class ReportScreen extends Screen {
         boolean showing=service && t.contains("Service");
         ItemStack hovered=ItemStack.EMPTY;
         if(showing) {
-            ServiceView.draw(g,font,x,y,t,Math.clamp((Util.getMillis()-sweep)/600f,0f,1f),mx,my);
+            ServiceView.draw(g,font,x,y,t,Math.min(1f,Math.max(0f,(Util.getMillis()-sweep)/600f)),mx,my);
         } else {
             metric(g,x+10,Items.EMERALD,"Earnings",""+gross,Cozy.TEAL,0);
             metric(g,x+105,Items.BREAD,"Served",""+guests,Cozy.TEXT,55);

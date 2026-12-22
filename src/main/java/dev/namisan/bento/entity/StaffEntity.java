@@ -47,10 +47,10 @@ public class StaffEntity extends BentoNpc {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder b) {
-        super.defineSynchedData(b);
-        b.define(ROLE, 0);
-        b.define(ON_BREAK, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(ROLE, 0);
+        entityData.define(ON_BREAK, false);
     }
 
     public Role role() { return Role.values()[Math.floorMod(entityData.get(ROLE), 2)]; }
@@ -318,7 +318,7 @@ public class StaffEntity extends BentoNpc {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        shop = NbtUtils.readBlockPos(tag, "Shop").orElse(null);
+        shop = tag.contains("Shop",10)?NbtUtils.readBlockPos(tag.getCompound("Shop")):null;
         setRole(Role.values()[Math.min(tag.getInt("Role"), 1)]);
         if (tag.hasUUID("ShopId")) shopId = tag.getUUID("ShopId");
         setOnBreak(tag.getBoolean("OnBreak"));

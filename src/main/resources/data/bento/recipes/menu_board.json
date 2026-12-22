@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "SKS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "K": {
+   "item": "minecraft:black_dye"
+  }
+ },
+ "result": {
+  "item": "bento:menu_board",
+  "count": 1
+ }
+}

@@ -1,6 +1,5 @@
 package dev.namisan.bento.shop;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.ItemTags;
@@ -11,9 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 
 import java.util.*;
 
@@ -25,6 +23,13 @@ import java.util.*;
  * ingredients earn a bonus. Values are in emeralds per single item.
  */
 public final class Valuation {
+    static boolean foodTag(ItemStack stack, String path) {
+        for (String namespace : new String[]{"forge","c"}) {
+            if(stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                    new net.minecraft.resources.ResourceLocation(namespace,path)))) return true;
+        }
+        return false;
+    }
     /** Computed on the server, synced to clients. */
     public static volatile Map<Item, Double> VALUES = Map.of();
 
@@ -39,16 +44,16 @@ public final class Valuation {
         dev.namisan.bento.BentoConfig.synced = -1; dev.namisan.bento.BentoConfig.syncedFood = -1;
         Map<Item, Double> v = new HashMap<>();
         Set<Item> fixed = new HashSet<>();
-        List<RecipeHolder<?>> recipes = new ArrayList<>(server.getRecipeManager().getRecipes());
+        List<Recipe<?>> recipes = new ArrayList<>(server.getRecipeManager().getRecipes());
         Map<Item, Integer> bestDistinct = new HashMap<>();
         Set<Item> guessed = new HashSet<>();
         var access = server.registryAccess();
         // things that can be made: raw-food tags don't count as "raw" for these (golden apples etc.)
         Set<Item> craftable = new HashSet<>();
-        for (RecipeHolder<?> h : recipes) {
+        for (Recipe<?> h : recipes) {
             try {
-                ItemStack o = h.value().getResultItem(access);
-                if (o != null && !o.isEmpty() && !h.value().getIngredients().isEmpty()) craftable.add(o.getItem());
+                ItemStack o = h.getResultItem(access);
+                if (o != null && !o.isEmpty() && !h.getIngredients().isEmpty()) craftable.add(o.getItem());
             } catch (Exception ignored) {}
         }
         for (Item item : BuiltInRegistries.ITEM) {
@@ -59,9 +64,9 @@ public final class Valuation {
         // smithing recipes hide their ingredients: find which items fit each slot (once)
         List<ItemStack> allStacks = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) if (item != Items.AIR) allStacks.add(new ItemStack(item));
-        Map<RecipeHolder<?>, List<List<Item>>> smithSlots = new HashMap<>();
-        for (RecipeHolder<?> h : recipes) {
-            if (!(h.value() instanceof net.minecraft.world.item.crafting.SmithingRecipe sr)) continue;
+        Map<Recipe<?>, List<List<Item>>> smithSlots = new HashMap<>();
+        for (Recipe<?> h : recipes) {
+            if (!(h instanceof net.minecraft.world.item.crafting.SmithingRecipe sr)) continue;
             List<Item> t = new ArrayList<>(), b = new ArrayList<>(), a = new ArrayList<>();
             for (ItemStack st : allStacks) {
                 try {
@@ -76,8 +81,8 @@ public final class Valuation {
         Runnable passes = () -> {
             for (int pass = 0; pass < 14; pass++) {
                 boolean changed = false;
-                for (RecipeHolder<?> h : recipes) {
-                    Recipe<?> r = h.value();
+                for (Recipe<?> h : recipes) {
+                    Recipe<?> r = h;
                     ItemStack out;
                     try { out = r.getResultItem(access); } catch (Exception e) { continue; }
                     if (out == null || out.isEmpty() || fixed.contains(out.getItem())) continue;
@@ -158,8 +163,8 @@ public final class Valuation {
         for (var e : v.entrySet()) {
             ItemStack s = new ItemStack(e.getKey());
             double val = e.getValue();
-            FoodProperties f = s.get(DataComponents.FOOD);
-            if (s.is(Tags.Items.FOODS_EDIBLE_WHEN_PLACED) || (f == null && category(s) == Category.SWEETS)) {
+            FoodProperties f = s.getFoodProperties(null);
+            if (Valuation.foodTag(s,"foods/edible_when_placed") || (f == null && category(s) == Category.SWEETS)) {
                 val *= 1.6; // a whole cake / feast serves many
             } else if (f != null) {
                 val = Math.max(val, fillingValue(f));
@@ -175,15 +180,15 @@ public final class Valuation {
         return out;
     }
 
-    private static boolean isCookingType(RecipeHolder<?> h) {
-        String t = BuiltInRegistries.RECIPE_TYPE.getKey(h.value().getType()) + "";
+    private static boolean isCookingType(Recipe<?> h) {
+        String t = BuiltInRegistries.RECIPE_TYPE.getKey(h.getType()) + "";
         return t.contains("cook") || t.contains("smok") || t.contains("bak") || t.contains("fry") || t.contains("roast")
                 || t.contains("boil") || t.contains("grill") || t.contains("oven") || t.contains("campfire") || t.contains("ferment");
     }
 
     /** Filling value of food: steak ~1, bread ~0.55, apple ~0.3. */
     public static double fillingValue(FoodProperties f) {
-        return Math.max(0.06, (f.nutrition() + f.saturation()) / 20.0);
+        return Math.max(0.06, (f.getNutrition() + (2*f.getNutrition()*f.getSaturationModifier())) / 20.0);
     }
 
     /** Base values for raw materials (things you gather rather than make). Returns -1 if not raw. */
@@ -237,21 +242,21 @@ public final class Valuation {
         if (s.is(Tags.Items.CROPS)) return 0.06;
         if (s.is(Tags.Items.EGGS)) return 0.1;
         if (s.is(Tags.Items.MUSHROOMS)) return 0.08;
-        if (s.is(Tags.Items.LEATHERS)) return 0.25;
-        if (s.is(Tags.Items.STRINGS)) return 0.05;
+        if (s.is(Tags.Items.LEATHER)) return 0.25;
+        if (s.is(Tags.Items.STRING)) return 0.05;
         if (s.is(Tags.Items.FEATHERS)) return 0.05;
         if (s.is(Tags.Items.BONES)) return 0.05;
-        if (s.is(Tags.Items.SLIME_BALLS)) return 0.2;
-        if (s.is(Tags.Items.GUNPOWDERS)) return 0.2;
-        if (s.is(Tags.Items.COBBLESTONES)) return 0.01;
-        if (s.is(Tags.Items.STONES)) return 0.015;
-        if (s.is(Tags.Items.SANDS) || s.is(Tags.Items.GRAVELS)) return 0.01;
+        if (s.is(Tags.Items.SLIMEBALLS)) return 0.2;
+        if (s.is(Tags.Items.GUNPOWDER)) return 0.2;
+        if (s.is(Tags.Items.COBBLESTONE)) return 0.01;
+        if (s.is(Tags.Items.STONE)) return 0.015;
+        if (s.is(Tags.Items.SAND) || s.is(Tags.Items.GRAVEL)) return 0.01;
         if (i == Items.DIRT || i == Items.GRASS_BLOCK || i == Items.COARSE_DIRT || i == Items.NETHERRACK) return 0.005;
         if (s.is(ItemTags.WOOL)) return 0.1;
         // raw food straight from animals, fish or plants
-        FoodProperties f = s.get(DataComponents.FOOD);
-        if (f != null && !craftable && !s.is(Tags.Items.FOODS_GOLDEN) && (s.is(Tags.Items.FOODS_RAW_MEAT) || s.is(Tags.Items.FOODS_RAW_FISH) || s.is(Tags.Items.FOODS_BERRY)
-                || s.is(Tags.Items.FOODS_FRUIT) || s.is(Tags.Items.FOODS_VEGETABLE)))
+        FoodProperties f = s.getFoodProperties(null);
+        if (f != null && !craftable && !Valuation.foodTag(s,"foods/golden") && (Valuation.foodTag(s,"foods/raw_meat") || Valuation.foodTag(s,"foods/raw_fish") || Valuation.foodTag(s,"foods/berry")
+                || Valuation.foodTag(s,"foods/fruit") || Valuation.foodTag(s,"foods/vegetable")))
             return fillingValue(f);
         return -1;
     }
@@ -262,7 +267,7 @@ public final class Valuation {
     }
 
     static double rawFallback(ItemStack s) {
-        FoodProperties f = s.get(DataComponents.FOOD);
+        FoodProperties f = s.getFoodProperties(null);
         if (f != null) return fillingValue(f);
         if (s.isDamageableItem()) return Math.max(0.5, s.getMaxDamage() / 80.0);
         if (s.getItem() == Items.MILK_BUCKET || s.getItem() == Items.WATER_BUCKET) return 1.3;
@@ -286,21 +291,21 @@ public final class Valuation {
 
     public static Category category(ItemStack s) {
         String pid = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        boolean placedFood = s.is(Tags.Items.FOODS_EDIBLE_WHEN_PLACED) || pid.contains("cake") || pid.endsWith("_pie") || pid.contains("feast");
-        if (s.get(DataComponents.FOOD) == null && placedFood) return Category.SWEETS;
-        if (s.get(DataComponents.FOOD) != null) {
+        boolean placedFood = Valuation.foodTag(s,"foods/edible_when_placed") || pid.contains("cake") || pid.endsWith("_pie") || pid.contains("feast");
+        if (s.getFoodProperties(null) == null && placedFood) return Category.SWEETS;
+        if (s.getFoodProperties(null) != null) {
             String id = pid;
-            if (s.is(Tags.Items.FOODS_RAW_MEAT) || s.is(Tags.Items.FOODS_COOKED_MEAT)
+            if (Valuation.foodTag(s,"foods/raw_meat") || Valuation.foodTag(s,"foods/cooked_meat")
                     || id.contains("beef") || id.contains("pork") || id.contains("chicken") || id.contains("mutton")
                     || id.contains("bacon") || id.contains("steak") || id.contains("ham") || id.contains("sausage") || id.contains("rabbit")) return Category.MEAT;
-            if (s.is(Tags.Items.FOODS_RAW_FISH) || s.is(Tags.Items.FOODS_COOKED_FISH) || id.contains("cod") || id.contains("salmon")
+            if (Valuation.foodTag(s,"foods/raw_fish") || Valuation.foodTag(s,"foods/cooked_fish") || id.contains("cod") || id.contains("salmon")
                     || id.contains("fish") || id.contains("shrimp") || id.contains("squid") || id.contains("crab")) return Category.FISH;
-            if (s.is(Tags.Items.FOODS_SOUP) || id.contains("stew") || id.contains("soup") || id.contains("broth")) return Category.SOUP;
-            if (s.is(Tags.Items.FOODS_COOKIE) || s.is(Tags.Items.FOODS_CANDY) || s.is(Tags.Items.FOODS_PIE)
+            if (Valuation.foodTag(s,"foods/soup") || id.contains("stew") || id.contains("soup") || id.contains("broth")) return Category.SOUP;
+            if (Valuation.foodTag(s,"foods/cookie") || Valuation.foodTag(s,"foods/candy") || Valuation.foodTag(s,"foods/pie")
                     || id.contains("cake") || id.contains("pie") || id.contains("cookie") || id.contains("sweet") || id.contains("honey")
                     || id.contains("chocolate") || id.contains("tart") || id.contains("pudding") || id.contains("ice_cream")) return Category.SWEETS;
-            if (s.is(Tags.Items.FOODS_BREAD) || id.contains("bread") || id.contains("bun") || id.contains("toast")) return Category.BREAD;
-            if (s.is(Tags.Items.FOODS_FRUIT) || s.is(Tags.Items.FOODS_VEGETABLE) || s.is(Tags.Items.FOODS_BERRY)
+            if (Valuation.foodTag(s,"foods/bread") || id.contains("bread") || id.contains("bun") || id.contains("toast")) return Category.BREAD;
+            if (Valuation.foodTag(s,"foods/fruit") || Valuation.foodTag(s,"foods/vegetable") || Valuation.foodTag(s,"foods/berry")
                     || id.contains("apple") || id.contains("carrot") || id.contains("potato") || id.contains("melon") || id.contains("berr")) return Category.PRODUCE;
             return Category.MEALS;
         }

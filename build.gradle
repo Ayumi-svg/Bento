@@ -1,13 +1,13 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.150'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.150'
 }
 version = '1.12.2'
 group = 'dev.namisan.bento'
-base { archivesName = 'bento-neoforge-1.21.1' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-neoForge {
-    version = '21.1.268'
+base { archivesName = 'bento-forge-1.20.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+legacyForge {
+    version = '1.20.1-47.4.10'
     runs {
         client {
             client()
@@ -16,11 +16,11 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'bento'
+            systemProperty 'forge.enabledGameTestNamespaces', 'bento'
         }
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'bento'
+            systemProperty 'forge.enabledGameTestNamespaces', 'bento'
         }
     }
     mods { bento { sourceSet(sourceSets.main) } }
@@ -31,6 +31,6 @@ tasks.named('jar') {
     from('LICENSE')
     exclude 'dev/namisan/bento/client/DevShots*.class'
     exclude 'dev/namisan/bento/test/**'
-    exclude 'data/bento/structure/floor.nbt'
-    exclude 'data/bento/structure/outdoor.nbt'
+    exclude 'data/bento/structures/floor.nbt'
+    exclude 'data/bento/structures/outdoor.nbt'
 }

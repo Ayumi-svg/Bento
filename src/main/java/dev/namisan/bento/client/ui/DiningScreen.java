@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
-import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.*;
 import java.util.List;
 
@@ -62,7 +61,7 @@ public final class DiningScreen extends Screen {
     }
 
     private void send(int action,String arg) {
-        PacketDistributor.sendToServer(new BentoNet.ShopAction(pos,action,arg));
+        dev.namisan.bento.net.BentoNet.CHANNEL.sendToServer(new BentoNet.ShopAction(pos,action,arg));
     }
 
     private CozyButton button(int dx,int dy,int w,String label,CozyButton.Style style,Runnable action) {
@@ -100,7 +99,7 @@ public final class DiningScreen extends Screen {
     }
 
     private boolean listed(List<MenuBoardBlockEntity.Entry> entries,ItemStack s) {
-        return entries.stream().anyMatch(e->ItemStack.isSameItemSameComponents(e.item(),s));
+        return entries.stream().anyMatch(e->ItemStack.isSameItemSameTags(e.item(),s));
     }
 
     @Override public boolean mouseClicked(double mx,double my,int button) {
@@ -138,7 +137,7 @@ public final class DiningScreen extends Screen {
         var view=b.spread();
         var entries=view.entries();
         int size=entries.size(),cap=view.capacity();
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         g.pose().pushPose();
         Cozy.popIn(g,opened,x+W/2,y+H/2);
         Cozy.wood(g,x,y,W,H);

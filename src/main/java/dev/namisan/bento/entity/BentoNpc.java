@@ -18,7 +18,7 @@ import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -49,20 +49,20 @@ public abstract class BentoNpc extends PathfinderMob {
             nav.setCanPassDoors(true);
             nav.setCanFloat(true);
         }
-        setPathfindingMalus(PathType.WATER, 8.0f);
-        setPathfindingMalus(PathType.DANGER_FIRE, 16.0f);
-        setPathfindingMalus(PathType.DAMAGE_FIRE, -1.0f);
-        setPathfindingMalus(PathType.DANGER_OTHER, 8.0f);
-        setPathfindingMalus(PathType.DAMAGE_OTHER, -1.0f);
-        setPathfindingMalus(PathType.POWDER_SNOW, -1.0f);
+        setPathfindingMalus(BlockPathTypes.WATER, 8.0f);
+        setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16.0f);
+        setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1.0f);
+        setPathfindingMalus(BlockPathTypes.DANGER_OTHER, 8.0f);
+        setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, -1.0f);
+        setPathfindingMalus(BlockPathTypes.POWDER_SNOW, -1.0f);
         setPersistenceRequired();
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder b) {
-        super.defineSynchedData(b);
-        b.define(LOOK, 0);
-        b.define(BIOME, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(LOOK, 0);
+        entityData.define(BIOME, 0);
     }
 
     @Override
@@ -93,7 +93,7 @@ public abstract class BentoNpc extends PathfinderMob {
     // ---- safety ---------------------------------------------------------
     @Override public boolean isInvulnerableTo(DamageSource src) { return !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
     @Override public boolean removeWhenFarAway(double d) { return false; }
-    @Override public boolean canBeLeashed() { return false; }
+    @Override public boolean canBeLeashed(net.minecraft.world.entity.player.Player player) { return false; }
     @Override protected boolean shouldDespawnInPeaceful() { return false; }
     @Override public boolean causeFallDamage(float d, float m, DamageSource s) { return false; }
 

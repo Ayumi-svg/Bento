@@ -1,6 +1,5 @@
 package dev.namisan.bento.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,7 +14,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A chair faces the way a diner sits. Place it facing a table. */
 public class ChairBlock extends Block {
-    public static final MapCodec<ChairBlock> CODEC = simpleCodec(ChairBlock::new);
     public static final DirectionProperty FACING = FacingBlock.FACING;
     private static final VoxelShape[] SHAPES = FacingBlock.all(Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(2, 9, 12, 14, 17, 14)));
 
@@ -24,7 +22,6 @@ public class ChairBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { FacingBlock.define(b); }
 
     /** Faces away from the player, so placing it while looking at a table points it at the table. */
@@ -36,9 +33,9 @@ public class ChairBlock extends Block {
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection());
     }
 
-    @Override protected BlockState rotate(BlockState s, Rotation r) { return FacingBlock.rotate(s, r); }
-    @Override protected BlockState mirror(BlockState s, Mirror m) { return FacingBlock.mirror(s, m); }
-    @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).get2DDataValue()]; }
+    @Override public BlockState rotate(BlockState s, Rotation r) { return FacingBlock.rotate(s, r); }
+    @Override public BlockState mirror(BlockState s, Mirror m) { return FacingBlock.mirror(s, m); }
+    @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).get2DDataValue()]; }
 
     public static boolean byTable(BlockGetter level, BlockPos pos) {
         for (Direction d : Direction.Plane.HORIZONTAL)

@@ -22,7 +22,7 @@ public enum Milestone {
         this.id=id; this.title=title; this.icon=icon; this.key=key; this.goal=goal; this.unit=unit;
     }
 
-    public long progress(CompoundTag data) { return Math.clamp(data.getLong(key),0L,(long)goal); }
+    public long progress(CompoundTag data) { return Math.min(goal,Math.max(0L,data.getLong(key))); }
 
     public static void check(ServerLevel level,RegisterBlockEntity shop) {
         var server=level.getServer();
@@ -36,7 +36,7 @@ public enum Milestone {
                     case STARS -> shop.bestStars;
                 };
                 if(count<m.goal) continue;
-                var a=server.getAdvancements().get(Bento.id("shop/"+m.id));
+                var a=server.getAdvancements().getAdvancement(Bento.id("shop/"+m.id));
                 if(a!=null && !player.getAdvancements().getOrStartProgress(a).isDone())
                     player.getAdvancements().award(a,"done");
             }

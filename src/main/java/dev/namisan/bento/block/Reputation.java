@@ -19,7 +19,7 @@ public final class Reputation {
     private boolean crown, partial;
 
     public int stars(int score) {
-        return score>=100 || (crown && score>=95) ? 5 : 1+Math.clamp(score,0,99)/25;
+        return score>=100 || (crown && score>=95) ? 5 : 1+net.minecraft.util.Mth.clamp(score,0,99)/25;
     }
 
     public void mood(int feel) {
@@ -69,7 +69,7 @@ public final class Reputation {
 
     public void load(CompoundTag root) {
         CompoundTag t=root.getCompound("Service");
-        credit=Math.clamp(t.getInt("Credit"),0,3);
+        credit=net.minecraft.util.Mth.clamp(t.getInt("Credit"),0,3);
         crown=t.getBoolean("Crown");
         partial=t.getBoolean("Partial") || !root.contains("Service");
         happy=t.getInt("Happy");

@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +46,7 @@ public class ShopScreen extends Screen {
     }
 
     private void send(int action, String arg) {
-        PacketDistributor.sendToServer(new BentoNet.ShopAction(pos, action, arg));
+        dev.namisan.bento.net.BentoNet.CHANNEL.sendToServer(new BentoNet.ShopAction(pos, action, arg));
     }
 
     @Override
@@ -158,7 +157,7 @@ public class ShopScreen extends Screen {
         long now=Util.getMillis();
         if(over!=badgeHover) { badgeHover=over; badgeSince=now; }
         UiPops.hover(x0+155,y0+8,over);
-        float t=Math.clamp((now-badgeSince)/220f,0f,1f);
+        float t=net.minecraft.util.Mth.clamp((now-badgeSince)/220f,0f,1f);
         float lift=over?Cozy.easeOutBack(t):1-t;
         g.pose().pushPose();
         g.pose().translate(x0+190,y0+18-lift,0);
@@ -169,7 +168,7 @@ public class ShopScreen extends Screen {
         Cozy.round(g,-33,-8,19,15,Cozy.CREAM_HI);
         Cozy.center(g,font,""+data.getInt("Score"),-23,-4,Cozy.TEXT);
         for(int i=0;i<5;i++) {
-            float wave=over?Math.clamp((now-badgeSince-i*55)/200f,0f,1f):0;
+            float wave=over?net.minecraft.util.Mth.clamp((now-badgeSince-i*55)/200f,0f,1f):0;
             Cozy.star(g,-11+i*9,-4-Math.round(3*(float)Math.sin(wave*Math.PI)),i<data.getInt("Stars"));
         }
         g.pose().popPose();
@@ -193,7 +192,7 @@ public class ShopScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         g.pose().pushPose();
         Cozy.popIn(g, openedAt, x0 + W / 2, y0 + H / 2);
         Cozy.wood(g, x0, y0, W, H);
@@ -230,7 +229,7 @@ public class ShopScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {}
+    public void renderBackground(GuiGraphics g) {}
 
     private void overview(GuiGraphics g) {
         int cx = x0 + 10, cy = y0 + 58;

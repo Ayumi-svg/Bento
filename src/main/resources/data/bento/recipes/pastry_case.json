@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "G G",
+  "PBP"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_panes"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "B": {
+   "item": "minecraft:barrel"
+  }
+ },
+ "result": {
+  "item": "bento:pastry_case",
+  "count": 1
+ }
+}

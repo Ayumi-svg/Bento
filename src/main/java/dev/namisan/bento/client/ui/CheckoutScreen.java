@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -107,7 +106,7 @@ public class CheckoutScreen extends Screen {
     }
 
     private void finish(String arg) {
-        PacketDistributor.sendToServer(new BentoNet.ShopAction(pos, RegisterBlockEntity.A_RING_UP, arg));
+        dev.namisan.bento.net.BentoNet.CHANNEL.sendToServer(new BentoNet.ShopAction(pos, RegisterBlockEntity.A_RING_UP, arg));
         onClose();
     }
 
@@ -171,11 +170,11 @@ public class CheckoutScreen extends Screen {
         return new int[]{rx + 4, ry + 4 + i * 18, rw - 8, 18};
     }
 
-    @Override public void renderBackground(GuiGraphics g, int mx, int my, float pt) {}
+    @Override public void renderBackground(GuiGraphics g) {}
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderTransparentBackground(g);
+        super.renderBackground(g);
         g.pose().pushPose();
         Cozy.popIn(g, openedAt, x0 + W / 2, y0 + H / 2);
         Cozy.wood(g, x0, y0, W, H);

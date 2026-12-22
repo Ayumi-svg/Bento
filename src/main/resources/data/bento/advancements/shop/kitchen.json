@@ -1,0 +1,41 @@
+{
+  "parent": "bento:shop/seat",
+  "display": {
+    "icon": {
+      "item": "minecraft:mushroom_stew"
+    },
+    "title": "Order up!",
+    "description": "Get a menu board and serving counter.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "menu_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:menu_board",
+              "bento:sage_menu_board",
+              "bento:wine_menu_board"
+            ]
+          }
+        ]
+      }
+    },
+    "serving_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bento:serving_counter",
+              "bento:sage_serving_counter",
+              "bento:wine_serving_counter"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -22,14 +22,14 @@ public class CounterBlockEntity extends ShopContainerBlockEntity {
     @Override public boolean canPlaceItem(int i, ItemStack s) { return Pricing.isServable(s); }
 
     public boolean has(ItemStack like) {
-        for (ItemStack s : items) if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, like)) return true;
+        for (ItemStack s : items) if (!s.isEmpty() && ItemStack.isSameItemSameTags(s, like)) return true;
         return false;
     }
 
     public ItemStack takeOne(ItemStack like) {
         for (int i = 0; i < items.size(); i++) {
             ItemStack s = items.get(i);
-            if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, like)) { bounce(); return removeItem(i, 1); }
+            if (!s.isEmpty() && ItemStack.isSameItemSameTags(s, like)) { bounce(); return removeItem(i, 1); }
         }
         return ItemStack.EMPTY;
     }
@@ -39,7 +39,7 @@ public class CounterBlockEntity extends ShopContainerBlockEntity {
         for (int i = 0; i < items.size() && !s.isEmpty(); i++) {
             ItemStack cur = items.get(i);
             if (cur.isEmpty()) { items.set(i, s.copy()); s = ItemStack.EMPTY; }
-            else if (ItemStack.isSameItemSameComponents(cur, s)) {
+            else if (ItemStack.isSameItemSameTags(cur, s)) {
                 int move = Math.min(s.getCount(), cur.getMaxStackSize() - cur.getCount());
                 cur.grow(move); s.shrink(move);
             }
