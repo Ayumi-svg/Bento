@@ -103,18 +103,19 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
         pose.translate(0,s.getBbHeight()+height+0.03*Math.sin(age*0.14),0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         float scale = Math.min(0.021f,2.35f/(2*r))*pop;
-        pose.scale(scale,-scale,scale);
+        // Forge 1.20.1 uses the vanilla name-tag orientation.
+        pose.scale(-scale,-scale,scale);
         var m = pose.last().pose();
         var v = buf.getBuffer(RenderType.textBackground());
         for (int i=0;i<2;i++) {
             int c = i==0 ? 0xFF502F24 : 0xFFFFF3D9;
-            float z = i*0.12f;
+            float z = -i*0.12f;
             box(v,m,-r+i,-6-extra,r-i,6,z,c);
             box(v,m,-r+2,-8+i-extra,r-2,-6-extra,z,c);
             box(v,m,-r+2,6,r-2,8-i,z,c);
             for (int j=0;j<4-i;j++) box(v,m,-4+j+i,8-i+j,4-j-i,9-i+j,z,c);
         }
-        pose.translate(0,0,0.5);
+        pose.translate(0,0,-0.5);
         if (!top.isEmpty()) getFont().drawInBatch(top,-getFont().width(top)/2f,-14,0xFF502F24,false,
             pose.last().pose(),buf,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,0xF000F0);
         getFont().drawInBatch(line,-getFont().width(line)/2f,-4,0xFF502F24,false,pose.last().pose(),buf,
@@ -151,10 +152,10 @@ public class NpcRenderer<T extends BentoNpc> extends MobRenderer<T, NpcModel<T>>
         var vc = buf.getBuffer(RenderType.text(EMOTES));
         float u0 = (id - 1) / 5f, u1 = id / 5f;
         int light = 0xF000F0;
-        vc.vertex(last.pose(), 0.5f, -0.5f, 0).color(-1).uv(u1, 0).uv2(light).endVertex();
-        vc.vertex(last.pose(), 0.5f, 0.5f, 0).color(-1).uv(u1, 1).uv2(light).endVertex();
-        vc.vertex(last.pose(), -0.5f, 0.5f, 0).color(-1).uv(u0, 1).uv2(light).endVertex();
         vc.vertex(last.pose(), -0.5f, -0.5f, 0).color(-1).uv(u0, 0).uv2(light).endVertex();
+        vc.vertex(last.pose(), -0.5f, 0.5f, 0).color(-1).uv(u0, 1).uv2(light).endVertex();
+        vc.vertex(last.pose(), 0.5f, 0.5f, 0).color(-1).uv(u1, 1).uv2(light).endVertex();
+        vc.vertex(last.pose(), 0.5f, -0.5f, 0).color(-1).uv(u1, 0).uv2(light).endVertex();
         pose.popPose();
     }
 

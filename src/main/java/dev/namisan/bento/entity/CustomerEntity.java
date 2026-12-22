@@ -164,8 +164,8 @@ public class CustomerEntity extends BentoNpc {
 
     public int emote() { return entityData.get(EMOTE); }
     /** Age in ticks of the current emote. */
-    public int emoteAge() { return tickCount - entityData.get(EMOTE_AT); }
-    public void emote(int e) { entityData.set(EMOTE, e); entityData.set(EMOTE_AT, tickCount); }
+    public int emoteAge() { return (int) level().getGameTime() - entityData.get(EMOTE_AT); }
+    public void emote(int e) { entityData.set(EMOTE, e); entityData.set(EMOTE_AT, (int) level().getGameTime()); }
     private boolean hopNext, sweated;
 
     public boolean eating() { return entityData.get(EATING); }

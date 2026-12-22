@@ -1,5 +1,7 @@
 # Bento 1.12.2 for Forge 1.20.1
 
+Restored customer reactions and overhead speech on Forge, synchronized reaction timing with world time and adjusted the wardrobe portrait lighting.
+
 Ported shops, restaurant service, pricing, customer interactions, reports, guidebook and advancements. Updated networking, inventory tags and shop saves for Forge.
 
 # Development history

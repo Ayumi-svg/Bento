@@ -88,15 +88,22 @@ public final class WardrobeScreen extends Screen {
         g.flush();
         var pose=g.pose();
         pose.pushPose();
-        pose.translate(x+center,y+80,90);
-        pose.scale(31,31,-31);
-        pose.mulPose(Axis.XP.rotationDegrees(9));
-        pose.mulPose(Axis.YP.rotationDegrees(20));
-        layer(g,body,new ResourceLocation("textures/entity/villager/villager.png"));
-        layer(g,body,outfit);
-        if (uniform!=null) layer(g,cap ? extras.cap : extras.bowtie,Wardrobe.staff(uniform).extras());
-        pose.popPose();
-        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderLights(
+                new org.joml.Vector3f(-.45f,-.72f,.68f).normalize(),
+                new org.joml.Vector3f(.55f,-.24f,.44f).normalize());
+        try {
+            pose.translate(x+center,y+80,90);
+            pose.scale(31,31,-31);
+            pose.mulPose(Axis.XP.rotationDegrees(9));
+            pose.mulPose(Axis.YP.rotationDegrees(20));
+            layer(g,body,new ResourceLocation("textures/entity/villager/villager.png"));
+            layer(g,body,outfit);
+            if (uniform!=null) layer(g,cap ? extras.cap : extras.bowtie,Wardrobe.staff(uniform).extras());
+            g.flush();
+        } finally {
+            pose.popPose();
+            com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        }
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt) {
         renderBackground(g);
