@@ -1,6 +1,6 @@
 # Bento (NeoForge 1.21.1)
 
-**1.12.2 · Pumpkyy · All Rights Reserved**
+**1.12.2 · Pumpkyy · GPL-3.0-only**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -221,4 +221,4 @@ Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/be
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release
-Published by Pumpkyy. All Rights Reserved. See LICENSE.
+Published by Pumpkyy. GPL-3.0-only. See LICENSE.
