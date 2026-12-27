@@ -7,7 +7,7 @@ Install `build/libs/bento-forge-1.20.1-1.12.2.jar` on both client and server. Us
 This branch targets Forge only. The NeoForge 1.21.1 release stays on its original branch. Use the same game, loader and mod versions across players.
 
 
-**1.12.2 · Pumpkyy · All Rights Reserved**
+**1.12.2 · Pumpkyy · GPL-3.0-only**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -228,4 +228,4 @@ Use a full JDK 21 for Gradle and install JDK 17 for the Minecraft toolchain. Run
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release
-Published by Pumpkyy. All Rights Reserved. See LICENSE.
+Published by Pumpkyy. GPL-3.0-only. See LICENSE.
