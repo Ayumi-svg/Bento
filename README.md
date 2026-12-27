@@ -1,5 +1,12 @@
 # Bento (NeoForge 1.21.1)
 
+## Supported versions
+
+- [NeoForge 1.21.1 (Java 21)](https://github.com/Ayumi-svg/Bento/tree/main)
+- [Forge 1.20.1 (Java 17)](https://github.com/Ayumi-svg/Bento/tree/forge-1.20.1)
+
+Both versions are supported. Choose the branch matching your Minecraft version and mod loader.
+
 **1.12.2 · Pumpkyy · GPL-3.0-only**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
