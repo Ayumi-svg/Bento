@@ -1,5 +1,7 @@
 # Bento (Forge 1.20.1)
 
+[About the development of this mod](#development-transparency)
+
 ## Supported versions
 
 - [NeoForge 1.21.1 (Java 21)](https://github.com/Ayumi-svg/Bento/tree/main)
@@ -12,7 +14,6 @@ Both versions are supported. Choose the branch matching your Minecraft version a
 Install `build/libs/bento-forge-1.20.1-1.12.2.jar` on both client and server. Use Minecraft Java 1.20.1, Forge 47.4.10 and Java 17. Use a separate profile and a fresh 1.20.1 world. Back up existing worlds first. Opening a newer Minecraft save in 1.20.1 can cause permanent data loss.
 
 This branch targets Forge only. The NeoForge 1.21.1 release is on the main branch. Use the same game, loader and mod versions across players.
-
 
 **1.12.2 · Pumpkyy · GPL-3.0-only**
 
@@ -236,3 +237,17 @@ Use a full JDK 21 for Gradle and install JDK 17 for the Minecraft toolchain. Run
 
 ## Release
 Published by Pumpkyy. GPL-3.0-only. See LICENSE.
+
+## Development Transparency
+
+Hi! I'm Pumpkyy, just a college student who really enjoys playing Minecraft and creating little things for the game. :>
+
+These mods were originally made for my personal gameplay. My boyfriend and I play a lot of Minecraft together, and I've always wanted our modpacks to have a little more purpose, something that gives us a reason to keep playing and working towards things together. I tried looking for existing mods that offered the mechanics I wanted, but I couldn't quite find what I was looking for, so I thought, why not try making my own?
+
+I also want to be transparent about the development process. I used AI tools, particularly Astra 6.3, to help me with a significant part of the coding and implementation. I personally worked on the GUIs, layered the sound effects, planned the gameplay mechanics, and spent a lot of time experimenting, testing, and making little adjustments to get the experience I wanted.
+
+I'm still learning, and I'm definitely not an experienced mod developer. These projects were never made with profit as their main goal. I originally just wanted something fun for me and my boyfriend to play, but somewhere along the way, I thought it would be nice to share them with other people who might enjoy the same kind of gameplay.
+
+There will probably be bugs and things that could be done better, but I genuinely want to keep improving these mods. I'm always open to constructive feedback and suggestions, and I hope to learn a lot from the community along the way.
+
+Thank you so much for giving my little projects a chance. It genuinely means a lot to me that something I made for our own Minecraft worlds could become part of someone else's. 🧡
