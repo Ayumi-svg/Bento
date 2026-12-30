@@ -1,5 +1,9 @@
 # Development history
 
+## 1.12.3 — Custom item rarities
+
+Fixed a crash that could occur when loading a world with mods that add custom item rarities. Bento now uses the Common base price for unfamiliar rarities when no other pricing rule applies. Vanilla pricing rules are unchanged.
+
 ## 1.5.0
 Supports optional Due Date 1.4.0 shop penalties. Wages due now fits in the till panel.
 

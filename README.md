@@ -9,7 +9,7 @@
 
 Both versions are supported. Choose the branch matching your Minecraft version and mod loader.
 
-**1.12.2 · Pumpkyy · GPL-3.0-only**
+**1.12.3 · Pumpkyy · GPL-3.0-only**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -226,7 +226,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.12.2.jar
+Use JDK 21. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-neoforge-1.21.1-1.12.3.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release

@@ -8,6 +8,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -266,12 +267,12 @@ public final class Valuation {
         if (f != null) return fillingValue(f);
         if (s.isDamageableItem()) return Math.max(0.5, s.getMaxDamage() / 80.0);
         if (s.getItem() == Items.MILK_BUCKET || s.getItem() == Items.WATER_BUCKET) return 1.3;
-        return switch (s.getRarity()) {
-            case COMMON -> 1.0 / 20.0;
-            case UNCOMMON -> 1.0;
-            case RARE -> 4.0;
-            case EPIC -> 10.0;
-        };
+        // Mods can extend Rarity. Unknown tiers use the same baseline as COMMON.
+        Rarity rarity = s.getRarity();
+        if (rarity == Rarity.UNCOMMON) return 1.0;
+        if (rarity == Rarity.RARE) return 4.0;
+        if (rarity == Rarity.EPIC) return 10.0;
+        return 1.0 / 20.0;
     }
 
     // ---- categories --------------------------------------------------------------------

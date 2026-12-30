@@ -1,4 +1,6 @@
-# Bento 1.12.2 • Pre-release
+# Bento 1.12.3
+
+Fixed a crash that could occur when loading a world with mods that add custom item rarities. Bento now uses the Common base price for unfamiliar rarities when no other pricing rule applies. Vanilla pricing rules are unchanged.
 
 The Ledger keeps five completed days plus today. ShopReports trims old saves and distinguishes interrupted clocks from legacy partial tracking. RegisterBlockEntity aligns before sales and on ticks for every schedule. Rewinds retain open totals, and a forward jump settles only the recorded day. A register that resumes after a gap marks the report interrupted.
 
