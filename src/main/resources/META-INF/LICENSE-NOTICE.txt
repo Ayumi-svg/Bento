@@ -1,4 +1,4 @@
-Bento 1.12.2
+Bento 1.12.3
 Copyright (C) 2026 Pumpkyy and respective contributors
 
 Original Bento software is licensed under the GNU General Public License,

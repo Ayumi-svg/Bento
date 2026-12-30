@@ -926,6 +926,15 @@ public class BentoTests {
     @GameTest(template = "floor", timeoutTicks = 20)
     public static void valuesAreSensible(GameTestHelper h) {
         var log = org.slf4j.LoggerFactory.getLogger("bento-values");
+        if ("1".equals(System.getenv("BENTO_TEST_RARITY"))) {
+            var probe = CustomRarityFixture.probe;
+            h.assertTrue(probe != null && new ItemStack(probe).getRarity().name().equals("BENTO_TEST_CUSTOM"),
+                    "custom rarity must be registered before startup");
+            Double price = dev.namisan.bento.shop.Valuation.VALUES.get(probe);
+            h.assertTrue(price != null && Math.abs(price - dev.namisan.bento.BentoConfig.mult() / 20.0) < 1e-9,
+                    "custom rarity gets the common fallback at startup");
+            log.info("Custom rarity startup price verified: {}", price);
+        }
         net.minecraft.world.item.Item[] items = {Items.BEEF, Items.COOKED_BEEF, Items.CHICKEN, Items.COOKED_CHICKEN, Items.BREAD, Items.APPLE,
                 Items.CARROT, Items.BAKED_POTATO, Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.BEETROOT_SOUP, Items.CAKE, Items.PUMPKIN_PIE,
                 Items.COOKIE, Items.GOLDEN_CARROT, Items.GOLDEN_APPLE, Items.HONEY_BOTTLE, Items.COOKED_SALMON, Items.IRON_INGOT, Items.GOLD_INGOT,

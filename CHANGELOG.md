@@ -1,4 +1,10 @@
-# Bento 1.12.2 for Forge 1.20.1
+# Bento 1.12.3 for Forge 1.20.1
+
+## 1.12.3 — Custom item rarities
+
+Fixed a crash that could occur when loading a world with mods that add custom item rarities. Bento now uses the Common base price for unfamiliar rarities when no other pricing rule applies. Vanilla pricing rules are unchanged.
+
+## Earlier Forge updates
 
 Restored customer reactions and overhead speech on Forge, synchronized reaction timing with world time and adjusted the wardrobe portrait lighting.
 

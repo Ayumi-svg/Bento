@@ -11,11 +11,11 @@ Both versions are supported. Choose the branch matching your Minecraft version a
 
 ## Forge 1.20.1 release
 
-Install `build/libs/bento-forge-1.20.1-1.12.2.jar` on both client and server. Use Minecraft Java 1.20.1, Forge 47.4.10 and Java 17. Use a separate profile and a fresh 1.20.1 world. Back up existing worlds first. Opening a newer Minecraft save in 1.20.1 can cause permanent data loss.
+Install `build/libs/bento-forge-1.20.1-1.12.3.jar` on both client and server. Use Minecraft Java 1.20.1, Forge 47.4.10 and Java 17. Use a separate profile and a fresh 1.20.1 world. Back up existing worlds first. Opening a newer Minecraft save in 1.20.1 can cause permanent data loss.
 
 This branch targets Forge only. The NeoForge 1.21.1 release is on the main branch. Use the same game, loader and mod versions across players.
 
-**1.12.2 · Pumpkyy · GPL-3.0-only**
+**1.12.3 · Pumpkyy · GPL-3.0-only**
 
 Run a cozy shop and restaurant. Customers walk in, buy from your shelves,
 eat at your tables and pay in emeralds.
@@ -232,7 +232,7 @@ Toggle with **B** (rebind in Controls) or in the shop book. Corner is set in con
 - Wages: 2 emeralds per staff per day from the till. Unpaid staff go on break until paid.
 
 ## Building
-Use a full JDK 21 for Gradle and install JDK 17 for the Minecraft toolchain. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-forge-1.20.1-1.12.2.jar
+Use a full JDK 21 for Gradle and install JDK 17 for the Minecraft toolchain. Run `./gradlew build` (Windows `gradlew.bat build`) -> build/libs/bento-forge-1.20.1-1.12.3.jar
 `./gradlew runGameTestServer` runs the end-to-end shop tests.
 
 ## Release
